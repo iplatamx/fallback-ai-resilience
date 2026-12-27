@@ -12,11 +12,11 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 ## 1. Planeación · 26–27 dic
 
-- [ ] 1.1 Confirmar registro y elegibilidad.
-- [ ] 1.2 Consolidar requisitos y preparar la lista de cumplimiento de AWS.
-- [ ] 1.3 Confirmar calendario y responsables.
-- [ ] 1.4 Registrar riesgos, restricciones, presupuesto y alertas de costo.
-- [ ] 1.5 Definir estructura del repositorio y estrategia de trabajo con agentes de IA.
+- [x] [1.1](docs/01-planning/README.md) Confirmar registro y elegibilidad.
+- [x] [1.2](docs/01-planning/README.md) Consolidar requisitos y preparar la lista de cumplimiento de AWS.
+- [x] [1.3](docs/01-planning/README.md) Confirmar calendario y responsables.
+- [x] [1.4](docs/01-planning/README.md) Registrar riesgos, restricciones, presupuesto y alertas de costo.
+- [x] [1.5](docs/01-planning/README.md) Definir estructura del repositorio y estrategia de trabajo con agentes de IA.
 
 ## 2. Emprendimiento TEC · 27–30 dic
 
