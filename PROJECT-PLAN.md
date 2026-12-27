@@ -20,7 +20,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 ## 2. Emprendimiento TEC · 27–30 dic
 
-- [ ] 2.1 Completar Changemaker Index y documentar el perfil emprendedor.
+- [x] [2.1](docs/02-entrepreneurship/2.1-perfil.md) Completar Changemaker Index y documentar el perfil emprendedor.
 - [ ] 2.2 Definir equipo, roles y responsabilidades.
 - [ ] 2.3 Formular el problema, sus causas y las personas afectadas.
 - [ ] 2.4 Consolidar la investigación preliminar de mercado y competencia.
