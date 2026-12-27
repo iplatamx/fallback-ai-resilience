@@ -1,0 +1,82 @@
+# FALLBACK · AI Operational Resilience Simulator
+
+¿Cuánto tiempo puede operar un equipo cuando su proveedor de IA deja de responder?
+
+El MVP permitirá simular una interrupción, observar el trabajo acumulado y comparar estrategias de recuperación con los mismos recursos. Usaremos datos sintéticos y documentaremos los supuestos de cada escenario.
+
+## Plan de ejecución v1 · 26 de diciembre de 2026
+
+[Amplify Your Ideas](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas) · Categoría propuesta **Workplace Efficiency** · Meta interna **13 de enero de 2027**.
+
+El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, plantillas, dependencias y criterios de Emprendimiento TEC y SDLC TEC v1. Al iniciar cada metodología, cotejar esta lista con su fuente y registrar los pasos adicionales. Guardar aquí solo entregables de FALLBACK. Marcar cada tarea al contar con evidencia y enlazarla desde este documento.
+
+## 1. Planeación · 26–27 dic
+
+- [ ] 1.1 Confirmar registro y elegibilidad.
+- [ ] 1.2 Consolidar requisitos y preparar la lista de cumplimiento de AWS.
+- [ ] 1.3 Confirmar calendario y responsables.
+- [ ] 1.4 Registrar riesgos, restricciones, presupuesto y alertas de costo.
+- [ ] 1.5 Definir estructura del repositorio y estrategia de trabajo con agentes de IA.
+
+## 2. Emprendimiento TEC · 27–30 dic
+
+- [ ] 2.1 Completar Changemaker Index y documentar el perfil emprendedor.
+- [ ] 2.2 Definir equipo, roles y responsabilidades.
+- [ ] 2.3 Formular el problema, sus causas y las personas afectadas.
+- [ ] 2.4 Consolidar la investigación preliminar de mercado y competencia.
+- [ ] 2.5 Aplicar Design Thinking y Jobs to Be Done. Priorizar necesidades con al menos diez usuarios.
+- [ ] 2.6 Diseñar el experimento, probar el prototipo, documentar cambios y buscar cinco respuestas de intención de compra. Registrar también respuestas negativas.
+- [ ] 2.7 Completar Value Proposition Canvas y redactar la propuesta en una frase.
+- [ ] 2.8 Construir el Business Model Canvas.
+- [ ] 2.9 Realizar la dinámica ChatGPT y documentar decisiones.
+- [ ] 2.10 Estimar costos, ingresos y sostenibilidad financiera.
+- [ ] 2.11 Definir indicadores, línea base y método de medición del impacto.
+- [ ] 2.12 Preparar el pitch deck y actualizarlo con la demostración funcional.
+- [ ] 2.13 Completar la reflexión individual y las lecciones aprendidas al cierre.
+
+**Resultado esperado.** Alcance del MVP sustentado en evidencia. Continuar la validación durante el desarrollo. Las metas de entrevistas pertenecen al curso.
+
+## 3. SDLC TEC v1 · 29 dic–10 ene
+
+La secuencia definitiva se toma del repositorio de la metodología. Las siguientes agrupaciones facilitan el seguimiento.
+
+- [ ] 3.1 Configurar entorno, GitHub y AWS Agent Toolkit con Amplify Skill. Conservar evidencia de instalación y uso desde el inicio.
+- [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
+- [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
+- [ ] 3.4 Definir criterios de aceptación verificables.
+- [ ] 3.5 Priorizar épicas e historias en el backlog.
+- [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
+- [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).
+- [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
+- [ ] 3.9 Validar navegación, wireframes y diseño visual.
+- [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
+- [ ] 3.11 Implementar el simulador, la comparación de estrategias y el dashboard.
+- [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
+- [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
+- [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.
+- [ ] 3.15 Validar con usuarios, corregir defectos, repetir pruebas y liberar el MVP.
+- [ ] 3.16 Documentar instalación, operación, límites y recuperación.
+
+## 4. Entregables AWS · 10–12 ene
+
+- [ ] 4.1 Completar el README en inglés con instrucciones reproducibles.
+- [ ] 4.2 Preparar artículo de 500 palabras o más para AWS Builder Center con problema, solución, hallazgo, recurso, aprendizajes, cambios futuros, costo, categoría y enlaces.
+- [ ] 4.3 Adaptar el pitch a un video de menos de tres minutos. Mencionar verbalmente el concurso e iniciar la descripción con #AWSAmplifyCompetition.
+- [ ] 4.4 Consolidar evidencias de uso de Amplify Skill sin exponer secretos.
+- [ ] 4.5 Documentar costos de operación y supuestos.
+- [ ] 4.6 Evaluar innovación, ejecución, utilidad y narrativa con ponderación de 25% cada una.
+- [ ] 4.7 Corregir hallazgos y comprobar todos los enlaces.
+
+## 5. Entrega y seguimiento · 13 ene–12 feb
+
+- [ ] 5.1 Comprobar acceso público a la demo en Amplify para jueces y evaluación automatizada.
+- [ ] 5.2 Verificar repositorio público, código, README y licencia aprobada por OSI.
+- [ ] 5.3 Publicar el video y verificar visibilidad pública.
+- [ ] 5.4 Publicar el artículo en AWS Builder Center.
+- [ ] 5.5 Registrar una categoría, su etiqueta y enlaces a demo, código y video.
+- [ ] 5.6 Enviar el proyecto. Reservar el 14 y 15 de enero para contingencias.
+- [ ] 5.7 Conservar la confirmación de recepción.
+- [ ] 5.8 Monitorear disponibilidad y costos durante la evaluación.
+- [ ] 5.9 Si el proyecto llega a la final, aplicar las mejoras permitidas y repetir pruebas.
+
+**Cierre oficial.** 15 de enero de 2027 a las 23:59 PST, equivalente al 16 de enero a la 01:59 en Ciudad de México.
