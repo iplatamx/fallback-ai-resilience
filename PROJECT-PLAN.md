@@ -50,7 +50,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
-- [ ] 3.11 Implementar el simulador, la comparación de estrategias y el dashboard.
+- [ ] 3.11 Implementar el simulador con los [dos gemelos digitales](docs/03-sdlc/gemelos.md), la comparación de estrategias y el dashboard.
 - [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
 - [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
 - [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.

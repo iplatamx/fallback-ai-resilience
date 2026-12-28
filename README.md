@@ -4,6 +4,8 @@ How long can your team keep working when its AI provider goes offline?
 
 FALLBACK will simulate an outage, measure the backlog and compare recovery strategies with the same staffing budget. The demo will use synthetic data.
 
+The MVP will pair an operational digital twin with a human capability digital twin. Synthetic events will connect service queues and AI outages to anonymous role profiles, skills and staffing constraints. [Scope and acceptance test](docs/03-sdlc/gemelos.md).
+
 **Status** · Planning for AWS Amplify Your Ideas. The application, tests and deployment are pending.
 
 ## Project guide
