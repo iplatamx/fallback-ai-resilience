@@ -2,7 +2,7 @@
 
 How long can your team keep working when its AI provider goes offline?
 
-FALLBACK will simulate an outage, measure the backlog and compare recovery strategies with the same staffing budget. The demo will use synthetic data.
+FALLBACK helps a shift supervisor prepare for an AI outage before it happens. The proposed demo will replay the same synthetic workload under different staffing plans to show which deadlines are at risk, where work accumulates and when service recovers. It estimates consequences under stated assumptions, not the probability of an outage.
 
 The MVP will pair an operational digital twin with a human capability digital twin. Synthetic events will connect service queues and AI outages to anonymous role profiles, skills and staffing constraints. [Scope and acceptance test](docs/03-sdlc/gemelos.md).
 

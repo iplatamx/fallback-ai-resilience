@@ -2,7 +2,7 @@
 
 ¿Cuánto tiempo puede operar un equipo cuando su proveedor de IA deja de responder?
 
-El MVP permitirá simular una interrupción, observar el trabajo acumulado y comparar estrategias de recuperación con los mismos recursos. Usaremos datos sintéticos y documentaremos los supuestos de cada escenario.
+Antes de una interrupción de IA, el MVP permitirá ensayar decisiones con dos modelos conectados de operación y capacidades humanas. Con la misma demanda y dotación sintéticas, compararemos vencimientos, atraso, tiempo de recuperación y costos. Ver [fundamento científico y pruebas propuestas](docs/02-entrepreneurship/2.3-fundamento.md).
 
 ## Plan de ejecución v1 · 26 de diciembre de 2026
 
@@ -50,7 +50,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
-- [ ] 3.11 Implementar el simulador con los [dos gemelos digitales](docs/03-sdlc/gemelos.md), la comparación de estrategias y el dashboard.
+- [ ] 3.11 Implementar el prototipo de [dos gemelos digitales](docs/03-sdlc/gemelos.md). Comparar en el tablero la operación normal, la caída sin intervención y la caída con un plan preventivo. Explicar las restricciones y el costo de cada decisión.
 - [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
 - [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
 - [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.

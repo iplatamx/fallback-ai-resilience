@@ -9,6 +9,14 @@ Alcance aprobado para el MVP, pendiente de implementación. Ambos prototipos com
 
 Cada perfil representa un rol sintético. Se excluyen identificadores personales y evaluaciones individuales. Las tasas son parámetros explícitos del escenario.
 
+## Preparación del turno
+
+Aplicar Smart Working para distinguir sustitución de tareas, simplificación del trabajo, reconversión y mejora de habilidades. Registrar por tarea qué hace la IA, qué respaldo manual existe y qué competencia exige. Una capacitación propuesta solo habilita una tarea en un escenario hipotético explícito. Para el enfoque humano y resiliente de Industria 5.0, respetar turnos y límites de carga y dejar la decisión final al supervisor.
+
+Comparar A) servicio normal, B) caída con asignación habitual y C) la misma caída con cobertura preparada. Mantener iguales entradas, plazos, turnos y horas disponibles. B frente a A estima la exposición. C frente a B estima el efecto del plan. Mostrar costos de preparación y retraso por separado. Si faltan precios, informar cantidades y omitir el beneficio monetario.
+
+Cada evento comparte hora, escenario y tarea. El modelo operativo solicita capacidad y el de perfiles devuelve horas disponibles y tareas habilitadas. Registrar por intervalo la decisión, su motivo y los saldos de ambas colas. Ver [fundamento y validación](../02-entrepreneurship/2.3-fundamento.md).
+
 ## Interacción
 
 En cada intervalo, actualizar la disponibilidad de IA y las entradas. Asignar solo perfiles disponibles y habilitados, sin duplicar horas entre colas. Aplicar la tasa asistida o manual. Descontar únicamente cierres correctos, sin generar saldos negativos. Conservar los pendientes cuando vuelva la IA.
@@ -21,6 +29,7 @@ Reproducir el [ejemplo sintético de 2.4](../02-entrepreneurship/2.4-mercado-glo
 
 | Escenario | Urgentes vencidos | Ordinarios pendientes |
 |---|---:|---:|
+| A. Servicio con IA, capacidad sintética de 12 urgentes y 30 ordinarios por hora | 0 | 0 |
 | Mantener la asignación | 4 | 0 |
 | Reasignar el perfil habilitado | 0 | 6 |
 | Retirar la habilidad para urgentes e intentar el traslado | 4 | 0 |
