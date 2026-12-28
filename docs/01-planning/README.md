@@ -26,8 +26,8 @@ El participante individual dirige, valida, decide y realiza la entrega. Los agen
 | Periodo | Trabajo | Evidencia de salida |
 |---|---|---|
 | 26–27 dic 2026 | Planeación | Este plan y lista de cumplimiento |
-| 27–30 dic | Emprendimiento TEC | Hipótesis, prototipo, evidencia disponible y alcance revisable |
-| 29 dic–10 ene 2027 | SDLC TEC v1 | MVP desplegado con pruebas y trazabilidad |
+| 27–30 dic | Emprendimiento | Hipótesis, prototipo, evidencia disponible y alcance revisable |
+| 29 dic–10 ene 2027 | SDLC v1 | MVP desplegado con pruebas y trazabilidad |
 | 10–12 ene | Preparación AWS | README, artículo, video y revisión de enlaces |
 | 13 ene | Entrega prevista | Acuse de envío |
 | 14–15 ene | Contingencia | Resolver bloqueos antes del cierre |

@@ -8,7 +8,7 @@ El MVP permitirá simular una interrupción, observar el trabajo acumulado y com
 
 [Amplify Your Ideas](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas) · Categoría propuesta **Workplace Efficiency** · Meta interna **13 de enero de 2027**.
 
-El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, plantillas, dependencias y criterios de Emprendimiento TEC y SDLC TEC v1. Al iniciar cada metodología, cotejar esta lista con su fuente y registrar los pasos adicionales. Guardar aquí solo entregables de FALLBACK. Marcar cada tarea al contar con evidencia y enlazarla desde este documento.
+El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, plantillas, dependencias y criterios de Emprendimiento y SDLC v1. Al iniciar cada metodología, cotejar esta lista con su fuente y registrar los pasos adicionales. Guardar aquí solo entregables de FALLBACK. Marcar cada tarea al contar con evidencia y enlazarla desde este documento.
 
 ## 1. Planeación · 26–27 dic
 
@@ -18,7 +18,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 - [x] [1.4](docs/01-planning/README.md) Registrar riesgos, restricciones, presupuesto y alertas de costo.
 - [x] [1.5](docs/01-planning/README.md) Definir estructura del repositorio y estrategia de trabajo con agentes de IA.
 
-## 2. Emprendimiento TEC · 27–30 dic
+## 2. Emprendimiento · 27–30 dic
 
 - [x] [2.1](docs/02-entrepreneurship/2.1-perfil.md) Completar Changemaker Index y documentar el perfil emprendedor.
 - [x] [2.2](docs/02-entrepreneurship/2.2-equipo.md) Definir equipo, roles y responsabilidades.
@@ -36,7 +36,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 **Resultado esperado.** Alcance del MVP sustentado en evidencia. Continuar la validación durante el desarrollo. Las metas de entrevistas pertenecen al curso.
 
-## 3. SDLC TEC v1 · 29 dic–10 ene
+## 3. SDLC v1 · 29 dic–10 ene
 
 La secuencia definitiva se toma del repositorio de la metodología. Las siguientes agrupaciones facilitan el seguimiento.
 
