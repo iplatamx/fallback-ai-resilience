@@ -23,7 +23,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 - [x] [2.1](docs/02-entrepreneurship/2.1-perfil.md) Completar Changemaker Index y documentar el perfil emprendedor.
 - [x] [2.2](docs/02-entrepreneurship/2.2-equipo.md) Definir equipo, roles y responsabilidades.
 - [x] [2.3](docs/02-entrepreneurship/A3_FALLBACK.pdf) Formular el problema, sus causas y las personas afectadas. [Informe complementario v2.0](docs/02-entrepreneurship/2.3-investigacion.md)
-- [ ] 2.4 Consolidar la investigación preliminar de mercado y competencia.
+- [x] [2.4](docs/02-entrepreneurship/2.4-mercado-global.md) Consolidar la investigación preliminar de mercado y competencia.
 - [ ] 2.5 Aplicar Design Thinking y Jobs to Be Done. Priorizar necesidades con al menos diez usuarios.
 - [ ] 2.6 Diseñar el experimento, probar el prototipo, documentar cambios y buscar cinco respuestas de intención de compra. Registrar también respuestas negativas.
 - [ ] 2.7 Completar Value Proposition Canvas y redactar la propuesta en una frase.
