@@ -2,6 +2,12 @@
 
 Which steps can your team keep running when demand surges or a system fails? [Problem statement in Spanish](docs/02-entrepreneurship/A3_FALLBACK_v4.pdf)
 
+## Enterprise digital twin
+
+This diagram guides the project. Start with how people and systems work today, then compare changes in automation or AI and test how the team would recover from a disruption. Evaluate each scenario for productivity, profitability, operational risk and the ability to return to manual or hybrid work.
+
+![Gemelo Digital Empresarial — operación actual, transformación tecnológica y resiliencia operacional](docs/01-planning/FALLBACK_Gemelo_Digital_Empresarial.webp)
+
 FALLBACK helps teams model business processes visually, test demand surges and system failures, and compare manual, digital and hybrid recovery plans. The baseline can run without AI. The proposed MVP will suggest where AI assistance or an agent might help, show the assumptions behind each suggestion and simulate what happens if that assistance fails. [Supplier payments pilot](docs/03-sdlc/procesos.md).
 
 The MVP will pair an operational digital twin with a human capability digital twin. Synthetic events will connect service queues and AI outages to anonymous role profiles, skills and staffing constraints. [Scope and acceptance test](docs/03-sdlc/gemelos.md).
