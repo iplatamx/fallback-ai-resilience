@@ -29,7 +29,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 - [x] [2.7](docs/02-entrepreneurship/2.7-propuesta-de-valor.md) Completar Value Proposition Canvas y redactar la propuesta en una frase. Hipótesis pendiente de validación.
 - [x] [2.8](docs/02-entrepreneurship/2.8-modelo-de-negocio.md) Construir el Business Model Canvas. Modelo inicial pendiente de validación comercial.
 - [x] [2.9](docs/02-entrepreneurship/2.9-evaluacion-critica.md) Realizar la dinámica ChatGPT y documentar decisiones. Validación con usuarios pendiente en 2.5 y 2.6.
-- [ ] 2.10 Estimar costos, ingresos y sostenibilidad financiera.
+- [x] [2.10](docs/02-entrepreneurship/2.10-viabilidad.md) Estimar costos, ingresos y sostenibilidad financiera. Supuestos pendientes de validación.
 - [ ] 2.11 Definir indicadores, línea base y método de medición del impacto.
 - [ ] 2.12 Preparar el pitch deck y actualizarlo con la demostración funcional.
 - [ ] 2.13 Completar la reflexión individual y las lecciones aprendidas al cierre.
