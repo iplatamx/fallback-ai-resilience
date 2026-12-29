@@ -1,5 +1,7 @@
 # 3.11 · Gemelos digitales de FALLBACK
 
+El [piloto de pagos](procesos.md) define el alcance vigente. Los ejemplos de mesa de ayuda se mantienen como pruebas de asignación compartida. El estado de cada sistema se representa por separado de la disponibilidad de IA.
+
 Alcance aprobado para el MVP, pendiente de implementación. Ambos prototipos comparten reloj y eventos sintéticos. La sincronización con operaciones reales queda fuera del piloto.
 
 | Gemelo | Estado | Eventos |

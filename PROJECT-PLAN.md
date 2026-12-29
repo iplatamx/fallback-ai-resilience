@@ -1,8 +1,8 @@
-# FALLBACK · AI Operational Resilience Simulator
+# FALLBACK · Business Process Digital Twin & Operational Resilience Simulator
 
-¿Cuánto tiempo puede operar un equipo cuando su proveedor de IA deja de responder?
+¿Cómo anticipar disrupciones y transformar procesos sin perder continuidad?
 
-Antes de una interrupción de IA, el MVP permitirá ensayar decisiones con dos modelos conectados de operación y capacidades humanas. Con la misma demanda y dotación sintéticas, compararemos vencimientos, atraso, tiempo de recuperación y costos. Ver [fundamento científico y pruebas propuestas](docs/02-entrepreneurship/2.3-fundamento.md).
+El MVP permitirá dibujar un proceso con personas y sistemas, con o sin IA. Los gemelos operacional y humano servirán para ensayar aumentos de demanda, caídas y estrategias de recuperación. El sistema sugerirá actividades candidatas a IA o agentes y comparará beneficios y riesgos. Ver [alcance del piloto](docs/03-sdlc/procesos.md) y [fundamento](docs/02-entrepreneurship/2.3-fundamento.md).
 
 ## Plan de ejecución v1 · 26 de diciembre de 2026
 
@@ -22,9 +22,9 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 - [x] [2.1](docs/02-entrepreneurship/2.1-perfil.md) Completar Changemaker Index y documentar el perfil emprendedor.
 - [x] [2.2](docs/02-entrepreneurship/2.2-equipo.md) Definir equipo, roles y responsabilidades.
-- [x] [2.3](docs/02-entrepreneurship/A3_FALLBACK.pdf) Formular el problema, sus causas y las personas afectadas. [Informe complementario v2.0](docs/02-entrepreneurship/2.3-investigacion.md)
-- [x] [2.4](docs/02-entrepreneurship/2.4-mercado-global.md) Consolidar la investigación preliminar de mercado y competencia.
-- [ ] 2.5 Aplicar Design Thinking y Jobs to Be Done. Priorizar necesidades con al menos diez usuarios.
+- [x] [2.3](docs/02-entrepreneurship/A3_FALLBACK_v4.pdf) Formular el problema, sus causas y las personas afectadas. [Informe](docs/02-entrepreneurship/2.3-investigacion.md) · [Fundamento y validación](docs/02-entrepreneurship/2.3-fundamento.md)
+- [x] [2.4](docs/02-entrepreneurship/2.4-mercado-global.md) Consolidar la investigación preliminar de mercado y competencia. [Matriz competitiva y pruebas propuestas](docs/02-entrepreneurship/2.4-matriz-competitiva.md)
+- [ ] [2.5](docs/02-entrepreneurship/2.5-entrevistas.md) Aplicar Design Thinking y Jobs to Be Done. Priorizar necesidades con al menos diez usuarios.
 - [ ] 2.6 Diseñar el experimento, probar el prototipo, documentar cambios y buscar cinco respuestas de intención de compra. Registrar también respuestas negativas.
 - [ ] 2.7 Completar Value Proposition Canvas y redactar la propuesta en una frase.
 - [ ] 2.8 Construir el Business Model Canvas.
@@ -50,7 +50,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
-- [ ] 3.11 Implementar el prototipo de [dos gemelos digitales](docs/03-sdlc/gemelos.md). Comparar en el tablero la operación normal, la caída sin intervención y la caída con un plan preventivo. Explicar las restricciones y el costo de cada decisión.
+- [ ] 3.11 Implementar [editor visual y recomendaciones automáticas](docs/03-sdlc/procesos.md) sobre los [dos gemelos](docs/03-sdlc/gemelos.md). Probar operación normal, picos, fallas, mejoras y reversión.
 - [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
 - [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
 - [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.

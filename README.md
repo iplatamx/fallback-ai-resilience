@@ -1,8 +1,8 @@
-# FALLBACK · AI Operational Resilience Simulator
+# FALLBACK · Business Process Digital Twin & Operational Resilience Simulator
 
-How long can your team keep working when its AI provider goes offline?
+Which steps can your team keep running when demand surges or a system fails? [Problem statement in Spanish](docs/02-entrepreneurship/A3_FALLBACK_v4.pdf)
 
-FALLBACK helps a shift supervisor prepare for an AI outage before it happens. The proposed demo will replay the same synthetic workload under different staffing plans to show which deadlines are at risk, where work accumulates and when service recovers. It estimates consequences under stated assumptions, not the probability of an outage.
+FALLBACK helps teams model business processes visually, test demand surges and system failures, and compare manual, digital and hybrid recovery plans. The baseline can run without AI. The proposed MVP will suggest where AI assistance or an agent might help, show the assumptions behind each suggestion and simulate what happens if that assistance fails. [Supplier payments pilot](docs/03-sdlc/procesos.md).
 
 The MVP will pair an operational digital twin with a human capability digital twin. Synthetic events will connect service queues and AI outages to anonymous role profiles, skills and staffing constraints. [Scope and acceptance test](docs/03-sdlc/gemelos.md).
 

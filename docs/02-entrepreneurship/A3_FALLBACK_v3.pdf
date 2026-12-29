@@ -1,0 +1,36 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1191 842] /Resources << /Font << /F0 4 0 R /F1 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4810 >>
+stream
+1 1 1 rg 0 0 1191 842 re f 0.06 0.16 0.26 rg 0 730 1191 112 re f BT /F1 14 Tf 1 1 1 rg 38 810 Td (FALLBACK    /    2.3     PLANTEAMIENTO DEL PROBLEMA                                      A3     /     VERSI\323N 3.0     /     28 DIC 2026) Tj ET BT /F1 33 Tf 1 1 1 rg 38 761 Td (\277Qu\351 pagos llegar\341n a tiempo si falla un sistema?) Tj ET BT /F1 19 Tf 0.01 0.38 0.38 rg 38 693 Td (01    Decisi\363n antes del corte) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 664 Td (Tesorer\355a necesita saber cu\341ntos pagos podr\341 confirmar y cu\341les deber\341 aplazar si aumenta el volumen o falla un sistema. El equipo puede) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 644 Td (seguir revisando facturas, pero cada paso depende de personas, permisos y canales distintos. Confundir facturas revisadas con pagos) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 624 Td (confirmados puede llevar a prometer fechas inviables a los proveedores. Es una hip\363tesis por contrastar con responsables del proceso.) Tj ET BT /F1 19 Tf 0.01 0.38 0.38 rg 38 584 Td (02    Ishikawa    /    Posibles causas que deben comprobarse) Tj ET 0.01 0.38 0.38 RG 2 w 45 442 m 930 442 l S 0.01 0.38 0.38 RG 2 w 913 451 m 930 442 l S 0.01 0.38 0.38 RG 2 w 913 433 m 930 442 l S 0.01 0.38 0.38 RG 2 w 185 493 m 256 442 l S 0.01 0.38 0.38 rg 38 493 268 66 re f BT /F1 15 Tf 1 1 1 rg 50 535 Td (Demanda) Tj ET BT /F0 13 Tf 1 1 1 rg 50 512 Td (Lotes concentrados antes del corte) Tj ET 0.01 0.38 0.38 RG 2 w 476 493 m 547 442 l S 0.01 0.38 0.38 rg 329 493 268 66 re f BT /F1 15 Tf 1 1 1 rg 341 535 Td (Personas) Tj ET BT /F0 13 Tf 1 1 1 rg 341 512 Td (Un mismo perfil cubre dos tareas) Tj ET 0.01 0.38 0.38 RG 2 w 767 493 m 838 442 l S 0.01 0.38 0.38 rg 620 493 268 66 re f BT /F1 15 Tf 1 1 1 rg 632 535 Td (Sistemas) Tj ET BT /F0 13 Tf 1 1 1 rg 632 512 Td (Canal de transmisi\363n sin respaldo) Tj ET 0.01 0.38 0.38 RG 2 w 185 391 m 256 442 l S 0.01 0.38 0.38 rg 38 325 268 66 re f BT /F1 15 Tf 1 1 1 rg 50 367 Td (M\351todo) Tj ET BT /F0 13 Tf 1 1 1 rg 50 344 Td (Reintentos sin revisar el estado) Tj ET 0.01 0.38 0.38 RG 2 w 476 391 m 547 442 l S 0.01 0.38 0.38 rg 329 325 268 66 re f BT /F1 15 Tf 1 1 1 rg 341 367 Td (Medici\363n) Tj ET BT /F0 13 Tf 1 1 1 rg 341 344 Td (Se cuentan env\355os como pagos) Tj ET 0.01 0.38 0.38 RG 2 w 767 391 m 838 442 l S 0.01 0.38 0.38 rg 620 325 268 66 re f BT /F1 15 Tf 1 1 1 rg 632 367 Td (Automatizaci\363n) Tj ET BT /F0 13 Tf 1 1 1 rg 632 344 Td (Respaldo manual sin ensayar) Tj ET 0.06 0.16 0.26 rg 933 400 220 84 re f BT /F1 17 Tf 1 1 1 rg 947 450 Td (Pagos sin confirmar) Tj ET BT /F1 17 Tf 1 1 1 rg 947 425 Td (al llegar el corte) Tj ET BT /F1 19 Tf 0.01 0.38 0.38 rg 38 278 Td (03    Ensayo con dos gemelos digitales) Tj ET BT /F1 19 Tf 0.01 0.38 0.38 rg 619 278 Td (04    Ejemplo sint\351tico de una hora) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 249 Td (Dibujar el flujo actual sin exigir IA. El modelo operativo representa) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 229 Td (pasos, decisiones y sistemas. El de capacidades humanas limita) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 209 Td (las tareas por habilidad, turno y disponibilidad real de cada perfil.) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 189 Td ( ) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 169 Td (Repetir la misma demanda con fallas, suspensi\363n, respaldo manual) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 149 Td (o h\355brido. Comparar reglas, IA asistida y agentes de conciliaci\363n.) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 38 129 Td (Simular tambi\351n su ca\355da. Conservar la autorizaci\363n humana.) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 249 Td (Llegan 100 facturas al inicio. El equipo valida 80 por hora. Quedan) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 229 Td (20 por revisar. Con 150 entradas quedan 70. Si falla el \372nico canal) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 209 Td (de pago durante toda la hora, se confirman cero pagos nuevos.) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 189 Td ( ) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 169 Td (Una mejora hipot\351tica de 120 validaciones por hora permitir\355a) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 149 Td (revisar las 100 facturas. Con el canal ca\355do seguir\355an sin pagarse.) Tj ET BT /F0 14 Tf 0.06 0.16 0.26 rg 619 129 Td (La comparaci\363n debe medir el resultado de todo el proceso.) Tj ET 0.06 0.16 0.26 rg 0 0 1191 94 re f BT /F1 16 Tf 1 1 1 rg 38 66 Td (05    C\363mo contrastar la hip\363tesis) Tj ET BT /F0 13 Tf 1 1 1 rg 38 43 Td (Comparar el m\351todo habitual y la simulaci\363n por pagos confirmados a tiempo, errores, costo y tiempo hasta eliminar pendientes. Si el m\351todo) Tj ET BT /F0 13 Tf 1 1 1 rg 38 24 Td (actual anticipa las mismas restricciones con igual precisi\363n y esfuerzo, revisar la propuesta. Fuentes y protocolo en 2.3-fundamento.md.) Tj ET 
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000252 00000 n 
+0000000349 00000 n 
+0000000451 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5313
+%%EOF
