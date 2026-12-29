@@ -40,7 +40,7 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 La secuencia definitiva se toma del repositorio de la metodología. Las siguientes agrupaciones facilitan el seguimiento.
 
-- [ ] 3.1 Configurar entorno, GitHub y AWS Agent Toolkit con Amplify Skill. Conservar evidencia de instalación y uso desde el inicio.
+- [ ] [3.1](docs/03-sdlc/3.1-entorno.md) Configurar entorno, GitHub y AWS Agent Toolkit con Amplify Skill. Conservar evidencia de instalación y uso desde el inicio.
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
