@@ -26,8 +26,8 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 - [x] [2.4](docs/02-entrepreneurship/2.4-mercado-global.md) Consolidar la investigación preliminar de mercado y competencia. [Matriz competitiva y pruebas propuestas](docs/02-entrepreneurship/2.4-matriz-competitiva.md)
 - [ ] [2.5](docs/02-entrepreneurship/2.5-entrevistas.md) Aplicar Design Thinking y Jobs to Be Done. Priorizar necesidades con al menos diez usuarios.
 - [ ] [2.6](docs/02-entrepreneurship/2.6-experimento.md) Diseñar el experimento, probar el prototipo, documentar cambios y buscar cinco respuestas de intención de compra. Registrar también respuestas negativas.
-- [ ] 2.7 Completar Value Proposition Canvas y redactar la propuesta en una frase.
-- [ ] 2.8 Construir el Business Model Canvas.
+- [x] [2.7](docs/02-entrepreneurship/2.7-propuesta-de-valor.md) Completar Value Proposition Canvas y redactar la propuesta en una frase. Hipótesis pendiente de validación.
+- [x] [2.8](docs/02-entrepreneurship/2.8-modelo-de-negocio.md) Construir el Business Model Canvas. Modelo inicial pendiente de validación comercial.
 - [ ] 2.9 Realizar la dinámica ChatGPT y documentar decisiones.
 - [ ] 2.10 Estimar costos, ingresos y sostenibilidad financiera.
 - [ ] 2.11 Definir indicadores, línea base y método de medición del impacto.
