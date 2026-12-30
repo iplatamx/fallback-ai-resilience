@@ -40,11 +40,11 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 La secuencia definitiva se toma del repositorio de la metodología. Las siguientes agrupaciones facilitan el seguimiento.
 
-- [ ] [3.1](docs/03-sdlc/3.1-entorno.md) Preparar el entorno y completar el primer módulo de SDLC v1.
+- [x] [3.1](docs/03-sdlc/3.1-entorno.md) Preparar el entorno y completar el primer módulo de SDLC v1.
   - [x] Verificar GitHub, Agent Toolkit, conexión MCP y uso inicial de [Amplify Skill](docs/03-sdlc/3.1-entorno.md#prueba-de-integración-del-30-de-diciembre).
   - [x] Registrar la [elección personal del agente](docs/03-sdlc/S01_A2/herramientas_agentes.md#elección-personal) en M1-C.
   - [x] Aprobar [M1-C](docs/03-sdlc/3.1-entorno.md#cotejo-con-sdlc-v1).
-  - [ ] Realizar la reflexión M1-R y confirmar el cierre del módulo.
+  - [x] [M1-R](docs/03-sdlc/3.1-entorno.md#cierre-del-módulo-1) Completar la reflexión y aprobar el cierre del módulo.
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
