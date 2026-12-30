@@ -40,7 +40,9 @@ El plan agrupa el trabajo en cinco fases. Se conservan todas las actividades, pl
 
 La secuencia definitiva se toma del repositorio de la metodología. Las siguientes agrupaciones facilitan el seguimiento.
 
-- [ ] [3.1](docs/03-sdlc/3.1-entorno.md) Configurar entorno, GitHub y AWS Agent Toolkit con Amplify Skill. Conservar evidencia de instalación y uso desde el inicio.
+- [ ] [3.1](docs/03-sdlc/3.1-entorno.md) Preparar el entorno y completar el primer módulo de SDLC v1.
+  - [x] Verificar GitHub, Agent Toolkit, conexión MCP y uso inicial de [Amplify Skill](docs/03-sdlc/3.1-entorno.md#prueba-de-integración-del-30-de-diciembre).
+  - [ ] Completar la valoración personal de M1-C, la reflexión M1-R y la aprobación del módulo.
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
@@ -50,7 +52,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
-- [ ] 3.11 Implementar [editor visual y recomendaciones automáticas](docs/03-sdlc/procesos.md) sobre los [dos gemelos](docs/03-sdlc/gemelos.md). Probar operación normal, picos, fallas, mejoras y reversión.
+- [ ] 3.11 Registrar el uso de Amplify Skill desde la primera construcción según [3.1](docs/03-sdlc/3.1-entorno.md). Implementar [editor visual y recomendaciones automáticas](docs/03-sdlc/procesos.md) sobre los [dos gemelos](docs/03-sdlc/gemelos.md). Probar operación normal, picos, fallas, mejoras y reversión.
 - [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
 - [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
 - [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.
