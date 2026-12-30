@@ -22,9 +22,9 @@ if (existsSync(source)) {
 } else console.warn('Solo se verifico SKILL.md');
 try {
   execFileSync('aws', ['--version'], {stdio:'inherit'});
-  execFileSync('aws', ['amplifygen3','app','list','--generate-cli-skeleton','input'], {stdio:'ignore'});
+  execFileSync('aws', ['amplifygen3','app','list','help'], {stdio:['ignore','ignore','inherit'], env:{...process.env, AWS_PAGER:''}});
   console.log('Comando disponible. Acceso a AWS pendiente de verificar.');
 } catch (error) {
-  console.error(error.code === 'ENOENT' ? 'AWS CLI pendiente en PATH' : 'Revisar AWS CLI y soporte de amplifygen3 app list');
+  console.error(error.code === 'ENOENT' ? 'AWS CLI pendiente en PATH' : 'Fallo al consultar la version o la ayuda local de AWS CLI');
   process.exitCode = 1;
 }
