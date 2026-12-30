@@ -11,6 +11,10 @@ Consulta de fuentes oficiales el 29 de diciembre de 2026. Comparación documenta
 
 No se verificaron los precios locales, versiones exactas de modelos ni cuotas de cada cuenta. La licencia del cliente no concede uso ilimitado del servicio.
 
+## Elección personal
+
+Elegí Codex como agente principal para FALLBACK porque ya tengo experiencia trabajando con él.
+
 ## Decisión técnica
 
 Se conserva Codex por la continuidad del trabajo con Git, los ensayos deterministas y la documentación de cambios. El acceso al repositorio privado requirió una copia local independiente. No se realizó una competencia de rendimiento entre agentes.

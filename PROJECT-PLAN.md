@@ -42,7 +42,8 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 
 - [ ] [3.1](docs/03-sdlc/3.1-entorno.md) Preparar el entorno y completar el primer módulo de SDLC v1.
   - [x] Verificar GitHub, Agent Toolkit, conexión MCP y uso inicial de [Amplify Skill](docs/03-sdlc/3.1-entorno.md#prueba-de-integración-del-30-de-diciembre).
-  - [ ] Completar la valoración personal de M1-C, la reflexión M1-R y la aprobación del módulo.
+  - [x] Registrar la [elección personal del agente](docs/03-sdlc/S01_A2/herramientas_agentes.md#elección-personal) en M1-C.
+  - [ ] Aprobar M1-C, realizar la reflexión M1-R y confirmar el cierre del módulo.
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
