@@ -1,0 +1,1 @@
+Adaptadores entre la interfaz y el motor local o futuro servicio remoto.

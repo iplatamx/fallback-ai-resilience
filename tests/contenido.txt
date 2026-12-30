@@ -1,0 +1,1 @@
+Pruebas de contrato, integración y aceptación con resultados esperados independientes.

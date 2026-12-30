@@ -1,0 +1,1 @@
+Configuración de despliegue en AWS Amplify sin credenciales ni secretos.

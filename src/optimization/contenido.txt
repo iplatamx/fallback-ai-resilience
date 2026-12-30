@@ -1,0 +1,1 @@
+Reglas para asignar personas sin duplicar su capacidad.

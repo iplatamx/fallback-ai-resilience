@@ -1,0 +1,1 @@
+Coordinación del estado y ciclo de vida de React.

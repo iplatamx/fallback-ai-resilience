@@ -1,0 +1,1 @@
+Pantallas para configurar y comparar escenarios.
