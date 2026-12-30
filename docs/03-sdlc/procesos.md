@@ -10,6 +10,8 @@ Plantilla propuesta sin IA. Recibir facturas, validar, registrar en ERP, autoriz
 
 ## Recomendador automático
 
+Para cada actividad, evaluar primero su estado actual. Proponer alternativas aplicables de digitalización, automatización por reglas, IA asistida o agentes. Permitir conservar la actividad sin cambios. Comparar cada propuesta con la línea base y probar su contingencia según el [alcance aprobado](01-requirements/proyecto_base.md).
+
 1. Recorrer las tareas y localizar esperas, carga repetitiva, excepciones y retrabajo. Mostrar los datos faltantes antes de estimar beneficios.
 2. Proponer reglas para comprobaciones exactas, IA asistida para extraer campos variables y un agente acotado para reunir evidencias de conciliación. Explicar el motivo y qué valida la persona. Excluir autorización y envío de fondos del alcance del agente.
 3. Para cada opción, repetir la misma demanda, turnos y horizonte con y sin mejora y con la mejora fuera de servicio. Incluir costo de revisión, errores y casos escalados. Identificar supuestos editables y separar datos observados de estimaciones.

@@ -2,7 +2,7 @@
 
 ¿Cómo anticipar disrupciones y transformar procesos sin perder continuidad?
 
-El MVP permitirá dibujar un proceso con personas y sistemas, con o sin IA. Los gemelos operacional y humano servirán para ensayar aumentos de demanda, caídas y estrategias de recuperación. El sistema sugerirá actividades candidatas a IA o agentes y comparará beneficios y riesgos. Ver [alcance del piloto](docs/03-sdlc/procesos.md) y [fundamento](docs/02-entrepreneurship/2.3-fundamento.md).
+El [alcance empresarial aprobado](docs/03-sdlc/01-requirements/proyecto_base.md) guía los requisitos, el diseño y las pruebas de los tres pilares. El MVP permitirá dibujar un proceso con personas y sistemas, con o sin IA. Los gemelos operacional y humano servirán para ensayar aumentos de demanda, caídas y estrategias de recuperación. El sistema propondrá por actividad mejoras de digitalización, automatización convencional, IA o agentes y comparará beneficios y riesgos. Ver [alcance del piloto](docs/03-sdlc/procesos.md) y [fundamento](docs/02-entrepreneurship/2.3-fundamento.md).
 
 ## Plan de ejecución v1 · 26 de diciembre de 2026
 
@@ -45,7 +45,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] Registrar la [elección personal del agente](docs/03-sdlc/S01_A2/herramientas_agentes.md#elección-personal) en M1-C.
   - [x] Aprobar [M1-C](docs/03-sdlc/3.1-entorno.md#cotejo-con-sdlc-v1).
   - [x] [M1-R](docs/03-sdlc/3.1-entorno.md#cierre-del-módulo-1) Completar la reflexión y aprobar el cierre del módulo.
-- [ ] 3.2 Elaborar la especificación de requerimientos (SRS).
+- [ ] 3.2 Elaborar la especificación de requerimientos (SRS) a partir del [alcance aprobado](docs/03-sdlc/01-requirements/proyecto_base.md).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
 - [ ] 3.5 Priorizar épicas e historias en el backlog.

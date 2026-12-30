@@ -4,7 +4,7 @@ Which steps can your team keep running when demand surges or a system fails? [Pr
 
 ## Enterprise digital twin
 
-This diagram guides the project. Start with how people and systems work today, then compare changes in automation or AI and test how the team would recover from a disruption. Evaluate each scenario for productivity, profitability, operational risk and the ability to return to manual or hybrid work.
+The [approved product scope](docs/03-sdlc/01-requirements/proyecto_base.md) applies across industries. Supplier payments demonstrate all three pillars in the MVP. Start with how people and systems work today, then compare changes in automation or AI and test how the team would recover from a disruption. Evaluate each scenario for productivity, profitability, operational risk and the ability to return to manual or hybrid work.
 
 ![Gemelo Digital Empresarial — operación actual, transformación tecnológica y resiliencia operacional](docs/01-planning/FALLBACK_Gemelo_Digital_Empresarial.webp)
 
