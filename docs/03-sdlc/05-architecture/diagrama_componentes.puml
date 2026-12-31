@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #355672
+skinparam ArrowFontColor #183653
+skinparam TitleFontColor #15304C
+skinparam TitleFontSize 21
+skinparam rectangleFontColor white
+skinparam rectangleBackgroundColor #183B5B
+skinparam rectangleBorderColor #15304C
+skinparam classBackgroundColor #183B5B
+skinparam classBorderColor #15304C
+skinparam classFontColor white
+skinparam classAttributeFontColor white
+skinparam classAttributeIconSize 0
+skinparam nodesep 75
+skinparam ranksep 75
+hide circle
+title FALLBACK   /   01    Componentes y contratos locales
+rectangle "Analista de procesos" as User #0C7168
+rectangle "Interfaz web\nEditor y tablero" as UI
+rectangle "Coordinador de escenarios\nValidación y control de ejecución" as App
+rectangle "Adaptador TypeScript\nContrato de simulación" as Adapter #0C7168
+rectangle "Repositorio local\nModelos, variantes e historial" as Data
+rectangle "Motor determinista\nEventos, colas y capacidad" as Engine #0C7168
+rectangle "Gobierno simulado\nPermisos y separación de funciones" as Policy
+rectangle "Evaluación\nCostos, viabilidad y reporte" as Report
+User --> UI : configura el flujo
+UI <--> App : comandos y resultados
+App <--> Data : leer y guardar
+App <--> Adapter : escenario y resultados
+App <--> Report : corridas e informe
+Adapter <--> Engine : entradas y saldos
+Engine <--> Policy : solicitud y dictamen
+
+@enduml

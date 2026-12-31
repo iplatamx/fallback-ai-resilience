@@ -1,6 +1,6 @@
 # ADR-001 · Arquitectura del simulador FALLBACK
 
-31 de diciembre de 2026 · Propuesta pendiente de decisión del Product Owner
+31 de diciembre de 2026 · Aceptado por el Product Owner
 
 ## Contexto
 
@@ -15,9 +15,9 @@ Un desarrollador con apoyo de IA debe entregar un piloto estático en Amplify. E
 | Integridad y repetibilidad | Un motor ordena eventos y confirma ambos lados de cada transferencia. | El Worker mantiene la misma autoridad sobre los saldos y entrega resultados por corrida. |
 | Esfuerzo individual | Permite probar el contrato y los cuatro criterios del primer sprint sin coordinar hilos. | Exige además pruebas del canal de mensajes y del ciclo de vida del Worker. |
 
-## Recomendación y consecuencias
+## Decisión y consecuencias
 
-Elegir A para el primer incremento. Separar presentación, coordinación de escenarios y motor de dominio. Exponer un contrato asíncrono que reciba modelo, versión, semilla, parámetros y eventos ordenados. Devolver saldos, hitos, diagnósticos y el detalle de cada indicador. El motor no consulta el reloj del navegador ni depende de la interfaz.
+Se adopta A para el primer incremento. La opción B queda condicionada a las mediciones de rendimiento. Separar presentación, coordinación de escenarios y motor de dominio. Exponer un contrato asíncrono que reciba modelo, versión, semilla, parámetros y eventos ordenados. Devolver saldos, hitos, diagnósticos y el detalle de cada indicador. El motor no consulta el reloj del navegador ni depende de la interfaz.
 
 El editor puede perder respuesta durante una ejecución extensa. Medir la interacción durante el lote de referencia y escenarios crecientes. Si el usuario no puede interrumpir la simulación o editar con fluidez, probar B y comparar los mismos resultados y el uso de memoria antes de migrar. Un motor remoto requeriría revisar RNF-03.
 
@@ -33,3 +33,26 @@ El editor puede perder respuesta durante una ejecución extensa. Medir la intera
 Repetir la misma corrida y comparar hitos y saldos (RNF-01). Mostrar la fórmula y las entradas de las 20 facturas pendientes (RNF-02). Verificar que la corrida no envía datos fuera del navegador (RNF-03). Comprobar que 100 entradas equivalen a 80 salidas y 20 pendientes, sin duplicados (RNF-04).
 
 Referencias de preparación: [SWEBOK v4, capítulos 2, 3 y 16](https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf) y [caso de interfaces de Amazon](https://nordicapis.com/the-bezos-api-mandate-amazons-manifesto-for-externalization/). En FALLBACK los contratos explícitos separan módulos dentro del navegador.
+
+
+## Vistas del MVP
+
+[Componentes y contratos](imagenes/diagrama_componentes.png) · [Despliegue](imagenes/diagrama_despliegue.png) · [Clases](imagenes/diagrama_clases.png)
+
+Las dos primeras vistas usan bloques y flechas de interacción. La tercera usa UML. Las fuentes PlantUML se conservan junto a este documento. El backend de negocio es un conjunto de módulos locales. Amplify distribuye archivos estáticos. Se propone IndexedDB para conservar datos en el mismo origen y perfil (RF-01). No se presupone una base remota, una API bancaria ni un servidor de inferencia. El historial local puede alterarse y solo demuestra gobierno simulado.
+
+## Revisión del modelo de dominio
+
+Las decisiones siguientes provienen de cambios de requisitos aprobados antes de la revisión de las clases. Su representación UML queda pendiente de validación.
+
+| Propuesta inicial | Cambio aplicado | Motivo |
+|---|---|---|
+| Adelantar la prueba de fallas sobre el proceso disponible | [CR-002](../01-requirements/CR-002.md) distingue versiones AS-IS y TO-BE. El escenario de recuperación referencia la versión transformada. | Medir la recuperación con los recursos que realmente conserva el proceso transformado y comparar con su ejecución normal. |
+| Tratar el gobierno como una etapa final | [CR-001](../01-requirements/CR-001.md) y CR-002 incorporan decisiones a los eventos a lo largo del ciclo. | Separar ejecución y autorización, registrar rechazos y permitir que el comité revise el cumplimiento de la política de Tecnología. |
+
+### Reglas de lectura y validación
+
+- RF-01. Una versión pertenece a un proceso y conserva sus propias tareas. Una tarea de origen contiene sus rutas. El destino es opcional durante la edición y obligatorio para ejecutar una ruta. Conservar las versiones que tengan corridas referenciadas.
+- RF-02, RF-04 y RF-05. Un escenario reúne una o más versiones, una por proceso participante. Cada ejecución tiene sus propias colas y eventos. Los parámetros de cada corrida se congelan para reproducirla. Una comparación requiere dos o más ejecuciones compatibles (RF-08).
+- RF-06 y RD-04. La asignación pertenece al escenario. El recurso se comparte entre tareas sin duplicar su capacidad por turno. Se propone diferenciar recursos por tipo y habilidades, sin herencia mientras compartan las mismas reglas de asignación.
+- RF-09 y RF-10. Un evento conserva cero o más decisiones. Registrar identidad sintética, rol, instante, resultado y motivo. En pagos, rechazar la autorización del propio ejecutor aunque cambie de rol. Un acuse incierto exige conciliación y autorización antes de reintentar (RD-02).

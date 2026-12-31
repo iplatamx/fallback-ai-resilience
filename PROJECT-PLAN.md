@@ -69,7 +69,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [x] M3-B — Aprobados el [Sprint 1](docs/03-sdlc/03-backlog/sprint1_planning.md), las [ocho tareas](docs/03-sdlc/03-backlog/tareas_tecnicas.md) registradas en el README del [tablero](https://github.com/users/iplatamx/projects/4) y la [definición de terminado](docs/03-sdlc/03-backlog/definition_of_done.md).
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
   - [x] [Matriz inicial](docs/03-sdlc/04-traceability/matriz.md) de requisitos, historias y pruebas previstas. Código y ejecución pendientes.
-- [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Revisar [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
+- [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
