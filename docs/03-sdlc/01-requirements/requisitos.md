@@ -9,7 +9,7 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 | ID | Resultado que debe obtener el usuario | Origen | Por resolver |
 |---|---|---|---|
 | RF-01 | Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
-| RF-02 | Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | ¿Qué evento define cumplimiento? |
+| RF-02 | Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | Resuelto en RD-01. |
 | RF-03 | Comparar por tarea el método actual con captura digital, reglas, IA asistida y agentes. Explicar los datos y supuestos de cada recomendación. | A, H, E4 | ¿Cómo priorizar alternativas empatadas? |
 | RF-04 | Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
 | RF-05 | Ensayar suspensión, reasignación y operación manual o híbrida. Mostrar el impacto en el proceso que cede personal. | G, E2–3 | ¿Qué prioridad tiene cada cola? |
@@ -30,7 +30,7 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 
 | ID | Regla propuesta | Origen | Por resolver |
 |---|---|---|---|
-| RD-01 | Contar como pago puntual el confirmado hasta el corte inclusive. Registrar envío, confirmación y conciliación por separado. | E1, P | ¿Debe exigirse conciliación al corte? |
+| RD-01 | Configurar el hito por proceso. El piloto inicia con confirmación positiva y admite envío o conciliación. Corte inclusivo y registro separado de los tres eventos. | E1, P, [decisión 1](revision_SRS.md) | Resuelto. |
 | RD-02 | Si falta acuse, apartar el pago y exigir conciliación y autorización antes de reintentar. | P, E5 | ¿Quién autoriza? |
 | RD-03 | Sin canal autorizado, suspender envíos y permitir solo tareas con insumos disponibles. Conservar la separación entre revisión y autorización. | P, E2–5 | ¿Qué canal alterno existe? |
 | RD-04 | Asignar solo personal habilitado y disponible. Cada minuto asignado consume capacidad una sola vez. | G, E2 | ¿Las tareas se pueden interrumpir? |

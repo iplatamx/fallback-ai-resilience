@@ -13,7 +13,7 @@ Los tres actores representan responsabilidades que pueden recaer en una misma pe
 | Caso | Actor | Objetivo | Resultado esperado y excepciones | Requisito |
 |---|---|---|---|---|
 | CU-01 | Analista de procesos | Modelar el proceso | Construye el flujo de pagos y define rutas, roles y plazos. Si una ruta queda sin salida, el editor señala el punto y bloquea la simulación. | RF-01 |
-| CU-02 | Analista de procesos | Simular la operación actual | Ejecuta un lote con la dotación disponible y consulta saldos al corte. Si falta una tasa necesaria, identifica la tarea sin estimar su rendimiento. | RF-02 |
+| CU-02 | Analista de procesos | Simular la operación actual | Selecciona el hito de cumplimiento o conserva la confirmación positiva del piloto. Ejecuta un lote con la dotación disponible y consulta saldos al corte. Si falta una tasa necesaria, identifica la tarea sin estimar su rendimiento. | RF-02 |
 | CU-03 | Responsable de transformación | Evaluar cambios por tarea | Selecciona una tarea y revisa opciones de captura digital, reglas, IA asistida o agentes frente al método actual. Cada recomendación muestra sus supuestos. | RF-03 |
 | CU-08 | Responsable de transformación | Comparar los resultados | Selecciona escenarios de igual carga y horizonte. Compara productividad, beneficio, riesgo y reversibilidad. Con costos incompletos, conserva las métricas operativas y omite el beneficio neto. | RF-08 |
 | CU-04 | Supervisor de continuidad | Simular un pico o una falla | Define evento, inicio y duración. Distingue tareas que siguen activas de aquellas que se bloquean, tanto en la línea base como en una alternativa. | RF-04 |

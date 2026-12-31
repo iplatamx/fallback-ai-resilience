@@ -1,6 +1,6 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Borrador 0.1 · 31 de diciembre de 2026**
+**M2-A · 3.2–3.4 · Borrador 0.2 · 31 de diciembre de 2026**
 Estructura simplificada de IEEE 830-1998. Pendiente de decisión del responsable. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
@@ -23,7 +23,7 @@ Quedan fuera la conexión con bancos o sistemas productivos, la ejecución de pa
 | TO-BE | Variante propuesta del proceso. |
 | WHAT-IF | Ensayo de un evento bajo condiciones definidas. |
 | ERP | Sistema de planificación de recursos empresariales representado en el flujo. |
-| Acuse | Mensaje simulado del banco. Solo una confirmación positiva acredita el pago según RD-01. |
+| Acuse | Mensaje simulado del banco. Un acuse de recepción por sí solo no confirma el pago. |
 | Corte | Instante límite de cumplimiento. El horizonte de simulación puede terminar después del corte. |
 | Fallback | Ruta autorizada para continuar total o parcialmente durante una interrupción. |
 | Atraso | Casos pendientes cuyo plazo ya venció. Un caso pendiente aún en plazo no forma parte del atraso. |
@@ -68,10 +68,13 @@ El editor debe permitir crear o editar una plantilla, conectar tareas y decision
 
 #### RF-02 · Simular la operación actual · CU-02
 
-El simulador debe calcular entradas, cierres correctos, horas utilizadas y pendientes por etapa al corte y al final. Debe admitir una línea base sin IA e identificar tasas faltantes.
+El simulador debe calcular entradas, cierres correctos, horas utilizadas y pendientes por etapa al corte y al final. Antes de ejecutar, el analista podrá elegir el hito de cumplimiento por proceso. El informe mostrará el hito, el corte y los tres tiempos registrados, indicando los eventos pendientes. Debe admitir una línea base sin IA e identificar tasas faltantes.
 
 - **RF-02-AC-1** Dado que llegan 100 facturas juntas a una etapa sin IA con capacidad de 80 por hora, cuando transcurre una hora sin bloqueos, entonces hay 80 validadas y 20 pendientes.
 - **RF-02-AC-2** Dado que falta la tasa de validación y no hay duración equivalente, cuando se inicia el cálculo, entonces se identifica la tarea y se omite su estimación.
+
+- **RF-02-AC-3** Dado que el envío ocurre a las 14:55, la confirmación positiva a las 15:00 y la conciliación a las 15:10, cuando se evalúa el corte de las 15:00, entonces se cumple por envío y por confirmación, y se incumple por conciliación. Sin selección explícita en el piloto, se aplica confirmación positiva.
+- **RF-02-AC-4** Dado que solo hay envío al corte, cuando se selecciona envío, entonces el informe muestra envío puntual y confirmación pendiente. Con el criterio inicial, el caso no cumple al corte. En ambos casos RD-02 impide el reenvío automático.
 
 #### RF-03 · Proponer alternativas por tarea · CU-03
 
@@ -110,7 +113,7 @@ El sistema debe registrar el retorno del servicio y, por separado, el primer ins
 
 #### RF-08 · Comparar resultados · CU-08
 
-El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad con iguales entradas, turnos, evento y horizonte. Debe identificar diferencias de configuración y separar costo de preparación, supervisión y retrasos.
+El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad con iguales entradas, turnos, evento y horizonte. Para comparar cumplimiento, debe usar el mismo hito y corte en ambas variantes o indicar que los resultados no son comparables. Debe identificar diferencias de configuración y separar costo de preparación, supervisión y retrasos.
 
 - **RF-08-AC-1** Dado que dos escenarios comparables cuestan 200 y 180 unidades monetarias y cierran correctamente 100 y 90 pagos, cuando se calcula el costo por cierre, entonces ambos muestran 2 unidades por pago.
 - **RF-08-AC-2** Dado que una variante no tiene cierres y carece de costos de preparación, cuando se compara, entonces el costo unitario figura como no calculable, se omite el beneficio neto y se muestran los pendientes.
@@ -137,7 +140,7 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 
 | ID | Regla del piloto | Aplicación |
 |---|---|---|
-| RD-01 | Provisionalmente, un pago cumple si recibe confirmación positiva a más tardar en el corte. Registrar por separado envío, confirmación y conciliación. | RF-02, RF-07, RF-08 |
+| RD-01 | Cada proceso define su hito de cumplimiento. El piloto ofrece envío, confirmación bancaria positiva (predeterminada) o conciliación completada. Se cumple si el hito ocurrió antes del corte o exactamente al corte. Un evento posterior no corrige el incumplimiento histórico. Registrar los tres eventos por separado. Cumplir el plazo de envío no acredita el pago. | RF-02, RF-07, RF-08 |
 | RD-02 | Un envío sin acuse queda apartado hasta conciliar y autorizar el reintento. El retorno del canal no autoriza el reenvío. | RF-01, RF-05 |
 | RD-03 | Sin canal autorizado se suspende la transmisión. Pueden continuar tareas con insumos disponibles. Separar revisión y autorización humana. | RF-01, RF-03, RF-04, RF-05 |
 | RD-04 | Asignar perfiles habilitados dentro de su turno y contabilizar cada minuto una sola vez entre procesos. | RF-02, RF-05, RF-06 |
