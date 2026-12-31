@@ -1,6 +1,6 @@
 # Revisión técnica · M2-A · Paso 6
 
-31 de diciembre de 2026 · [SRS 0.5](SRS_final.md) · Pendiente de revisión humana.
+31 de diciembre de 2026 · [SRS v1.0](SRS_final.md) · Revisión humana concluida.
 
 Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos](contraste_entrevistas.md), la [clasificación](requisitos.md), los [casos](casos_de_uso.md) y el [diagrama](casos_de_uso.svg). Los ejemplos prueban la coherencia aritmética de la especificación. El comportamiento de la aplicación queda por probar.
 
@@ -15,7 +15,7 @@ Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos]
 
 ## Decisiones humanas
 
-El responsable separó la recopilación externa del avance del plan. Las respuestas reales podrán modificar requisitos con trazabilidad. Las cuatro decisiones de alcance están registradas. La aprobación integral del documento sigue pendiente.
+El responsable separó la recopilación externa del avance del plan. Las respuestas reales podrán modificar requisitos con trazabilidad. Las cuatro decisiones de alcance están registradas. El responsable aprobó el conjunto de requisitos y criterios.
 
 1. **Cumplimiento al corte · Aprobada el 31 de diciembre de 2026.** El responsable eligió D para adaptar el hito al proceso y B como valor inicial del piloto. Se ajustaron CU-02, RF-02, RF-08 y RD-01. Al corte de las 15:00, con envío 14:55, confirmación 15:00 y conciliación 15:10, cumplen los dos primeros hitos. Sin confirmación, solo cumple el envío. Verificación de escritorio, pendiente de prueba en software.
 2. **Operación · Aprobada el 31 de diciembre de 2026.** El responsable aprobó configurar siete controles por proceso para aplicar el modelo en distintos sectores. Se actualizaron CU-01, CU-05, RF-01, RF-05 y RD-02 a RD-04. Los cinco criterios nuevos cubren separación de funciones, supervisión, suspensión, reintentos y vencimientos. Queda probarlos en software. Para el piloto aún deben especificarse roles, canales, límites de ciclos, interrupciones, desempates y prioridad cuando criticidad y plazo entren en conflicto.
@@ -26,4 +26,10 @@ El responsable separó la recopilación externa del avance del plan. Las respues
 
 Cobertura de 8 RF, 4 RNF y 5 RD, con 36 criterios distribuidos entre ocho casos. Se verificaron identificadores, referencias y correspondencia de CU-02 entre el texto y el diagrama. La reproducción, el aislamiento de ramas y la recuperación entre sesiones requerirán pruebas del motor. Antes de ejecutar el piloto deben concretarse los parámetros operativos de la decisión 2 y los valores de cada escenario de la decisión 3.
 
-La revisión técnica cubre los ocho casos del diagrama. La aprobación del SRS queda pendiente.
+La revisión técnica cubre los ocho casos del diagrama.
+
+## Aprobación de la línea base
+
+El 31 de diciembre de 2026 el responsable aprobó el cierre de M2-A y el SRS v1.0. La versión conserva el contenido funcional del borrador 0.5, con 8 RF, 4 RNF, 5 RD y 36 criterios de aceptación. Las cuatro decisiones de alcance quedan incorporadas.
+
+La aprobación cubre la especificación. La calibración de los escenarios, las pruebas de implementación y la [validación externa](validacion_externa.md) continúan por separado. Para modificar la línea base, registrar el hallazgo, los identificadores afectados, la decisión y la nueva versión.

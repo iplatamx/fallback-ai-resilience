@@ -45,17 +45,17 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] Registrar la [elección personal del agente](docs/03-sdlc/S01_A2/herramientas_agentes.md#elección-personal) en M1-C.
   - [x] Aprobar [M1-C](docs/03-sdlc/3.1-entorno.md#cotejo-con-sdlc-v1).
   - [x] [M1-R](docs/03-sdlc/3.1-entorno.md#cierre-del-módulo-1) Completar la reflexión y aprobar el cierre del módulo.
-- [ ] 3.2 Elaborar la especificación de requerimientos (SRS) a partir del [alcance aprobado](docs/03-sdlc/01-requirements/proyecto_base.md).
+- [x] 3.2 Elaborar la especificación de requerimientos (SRS) a partir del [alcance aprobado](docs/03-sdlc/01-requirements/proyecto_base.md).
   - [x] Acordar el problema, la arquitectura inicial y el plazo del [MVP](docs/03-sdlc/01-requirements/proyecto_base.md).
   - [x] Documentar el [ensayo simulado](docs/03-sdlc/01-requirements/transcript_entrevista.md#ensayo-simulado) y sus hipótesis.
   - [x] [Comparar las dos simulaciones](docs/03-sdlc/01-requirements/contraste_entrevistas.md) y preparar preguntas de validación.
   - [x] Cerrar la elicitación inicial con las fuentes separadas en el [registro](docs/03-sdlc/01-requirements/transcript_entrevista.md).
   - [x] Modelar los [casos de uso](docs/03-sdlc/01-requirements/casos_de_uso.md) de los ocho RF.
-  - [x] Redactar el [SRS provisional](docs/03-sdlc/01-requirements/SRS_final.md).
-  - [ ] Resolver la [revisión del SRS](docs/03-sdlc/01-requirements/revision_SRS.md) y aprobar la especificación.
-  - [ ] En paralelo, [contrastar las hipótesis con participantes reales](docs/03-sdlc/01-requirements/validacion_externa.md). La recopilación continúa sin bloquear el análisis.
+  - [x] Redactar el [SRS v1.0](docs/03-sdlc/01-requirements/SRS_final.md).
+  - [x] Resolver la [revisión del SRS](docs/03-sdlc/01-requirements/revision_SRS.md) y aprobar la especificación.
+- [ ] En paralelo, [contrastar las hipótesis con participantes reales](docs/03-sdlc/01-requirements/validacion_externa.md). La recopilación continúa sin bloquear el análisis.
 - [x] 3.3 Usar como base de modelado la [clasificación de requisitos y reglas](docs/03-sdlc/01-requirements/requisitos.md).
-- [x] 3.4 Definir [36 criterios de aceptación propuestos](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
+- [x] 3.4 Definir [36 criterios de aceptación aprobados](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).

@@ -1,7 +1,7 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Borrador 0.5 · 31 de diciembre de 2026**
-Estructura simplificada de IEEE 830-1998. Pendiente de decisión del responsable. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
+**M2-A · 3.2–3.4 · Línea base v1.0 · 31 de diciembre de 2026**
+Estructura simplificada de IEEE 830-1998. Aprobada por el responsable el 31 de diciembre de 2026. Véase el [registro de aprobación](revision_SRS.md#aprobación-de-la-línea-base). Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
 
