@@ -1,7 +1,7 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Línea base v1.0 · 31 de diciembre de 2026**
-Estructura simplificada de IEEE 830-1998. Aprobada por el responsable el 31 de diciembre de 2026. Véase el [registro de aprobación](revision_SRS.md#aprobación-de-la-línea-base). Los criterios describen el comportamiento esperado de un producto aún sin implementar.
+**M2-A · 3.2–3.4 · Línea base v1.1 · 31 de diciembre de 2026**
+Estructura simplificada de IEEE 830-1998. Aprobada por el responsable el 31 de diciembre de 2026. Véase el [registro de la CR-001](CR-001.md). Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
 
@@ -79,8 +79,8 @@ El usuario puede guardar procesos y escenarios entre sesiones en el mismo navega
 
 | Rol | Decisión | Casos de uso |
 |---|---|---|
-| Analista de procesos | Cómo representar la operación y medir su capacidad inicial | CU-01, CU-02 |
-| Responsable de transformación | Qué alternativa conviene evaluar y conservar | CU-03, CU-08 |
+| Analista de procesos | Cómo representar la operación y medir su capacidad inicial | CU-01, CU-02, CU-09 |
+| Responsable de transformación | Qué alternativa conviene evaluar y conservar | CU-03, CU-08, CU-10 |
 | Supervisor de continuidad | Qué trabajo puede continuar, con qué recursos y hasta cuándo | CU-04 a CU-07 |
 
 Son responsabilidades del simulador. Las autorizaciones del proceso de pagos se modelan por separado. Véase el [diagrama UML](casos_de_uso.svg).
@@ -181,6 +181,22 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 - **RF-08-AC-4** Dado que hay dos variantes comparables, cuando se abre el tablero, entonces se muestran simultáneamente sus cuatro dimensiones de resultado y se identifican los datos faltantes.
 - **RF-08-AC-5** Dado que el tablero muestra un costo unitario, cuando se abre su detalle, entonces se ven la fórmula, la moneda, los costos incluidos, los cierres y el origen de las entradas.
 
+#### RF-09 · Simular permisos y separación de funciones · CU-09
+
+El analista debe poder elegir un perfil sintético, un proceso, una versión y una acción. Antes de cambiar el estado, el simulador debe mostrar si la política del capítulo 4 permite la acción y por qué. Ante denegación conserva la versión anterior y registra el intento. Las credenciales y los roles reales del operador quedan fuera del escenario.
+
+- **RF-09-AC-1** Dado que el agente propone una modificación sobre un proceso autorizado, cuando intenta aprobarla, entonces se rechaza la aprobación y la versión vigente permanece intacta.
+- **RF-09-AC-2** Dado que un responsable creó una versión como analista, cuando intenta aprobarla como dueño del proceso con el mismo identificador, entonces se bloquea la autoaprobación incluso tras cambiar de rol.
+- **RF-09-AC-3** Dado que una propuesta espera revisión, cuando otro perfil humano habilitado la aprueba dentro de su ámbito, entonces se activa la versión aprobada en el escenario y se conserva el vínculo con la anterior.
+- **RF-09-AC-4** Dado que un administrador carece de autorización específica de eliminación, cuando intenta borrar el modelo, entonces se rechaza la solicitud y se conserva el modelo.
+
+#### RF-10 · Auditar decisiones · CU-10
+
+El responsable de transformación debe poder reconstruir para el comité el historial de un proceso y filtrar por versión, perfil y resultado. Las entradas deben distinguir propuestas, aprobaciones, rechazos y eliminaciones. La revisión es de solo lectura.
+
+- **RF-10-AC-1** Dado que un agente propuso un cambio y una persona lo aprobó, cuando se consulta esa versión, entonces aparecen las dos acciones en orden con su fecha simulada, responsables sintéticos, versiones, decisión y motivo.
+- **RF-10-AC-2** Dado que se rechazó una autoaprobación, cuando el auditor filtra los rechazos, entonces ve el intento y su regla sin poder editar la evidencia ni el modelo.
+
 #### Indicadores de comparación
 
 | Dimensión | Cálculo e interpretación |
@@ -228,3 +244,31 @@ El modelador conserva la configuración de cada escenario. Los valores iniciales
 | RD-03 | Sin canal autorizado se suspende la transmisión. Pueden continuar tareas con insumos disponibles. Separar ejecución y revisión de la autorización humana. Solo se admiten alternativas previamente autorizadas y viables. | RF-01, RF-03, RF-04, RF-05 |
 | RD-04 | Asignar perfiles disponibles con conocimientos, habilidades y permisos para la tarea dentro de su turno y contabilizar cada minuto una sola vez entre procesos. | RF-02, RF-05, RF-06 |
 | RD-05 | Sin costos suficientes se omite rentabilidad. Sin cierres no se divide. Las horas liberadas solo se monetizan como ahorro si se acredita gasto evitable. | RF-08 |
+
+## 4. Gobierno, seguridad y control de agentes de IA
+
+### 4.1 Política del escenario
+
+La Dirección de Tecnología define y autoriza la política de acceso. Se aplica control de acceso basado en roles (RBAC), mínimo privilegio y denegación por defecto. Los permisos se limitan al proceso asignado. La matriz regula cambios del modelo y no concede facultades para operar pagos.
+
+| Perfil simulado | Consultar | Modelar | Simular | Aprobar | Eliminar |
+|---|---|---|---|---|---|
+| Dirección de Tecnología | Sí | No | Sí | Sí | Sí |
+| Administrador | Sí | Sí | Sí | No | Con autorización específica |
+| Dueño del proceso | Sí | Sí | Sí | Sí | No |
+| Analista de procesos | Sí | Sí | Sí | No | No |
+| Supervisor de continuidad | Sí | No | Sí | No | No |
+| Auditor | Sí | No | No | No | No |
+| Agente de IA | Sí | Solo proponer | Sí | No | No |
+
+Una modificación crea una propuesta separada de la versión aprobada. Nadie puede aprobar su propio cambio. La comparación se hace por identidad sintética, incluso si una persona desempeña varios roles. La Dirección debe autorizar previamente cada eliminación delegada al administrador. Eliminar un modelo del escenario conserva el registro de la acción.
+
+### 4.2 Límites del agente
+
+El agente puede analizar procesos autorizados, detectar oportunidades, proponer digitalización o automatización, ensayar variantes y generar recomendaciones e informes. No puede aprobar, asignar permisos, borrar información, sustituir la versión vigente por sí mismo ni intervenir en producción. La revisión de un cambio de modelo no sustituye la autorización de pagos de RD-03.
+
+### 4.3 Supervisión y alcance empresarial
+
+El Comité de Gobierno de Tecnología e Inteligencia Artificial reúne a Dirección de Tecnología, Seguridad de la Información, Riesgo Operacional, Auditoría, responsables de procesos y especialistas en IA. Revisa la trazabilidad de cambios y excepciones. Para cada intento se registra proceso, instante simulado, identidad sintética, rol, acción, versión de origen, versión resultante si existe, decisión y motivo.
+
+El MVP reproduce estas reglas con perfiles sintéticos y un historial local. La persona que controla el navegador puede alterar el almacenamiento local. Una implantación empresarial requeriría autenticación, autorización en el servidor para cada operación, gestión de identidades y evidencia de auditoría protegida e independiente del navegador. Esas garantías quedan fuera del MVP.

@@ -1,6 +1,6 @@
 # Revisión técnica · M2-A · Paso 6
 
-31 de diciembre de 2026 · [SRS v1.0](SRS_final.md) · Revisión humana concluida.
+31 de diciembre de 2026 · [SRS v1.1](SRS_final.md) · Revisión humana concluida.
 
 Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos](contraste_entrevistas.md), la [clasificación](requisitos.md), los [casos](casos_de_uso.md) y el [diagrama](casos_de_uso.svg). Los ejemplos prueban la coherencia aritmética de la especificación. El comportamiento de la aplicación queda por probar.
 
@@ -22,7 +22,7 @@ El responsable separó la recopilación externa del avance del plan. Las respues
 3. **Escenarios · Aprobada el 31 de diciembre de 2026.** El responsable aprobó ocho dimensiones y ocho plantillas editables, combinables, guardables y comparables para ensayar contingencias bajo condiciones comunes. CU-04 y CU-08 recogen la gestión de variantes. RF-04-AC-3 y RF-04-AC-4 cubren combinación y recuperación, RF-05-AC-6 comprueba capacidad compartida y RF-08-AC-3 compara estrategias. La aprobación permite configurar valores sin fijar tiempos, tasas ni costos reales. Se distingue capacidad agrupada de trabajo individual. La persistencia entre sesiones queda en la decisión 4.
 4. **Diseño · Aprobada el 31 de diciembre de 2026.** El responsable aprobó la persistencia local, el intercambio JSON, la simulación por eventos discretos con semilla y orden estable, el historial, el tablero con detalle y los controles de tiempo e intervención humana. El objetivo es repetir decisiones alternativas desde un estado común. RF-01, RF-02, RF-04 y RF-08 incorporan nueve criterios adicionales. CU-02 refleja el control de la simulación en ambas representaciones del diagrama. El orden concreto de eventos y la identificación por caso e intento se proponen para implementación.
 
-## Resultado de la revisión documental
+## Resultado de la revisión documental de v1.0
 
 Cobertura de 8 RF, 4 RNF y 5 RD, con 36 criterios distribuidos entre ocho casos. Se verificaron identificadores, referencias y correspondencia de CU-02 entre el texto y el diagrama. La reproducción, el aislamiento de ramas y la recuperación entre sesiones requerirán pruebas del motor. Antes de ejecutar el piloto deben concretarse los parámetros operativos de la decisión 2 y los valores de cada escenario de la decisión 3.
 
@@ -33,3 +33,7 @@ La revisión técnica cubre los ocho casos del diagrama.
 El 31 de diciembre de 2026 el responsable aprobó el cierre de M2-A y el SRS v1.0. La versión conserva el contenido funcional del borrador 0.5, con 8 RF, 4 RNF, 5 RD y 36 criterios de aceptación. Las cuatro decisiones de alcance quedan incorporadas.
 
 La aprobación cubre la especificación. La calibración de los escenarios, las pruebas de implementación y la [validación externa](validacion_externa.md) continúan por separado. Para modificar la línea base, registrar el hallazgo, los identificadores afectados, la decisión y la nueva versión.
+
+## Revisión de la línea base v1.1
+
+La [CR-001](CR-001.md) aprobada el 31 de diciembre de 2026 incorpora el gobierno de cambios y la auditoría simulada. Se conservan los 36 criterios originales y se agregan seis criterios de verificación. La matriz distingue al operador de los perfiles simulados. Las acciones del agente y los rechazos quedan trazados en CU-09 y CU-10. Se comprobaron los identificadores y las relaciones documentales. La prueba de los controles en ejecución sigue pendiente.

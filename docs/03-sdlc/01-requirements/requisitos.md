@@ -1,4 +1,4 @@
-# 3.3 · Requisitos de FALLBACK para revisión
+# 3.3 · Requisitos de FALLBACK · v1.1
 
 M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a proveedores. La [validación externa](validacion_externa.md) sigue en paralelo.
 
@@ -16,6 +16,8 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 | RF-06 | Variar la práctica manual por rol y tarea y comparar capacidad y pendientes con una referencia manual previa. | A, G, C | ¿Qué referencias se podrán calibrar? |
 | RF-07 | Distinguir hora de restablecimiento técnico y hora de eliminación del atraso. Si queda trabajo al final, mostrar saldo y recuperación pendiente. | G, E3 | ¿Qué horizonte usará el piloto? |
 | RF-08 | Comparar en paralelo variantes guardadas por cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
+| RF-09 | Simular permisos por rol, impedir autoaprobaciones y limitar al agente. | [CR-001](CR-001.md) | Autorización específica para eliminación delegada. |
+| RF-10 | Consultar el historial de cambios e intentos para el comité. | [CR-001](CR-001.md) | Evidencia local de simulación. |
 
 ## Atributos de calidad
 

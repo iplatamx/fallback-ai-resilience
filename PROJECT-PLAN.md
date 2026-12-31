@@ -50,12 +50,13 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] Documentar el [ensayo simulado](docs/03-sdlc/01-requirements/transcript_entrevista.md#ensayo-simulado) y sus hipótesis.
   - [x] [Comparar las dos simulaciones](docs/03-sdlc/01-requirements/contraste_entrevistas.md) y preparar preguntas de validación.
   - [x] Cerrar la elicitación inicial con las fuentes separadas en el [registro](docs/03-sdlc/01-requirements/transcript_entrevista.md).
-  - [x] Modelar los [casos de uso](docs/03-sdlc/01-requirements/casos_de_uso.md) de los ocho RF.
-  - [x] Redactar el [SRS v1.0](docs/03-sdlc/01-requirements/SRS_final.md).
+  - [x] Modelar los [casos de uso](docs/03-sdlc/01-requirements/casos_de_uso.md) de los diez RF.
+  - [x] Actualizar la línea base mediante [CR-001](docs/03-sdlc/01-requirements/CR-001.md) y registrar el [SRS v1.1](docs/03-sdlc/01-requirements/SRS_final.md).
   - [x] Resolver la [revisión del SRS](docs/03-sdlc/01-requirements/revision_SRS.md) y aprobar la especificación.
 - [ ] En paralelo, [contrastar las hipótesis con participantes reales](docs/03-sdlc/01-requirements/validacion_externa.md). La recopilación continúa sin bloquear el análisis.
 - [x] 3.3 Usar como base de modelado la [clasificación de requisitos y reglas](docs/03-sdlc/01-requirements/requisitos.md).
-- [x] 3.4 Definir [36 criterios de aceptación aprobados](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
+- [x] 3.4 Definir [42 criterios de aceptación](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
+- [x] M2-R · Reflexión individual realizada el 31 de diciembre de 2026.
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).

@@ -20,6 +20,10 @@ Los tres actores representan responsabilidades que pueden recaer en una misma pe
 | CU-05 | Supervisor de continuidad | Ensayar la contingencia | Elige suspensión, trabajo manual o híbrido y revisa la capacidad de otros procesos tras reasignar personal. Prioriza por criticidad y vencimiento. Rechaza traslados sin habilitación, reintentos sin conciliación ante incertidumbre y envíos sin canal autorizado. | RF-05 |
 | CU-06 | Supervisor de continuidad | Variar la práctica manual | Durante el cálculo de capacidad, cambia la duración manual por tarea y rol. Compara pendientes con la referencia manual sin deducir pérdida de habilidades por el mero paso del tiempo. | RF-06 |
 | CU-07 | Supervisor de continuidad | Medir la recuperación | Consulta cuándo vuelve el servicio y cuándo se elimina el atraso. Si el horizonte termina antes, muestra los pendientes y deja abierta la recuperación operativa. | RF-07 |
+| CU-09 | Analista de procesos | Simular permisos por rol | Ensaya una solicitud con una identidad sintética. Si se deniega, conserva la versión y registra el motivo. | RF-09 |
+| CU-10 | Responsable de transformación | Auditar decisiones | Reconstruye cambios y rechazos para el comité con una vista de solo lectura. | RF-10 |
+
+Los actores del diagrama operan el simulador. Los siete perfiles de la [matriz](SRS_final.md#41-política-del-escenario) forman parte del escenario que ensayan.
 
 ## Relación opcional
 
@@ -34,4 +38,4 @@ CU-08 puede comparar ejecuciones previas. No requiere volver a ejecutar CU-02 ni
 3. El supervisor simula la indisponibilidad de IA y ensaya una ruta manual. Repite el ejercicio variando la práctica según el [ejemplo de capacidad](../gemelos.md#comprobación-de-capacidad).
 4. El supervisor mide el atraso después del restablecimiento. El responsable compara los resultados bajo la misma demanda y horizonte.
 
-Los ocho RF tienen representación. Los atributos de calidad y las reglas del dominio restringen los casos y se detallarán en el SRS. Los resultados del recorrido siguen pendientes de implementación.
+Los diez RF tienen representación. Los atributos de calidad y las reglas del dominio restringen los casos y se detallarán en el SRS. Los resultados del recorrido siguen pendientes de implementación.
