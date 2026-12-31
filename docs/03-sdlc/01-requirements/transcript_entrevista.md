@@ -45,4 +45,12 @@ La mejora del 20 % es un ejemplo para la revisión de facturas. Conviene pregunt
 
 ## Entrevista real
 
-Pendiente. Se han recibido 0 de 6 respuestas. Recoger las respuestas en orden y contrastar las hipótesis antes de incorporarlas a la especificación.
+### Apertura sobre adopción tecnológica
+
+**Pregunta inicial fuera del guion.** Desde tu experiencia profesional, ¿qué problemas enfrentan actualmente las organizaciones al digitalizar y automatizar sus procesos de negocio, especialmente cuando incorporan inteligencia artificial y agentes autónomos?
+
+**Respuesta textual.** Pienso que incertidumbre porque es una tecnologia que cada dia se torna mas madura y por lo tanto se vuelve predecible. Adicional que hay muchas veces confusion en la tecnología... estamos llegando incluso a decir que todo lo nuevo que se implemente es IA, cuando no es asi.
+
+### Piloto de pagos a proveedores
+
+Pendientes las seis preguntas del guion. La apertura aporta contexto para la pregunta 4.
