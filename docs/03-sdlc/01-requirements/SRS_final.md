@@ -1,6 +1,6 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Borrador 0.3 · 31 de diciembre de 2026**
+**M2-A · 3.2–3.4 · Borrador 0.4 · 31 de diciembre de 2026**
 Estructura simplificada de IEEE 830-1998. Pendiente de decisión del responsable. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
@@ -38,6 +38,34 @@ Aplicación web con React y TypeScript, prevista para publicación en AWS Amplif
 ### 2.2 Funciones
 
 El [piloto](../procesos.md) recorre recepción, validación, registro en ERP, autorización, generación del lote, transmisión, confirmación y conciliación. Un usuario puede simular el flujo actual, introducir un cambio y ensayar la misma falla en ambas versiones. La comparación separa las facturas validadas de los pagos confirmados y muestra si el atraso se desplaza a otra cola.
+
+#### Escenarios configurables
+
+El usuario puede partir de una plantilla, modificar sus valores, combinar eventos y estrategias, guardar variantes y comparar ejecuciones. Cada variante identifica el proceso de referencia, las plantillas utilizadas, los cambios, los controles y los supuestos. Los valores de los ejemplos son datos sintéticos editables.
+
+| Dimensión | Parámetros | Uso en el piloto |
+|---|---|---|
+| Demanda | Volumen, frecuencia y picos por intervalo | Generar las llegadas por proceso. |
+| Tiempo | Horizonte, turnos y plazos | Distinguir el corte del final de la simulación. |
+| Recursos humanos | Dotación, disponibilidad, experiencia, habilidades y productividad por rol | Compartir capacidad sin duplicarla. |
+| Tecnología | Capacidad, disponibilidad y tiempo de recuperación por sistema | Identificar tareas bloqueadas y duración del bloqueo. |
+| Inteligencia artificial | Proporción automatizada, precisión supuesta, tareas dependientes y supervisión | Distinguir casos correctos, errores y revisiones humanas. |
+| Pérdida de habilidades | Tiempo sin práctica, tasa manual y capacitación requerida | Comparar referencias manuales sin inferir deterioro automático. |
+| Finanzas | Operación, inversión, mantenimiento y pérdidas por interrupción | Comparar costos en la misma moneda y período sin duplicar partidas. |
+| Contingencias | Tipo, inicio, duración, alcance, rutas y recursos alternativos | Probar fallas individuales o simultáneas y respuestas autorizadas. |
+
+| Plantilla | Condición o estrategia | Resultado que debe observarse |
+|---|---|---|
+| ESC-01 | Operación normal | Referencia de cierres, costos y pendientes sin perturbaciones añadidas. |
+| ESC-02 | Pico de demanda | Etapas saturadas y cambio en la cola frente a la referencia. |
+| ESC-03 | Falla de sistema convencional | Tareas afectadas por ERP o canal de transmisión y tareas independientes disponibles. |
+| ESC-04 | Indisponibilidad de IA o agentes | Capacidad restante en las tareas dependientes y carga transferida a revisión. |
+| ESC-05 | Retorno a operación humana | Trabajo manual viable y actividades que deben suspenderse si dependen de un sistema obligatorio. |
+| ESC-06 | Recuperación híbrida | Reparto entre personas y sistemas disponibles, incluidos los puntos de supervisión. |
+| ESC-07 | Pérdida de práctica | Diferencia frente a la referencia manual al variar explícitamente la capacidad por rol. |
+| ESC-08 | Fallas simultáneas en procesos con recursos compartidos | Horas asignadas y pendientes por proceso, además del saldo agregado. |
+
+Para ensayar un pico durante una caída de IA, combinar ESC-02 y ESC-04 y guardar dos variantes con ESC-05 y ESC-06 por separado. Conservar las mismas llegadas y la misma interrupción. Si dos estrategias exigen asignaciones incompatibles para la misma tarea e intervalo, solicitar una elección antes de ejecutar. La operación normal se conserva como referencia independiente.
 
 ### 2.3 Usuarios
 
@@ -93,6 +121,9 @@ El usuario debe poder definir picos, interrupciones de sistemas o de IA, su inic
 - **RF-04-AC-1** Dado que una etapa procesa 80 facturas por hora, cuando recibe 150 al inicio de una hora sin otras restricciones, entonces cierra 80 y deja 70 pendientes.
 - **RF-04-AC-2** Dado que hay 100 facturas y capacidad asistida de 120 por hora, cuando la IA falla durante toda la primera hora y el respaldo autorizado procesa 50 por hora, entonces se validan 50 y quedan 50 pendientes.
 
+- **RF-04-AC-3** Dado que están disponibles ESC-01 a ESC-08, cuando el usuario combina ESC-02 con ESC-04 y modifica la duración de la falla, entonces la ejecución refleja el pico y la interrupción durante los intervalos elegidos sin modificar las plantillas.
+- **RF-04-AC-4** Dado que se guardó una variante con ESC-07, cuando se abre en la misma sesión tras modificar la copia de trabajo, entonces se recuperan el rol, la tasa manual, la referencia y los eventos guardados.
+
 #### RF-05 · Ensayar la contingencia · CU-05
 
 El supervisor debe poder suspender tareas, elegir respaldo manual o híbrido y reasignar perfiles disponibles. El sistema debe explicar los rechazos y mostrar el efecto en ambas colas.
@@ -103,6 +134,8 @@ El supervisor debe poder suspender tareas, elegir respaldo manual o híbrido y r
 - **RF-05-AC-3** Dado que falla el canal principal y el único alternativo carece de autorización, cuando se activa la contingencia, entonces se suspenden los envíos, se identifica el motivo y continúan las tareas independientes viables.
 - **RF-05-AC-4** Dado que un pago tiene resultado incierto, cuando se restablece el canal sin conciliación y autorización de reintento, entonces el pago queda apartado y no se genera otra transmisión.
 - **RF-05-AC-5** Dado que dos tareas habilitadas de igual criticidad compiten por el mismo recurso, cuando una vence antes, entonces se atiende primero la de vencimiento más próximo.
+
+- **RF-05-AC-6** Dado que en ESC-08 dos procesos interrumpidos solicitan 45 minutos cada uno del mismo perfil habilitado con 60 minutos disponibles, cuando se asignan 45 al primero, entonces el segundo recibe como máximo 15 y se muestran al menos 30 minutos de demanda sin cubrir en esa cola.
 
 #### RF-06 · Explorar pérdida de práctica · CU-06
 
@@ -124,6 +157,8 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 
 - **RF-08-AC-1** Dado que dos escenarios comparables cuestan 200 y 180 unidades monetarias y cierran correctamente 100 y 90 pagos, cuando se calcula el costo por cierre, entonces ambos muestran 2 unidades por pago.
 - **RF-08-AC-2** Dado que una variante no tiene cierres y carece de costos de preparación, cuando se compara, entonces el costo unitario figura como no calculable, se omite el beneficio neto y se muestran los pendientes.
+
+- **RF-08-AC-3** Dado que se guardaron dos variantes del mismo pico y caída de IA, una con ESC-05 y otra con ESC-06, cuando se comparan con igual carga, turnos, horizonte y corte, entonces se identifica cada estrategia y se muestran sus cierres, pendientes, costos disponibles y capacidad de reversión.
 
 #### Indicadores de comparación
 

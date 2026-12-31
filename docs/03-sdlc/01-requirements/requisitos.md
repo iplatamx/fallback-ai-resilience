@@ -11,11 +11,11 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 | RF-01 | Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Configurar los siete controles de la [decisión 2](revision_SRS.md). Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
 | RF-02 | Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | Resuelto en RD-01. |
 | RF-03 | Comparar por tarea el método actual con captura digital, reglas, IA asistida y agentes. Explicar los datos y supuestos de cada recomendación. | A, H, E4 | ¿Cómo priorizar alternativas empatadas? |
-| RF-04 | Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
+| RF-04 | Modificar, combinar, guardar y reabrir [escenarios](SRS_final.md#escenarios-configurables). Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
 | RF-05 | Ensayar suspensión, reasignación y operación manual o híbrida. Mostrar el impacto en el proceso que cede personal. | G, E2–3 | Criticidad y proximidad al vencimiento. Falta resolver conflictos entre ambas. |
 | RF-06 | Variar la práctica manual por rol y tarea y comparar capacidad y pendientes con una referencia manual previa. | A, G, C | ¿Qué referencias se podrán calibrar? |
 | RF-07 | Distinguir hora de restablecimiento técnico y hora de eliminación del atraso. Si queda trabajo al final, mostrar saldo y recuperación pendiente. | G, E3 | ¿Qué horizonte usará el piloto? |
-| RF-08 | Comparar cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
+| RF-08 | Comparar variantes guardadas por cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
 
 ## Atributos de calidad
 
