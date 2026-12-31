@@ -8,7 +8,7 @@ La primera propuesta de IA adelantaba E4 para demostrar fallas cuanto antes. El 
 
 ## Secuencia técnica propuesta
 
-El orden de implementación no equivale a una asignación de sprint. HU-17 habilita controles antes de transformar. HU-18 permite revisar decisiones. La prioridad individual sigue pendiente de aprobación.
+El orden de implementación no equivale a una asignación de sprint. HU-17 habilita controles antes de transformar. HU-18 permite revisar decisiones. Las estimaciones están aprobadas. Las prioridades individuales son propuestas de planificación.
 
 | Posición | Historia | Épica | Prioridad | Puntos |
 |---:|---|---|---|---:|

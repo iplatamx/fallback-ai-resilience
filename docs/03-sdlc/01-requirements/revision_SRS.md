@@ -39,6 +39,6 @@ La aprobación cubre la especificación. La calibración de los escenarios, las 
 La [CR-001](CR-001.md) aprobada el 31 de diciembre de 2026 incorpora el gobierno de cambios y la auditoría simulada. Se conservan los 36 criterios originales y se agregan seis criterios de verificación. La matriz distingue al operador de los perfiles simulados. Las acciones del agente y los rechazos quedan trazados en CU-09 y CU-10. Se comprobaron los identificadores y las relaciones documentales. La prueba de los controles en ejecución sigue pendiente.
 
 
-## Versión de trabajo v1.2
+## Línea base v1.2
 
-Ver [CR-002](CR-002.md). Se comprobó que HU-10 requiere HU-22 y que las 24 historias cubren los 54 criterios una vez. Falta validar con el responsable los criterios adicionales y las estimaciones. No se han ejecutado pruebas del producto.
+Ver [CR-002](CR-002.md). Se comprobó que HU-10 requiere HU-22 y que las 24 historias cubren los 54 criterios una vez. El responsable aprobó la versión, las 24 historias y los 124 puntos el 31 de diciembre de 2026. No se han ejecutado pruebas del producto.

@@ -1,4 +1,4 @@
-# 3.3 · Requisitos de FALLBACK · v1.2 en revisión
+# 3.3 · Requisitos de FALLBACK · v1.2 aprobada
 
 M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a proveedores. La [validación externa](validacion_externa.md) sigue en paralelo.
 

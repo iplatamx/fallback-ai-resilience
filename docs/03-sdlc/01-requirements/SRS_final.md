@@ -1,7 +1,7 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Versión de trabajo v1.2 · 31 de diciembre de 2026**
-Estructura simplificada de IEEE 830-1998. E6 acordada en la [CR-002](CR-002.md). Los criterios adicionales están sujetos a revisión. La [CR-001](CR-001.md) sigue vigente. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
+**M2-A · 3.2–3.4 · Línea base v1.2 · 31 de diciembre de 2026**
+Estructura simplificada de IEEE 830-1998. E6 acordada en la [CR-002](CR-002.md). Los 54 criterios fueron aprobados el 31 de diciembre de 2026. La [CR-001](CR-001.md) sigue vigente. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
 
