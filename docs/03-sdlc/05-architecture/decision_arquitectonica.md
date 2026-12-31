@@ -1,0 +1,35 @@
+# ADR-001 · Arquitectura del simulador FALLBACK
+
+31 de diciembre de 2026 · Propuesta pendiente de decisión del Product Owner
+
+## Contexto
+
+Un desarrollador con apoyo de IA debe entregar un piloto estático en Amplify. El [SRS v1.2](../01-requirements/SRS_final.md) coincide con su copia de planificación salvo los enlaces. RNF-03 determina dónde calcular. La simulación opera en el navegador con datos sintéticos y sin conexiones bancarias. La [decisión tecnológica](../S01_A2/stack_decision.md) establece TypeScript y un motor sustituible.
+
+## Alternativas
+
+| Criterio | A · Aplicación modular con motor local en el hilo principal | B · Aplicación modular con motor local en un Web Worker |
+|---|---|---|
+| Escala | Cada equipo procesa sus escenarios. Una corrida larga puede congelar el editor. | El cálculo usa otro hilo y permite interactuar con el editor. Copiar escenarios grandes consume memoria. |
+| Mantenimiento | El adaptador llama directamente al motor. Depuración sencilla. | Hay que versionar mensajes y gestionar cancelaciones, errores y respuestas obsoletas. |
+| Integridad y repetibilidad | Un motor ordena eventos y confirma ambos lados de cada transferencia. | El Worker mantiene la misma autoridad sobre los saldos y entrega resultados por corrida. |
+| Esfuerzo individual | Permite probar el contrato y los cuatro criterios del primer sprint sin coordinar hilos. | Exige además pruebas del canal de mensajes y del ciclo de vida del Worker. |
+
+## Recomendación y consecuencias
+
+Elegir A para el primer incremento. Separar presentación, coordinación de escenarios y motor de dominio. Exponer un contrato asíncrono que reciba modelo, versión, semilla, parámetros y eventos ordenados. Devolver saldos, hitos, diagnósticos y el detalle de cada indicador. El motor no consulta el reloj del navegador ni depende de la interfaz.
+
+El editor puede perder respuesta durante una ejecución extensa. Medir la interacción durante el lote de referencia y escenarios crecientes. Si el usuario no puede interrumpir la simulación o editar con fluidez, probar B y comparar los mismos resultados y el uso de memoria antes de migrar. Un motor remoto requeriría revisar RNF-03.
+
+## Aplicación al diseño
+
+- La fábrica crea escenarios independientes para que una falla en el TO-BE no altere la línea base.
+- El adaptador permite cambiar de ejecución directa a Worker sin modificar el editor.
+- El observador actualiza el tablero tras confirmar cada evento. Solo el motor escribe los saldos.
+- La vista lógica mostrará responsabilidades y contratos. La vista de despliegue distinguirá el alojamiento estático en Amplify del cálculo local. El navegador descarga la aplicación por HTTPS. El paso de mensajes a un Worker sería local.
+
+## Comprobaciones propuestas
+
+Repetir la misma corrida y comparar hitos y saldos (RNF-01). Mostrar la fórmula y las entradas de las 20 facturas pendientes (RNF-02). Verificar que la corrida no envía datos fuera del navegador (RNF-03). Comprobar que 100 entradas equivalen a 80 salidas y 20 pendientes, sin duplicados (RNF-04).
+
+Referencias de preparación: [SWEBOK v4, capítulos 2, 3 y 16](https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf) y [caso de interfaces de Amazon](https://nordicapis.com/the-bezos-api-mandate-amazons-manifesto-for-externalization/). En FALLBACK los contratos explícitos separan módulos dentro del navegador.
