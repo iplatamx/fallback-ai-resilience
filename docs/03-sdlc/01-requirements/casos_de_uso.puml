@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam usecaseBackgroundColor #133955
+skinparam usecaseFontColor #FFFFFF
+skinparam usecaseBorderColor #137D82
+actor "Analista de procesos" as A0
+actor "Responsable de transformación" as A1
+actor "Supervisor de continuidad" as A2
+rectangle "FALLBACK" {
+  usecase "CU-01  Modelar el proceso" as UC1
+  usecase "CU-02  Simular la operación actual" as UC2
+  usecase "CU-03  Evaluar cambios por tarea" as UC3
+  usecase "CU-08  Comparar los resultados" as UC8
+  usecase "CU-04  Simular un pico o una falla" as UC4
+  usecase "CU-05  Ensayar la contingencia" as UC5
+  usecase "CU-06  Variar la práctica manual" as UC6
+  usecase "CU-07  Medir la recuperación" as UC7
+}
+A0 -- UC1
+A0 -- UC2
+A1 -- UC3
+A1 -- UC8
+A2 -- UC4
+A2 -- UC5
+A2 -- UC6
+A2 -- UC7
+UC6 ..> UC5 : <<extend>>
+@enduml
