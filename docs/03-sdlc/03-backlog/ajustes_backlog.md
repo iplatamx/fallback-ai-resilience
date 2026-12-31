@@ -25,4 +25,4 @@ Se conservaron los 42 criterios sin agregar ni renumerar. Los 10 RF quedan cubie
 | RD-04 · Capacidad compartida | HU-13, HU-15 |
 | RD-05 · Costos | HU-08, HU-09 |
 
-Queda recoger el orden del Product Owner antes de comparar prioridades y registrar ajustes. Ninguna estimación representa un compromiso de sprint.
+Se registró el orden humano de épicas en la [comparación](priorizacion_comparada.md). Falta confirmar la propuesta por historia. Ninguna estimación representa un compromiso de sprint.

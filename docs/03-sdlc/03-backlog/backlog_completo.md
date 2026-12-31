@@ -1,6 +1,6 @@
 # M3-A · Product Backlog de FALLBACK
 
-Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. Prioridad de negocio pendiente de valoración humana en escala alta, media o baja.
+Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. Orden de negocio indicado por el Product Owner para las épicas: E1 → E2 → E3 → E4 → E5. Las prioridades individuales y la [secuencia técnica](priorizacion_comparada.md) son propuestas para revisión.
 
 [SRS de planificación](SRS_equipo.md) · [Decisiones de desglose](ajustes_backlog.md)
 
@@ -17,6 +17,8 @@ Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numerac
 
 ### HU-01 · Validar el flujo
 
+Prioridad propuesta por IA — alta.
+
 Como analista de procesos, quiero dibujar las rutas y sus excepciones para detectar caminos sin salida antes de ejecutar.
 
 **E1 · RF-01 · CU-01 · 8 puntos.** Editor visual y validación de ciclos y ramas. Dependencias previstas — ninguna.
@@ -26,6 +28,8 @@ Como analista de procesos, quiero dibujar las rutas y sus excepciones para detec
 
 ### HU-02 · Supervisar decisiones
 
+Prioridad propuesta por IA — media.
+
 Como analista de procesos, quiero configurar roles incompatibles y revisiones humanas para evitar que una propuesta avance sin autorización.
 
 **E1 · RF-01 · CU-01 · 5 puntos.** El editor debe aplicar reglas también durante la ejecución. Dependencias previstas — HU-01, HU-17.
@@ -34,6 +38,8 @@ Como analista de procesos, quiero configurar roles incompatibles y revisiones hu
 - **RF-01-AC-4** Dado que una tarea exige supervisión humana, cuando el agente termina su propuesta, entonces la tarea queda pendiente de revisión y no avanza sin la decisión humana requerida.
 
 ### HU-03 · Conservar modelos
+
+Prioridad propuesta por IA — media.
 
 Como analista de procesos, quiero guardar modelos locales e intercambiarlos en JSON para recuperar un escenario sin perder su configuración.
 
@@ -47,6 +53,8 @@ Como analista de procesos, quiero guardar modelos locales e intercambiarlos en J
 
 ### HU-04 · Medir capacidad
 
+Prioridad propuesta por IA — alta.
+
 Como analista de procesos, quiero ejecutar el lote de referencia por etapas para localizar los pendientes y los datos faltantes.
 
 **E2 · RF-02 · CU-02 · 8 puntos.** El motor debe conservar los saldos de cada cola. Dependencias previstas — HU-01.
@@ -56,6 +64,8 @@ Como analista de procesos, quiero ejecutar el lote de referencia por etapas para
 
 ### HU-05 · Evaluar el corte
 
+Prioridad propuesta por IA — alta.
+
 Como analista de procesos, quiero seleccionar el hito de cumplimiento para distinguir un envío puntual de una confirmación bancaria.
 
 **E2 · RF-02 · CU-02 · 3 puntos.** Tres fechas y una comparación inclusiva con el corte. Dependencias previstas — HU-04.
@@ -64,6 +74,8 @@ Como analista de procesos, quiero seleccionar el hito de cumplimiento para disti
 - **RF-02-AC-4** Dado que solo hay envío al corte, cuando se selecciona envío, entonces el informe muestra envío puntual y confirmación pendiente. Con el criterio inicial, el caso no cumple al corte. En ambos casos RD-02 impide el reenvío automático.
 
 ### HU-06 · Controlar el tiempo
+
+Prioridad propuesta por IA — alta.
 
 Como analista de procesos, quiero pausar, avanzar por evento, acelerar y reiniciar para reproducir una corrida con las mismas decisiones.
 
@@ -76,6 +88,8 @@ Como analista de procesos, quiero pausar, avanzar por evento, acelerar y reinici
 
 ### HU-07 · Evaluar mejoras
 
+Prioridad propuesta por IA — alta.
+
 Como responsable de transformación, quiero comparar reglas, captura digital, IA y agentes con el método actual para elegir una intervención explicable y autorizada.
 
 **E3 · RF-03 · CU-03 · 5 puntos.** Combina diagnóstico por tarea y límites de actuación. Dependencias previstas — HU-01, HU-04.
@@ -85,6 +99,8 @@ Como responsable de transformación, quiero comparar reglas, captura digital, IA
 
 ### HU-08 · Evaluar costos
 
+Prioridad propuesta por IA — alta.
+
 Como responsable de transformación, quiero contrastar el costo por cierre y el beneficio neto para detectar mejoras aparentes cuando baja el volumen.
 
 **E3 · RF-08 · CU-08 · 3 puntos.** Fórmulas con costos faltantes y divisores nulos. Dependencias previstas — HU-04.
@@ -93,6 +109,8 @@ Como responsable de transformación, quiero contrastar el costo por cierre y el 
 - **RF-08-AC-2** Dado que una variante no tiene cierres y carece de costos de preparación, cuando se compara, entonces el costo unitario figura como no calculable, se omite el beneficio neto y se muestran los pendientes.
 
 ### HU-09 · Comparar estrategias
+
+Prioridad propuesta por IA — alta.
 
 Como responsable de transformación, quiero consultar dos variantes en paralelo y explorar sus indicadores para elegir una estrategia con evidencia verificable.
 
@@ -106,6 +124,8 @@ Como responsable de transformación, quiero consultar dos variantes en paralelo 
 
 ### HU-10 · Simular interrupciones
 
+Prioridad propuesta por IA — alta.
+
 Como supervisor de continuidad, quiero inyectar un pico o una caída de IA para identificar dónde se acumula trabajo.
 
 **E4 · RF-04 · CU-04 · 5 puntos.** Cambia la capacidad por intervalos y conserva las entradas. Dependencias previstas — HU-04.
@@ -114,6 +134,8 @@ Como supervisor de continuidad, quiero inyectar un pico o una caída de IA para 
 - **RF-04-AC-2** Dado que hay 100 facturas y capacidad asistida de 120 por hora, cuando la IA falla durante toda la primera hora y el respaldo autorizado procesa 50 por hora, entonces se validan 50 y quedan 50 pendientes.
 
 ### HU-11 · Combinar plantillas
+
+Prioridad propuesta por IA — media.
 
 Como supervisor de continuidad, quiero editar y guardar combinaciones de las ocho plantillas para repetir una contingencia sin alterar su referencia.
 
@@ -124,6 +146,8 @@ Como supervisor de continuidad, quiero editar y guardar combinaciones de las och
 
 ### HU-12 · Crear variantes
 
+Prioridad propuesta por IA — alta.
+
 Como supervisor de continuidad, quiero separar una rama en pausa y cambiar una decisión para ensayar otra respuesta sin alterar la corrida original.
 
 **E4 · RF-04 · CU-04 · 8 puntos.** Requiere aislar colas, reloj, recursos y estado aleatorio. Dependencias previstas — HU-06, HU-10, HU-13.
@@ -132,6 +156,8 @@ Como supervisor de continuidad, quiero separar una rama en pausa y cambiar una d
 - **RF-04-AC-6** Dado que la variante está en pausa, cuando el supervisor elige una reasignación permitida y reanuda, entonces el historial registra la decisión y solo la variante aplica el cambio desde ese instante.
 
 ### HU-13 · Reasignar personal
+
+Prioridad propuesta por IA — alta.
 
 Como supervisor de continuidad, quiero priorizar tareas y trasladar perfiles habilitados entre procesos para evitar que dos colas consuman la misma capacidad.
 
@@ -144,6 +170,8 @@ Como supervisor de continuidad, quiero priorizar tareas y trasladar perfiles hab
 
 ### HU-14 · Suspender envíos
 
+Prioridad propuesta por IA — media.
+
 Como supervisor de continuidad, quiero bloquear transmisiones inseguras y reintentos inciertos para evitar duplicados sin detener tareas independientes.
 
 **E4 · RF-05 · CU-05 · 5 puntos.** Coordina estado del canal, acuse y autorización. Dependencias previstas — HU-05, HU-10.
@@ -153,6 +181,8 @@ Como supervisor de continuidad, quiero bloquear transmisiones inseguras y reinte
 
 ### HU-15 · Evaluar pérdida de práctica
 
+Prioridad propuesta por IA — media.
+
 Como supervisor de continuidad, quiero variar los minutos manuales por caso para estimar el efecto de una menor capacidad de respaldo.
 
 **E4 · RF-06 · CU-06 · 3 puntos.** Reutiliza la asignación y exige un control con tasa fija. Dependencias previstas — HU-13.
@@ -161,6 +191,8 @@ Como supervisor de continuidad, quiero variar los minutos manuales por caso para
 - **RF-06-AC-2** Dado que la duración sigue en 6 minutos con la misma carga y capacidad, cuando solo cambia el tiempo sin práctica, entonces siguen quedando 0 pendientes.
 
 ### HU-16 · Medir recuperación
+
+Prioridad propuesta por IA — alta.
 
 Como supervisor de continuidad, quiero separar la vuelta del servicio de la eliminación del atraso para conocer el tiempo real de recuperación del escenario.
 
@@ -173,6 +205,8 @@ Como supervisor de continuidad, quiero separar la vuelta del servicio de la elim
 
 ### HU-17 · Simular permisos
 
+Prioridad propuesta por IA — media.
+
 Como analista de procesos, quiero ensayar acciones por identidad y rol para impedir autoaprobaciones y eliminaciones indebidas.
 
 **E5 · RF-09 · CU-09 · 5 puntos.** Cruza ámbito, autoría y permisos en distintas versiones. Dependencias previstas — HU-01.
@@ -183,6 +217,8 @@ Como analista de procesos, quiero ensayar acciones por identidad y rol para impe
 - **RF-09-AC-4** Dado que un administrador carece de autorización específica de eliminación, cuando intenta borrar el modelo, entonces se rechaza la solicitud y se conserva el modelo.
 
 ### HU-18 · Auditar decisiones
+
+Prioridad propuesta por IA — baja.
 
 Como responsable de transformación, quiero filtrar acciones y rechazos por perfil y versión para reconstruir la decisión para el comité.
 
