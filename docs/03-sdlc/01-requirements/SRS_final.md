@@ -1,6 +1,6 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Borrador 0.4 · 31 de diciembre de 2026**
+**M2-A · 3.2–3.4 · Borrador 0.5 · 31 de diciembre de 2026**
 Estructura simplificada de IEEE 830-1998. Pendiente de decisión del responsable. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
@@ -67,6 +67,14 @@ El usuario puede partir de una plantilla, modificar sus valores, combinar evento
 
 Para ensayar un pico durante una caída de IA, combinar ESC-02 y ESC-04 y guardar dos variantes con ESC-05 y ESC-06 por separado. Conservar las mismas llegadas y la misma interrupción. Si dos estrategias exigen asignaciones incompatibles para la misma tarea e intervalo, solicitar una elección antes de ejecutar. La operación normal se conserva como referencia independiente.
 
+#### Ejecución y conservación de escenarios
+
+El motor avanza de evento en evento. El usuario puede iniciar, pausar, avanzar un evento, acelerar, reanudar y reiniciar. La velocidad afecta solo la reproducción. El historial registra tiempo simulado, secuencia, proceso, caso, intento, decisión y resultado. El usuario puede configurar la semilla de los eventos aleatorios y consultarla en el historial.
+
+En pausa, el supervisor puede modificar una decisión futura dentro de los controles autorizados o crear una variante desde un punto ya alcanzado. La variante conserva el estado de ambas colas, recursos, reloj, eventos pendientes y estado aleatorio del punto elegido. Guarda la referencia al escenario de origen y al evento de separación. Los cambios no alteran el pasado ni la rama original. Para comparar estrategias con la misma demanda se reutilizan las llegadas y fallas externas programadas.
+
+El usuario puede guardar procesos y escenarios entre sesiones en el mismo navegador, perfil y sitio mientras se conserven los datos locales. Puede exportar e importar JSON con versión de formato, modelo, controles, parámetros, semilla y decisiones necesarias para reproducir el escenario. Validar el archivo antes de incorporarlo. Ante una incompatibilidad, explicar el problema y conservar los datos existentes. El almacenamiento local no sincroniza dispositivos.
+
 ### 2.3 Usuarios
 
 | Rol | Decisión | Casos de uso |
@@ -97,7 +105,11 @@ El editor debe permitir configurar por proceso los siete controles de la secció
 - **RF-01-AC-3** Dado que el piloto separa ejecución y autorización, cuando se asigna el mismo perfil individual a ambas funciones en una operación, entonces el editor señala el conflicto e impide ejecutar esa configuración.
 - **RF-01-AC-4** Dado que una tarea exige supervisión humana, cuando el agente termina su propuesta, entonces la tarea queda pendiente de revisión y no avanza sin la decisión humana requerida.
 
-#### RF-02 · Simular la operación actual · CU-02
+- **RF-01-AC-5** Dado que se guardaron un proceso y su variante, cuando se reabre el sitio en el mismo perfil con datos locales intactos, entonces ambos están disponibles con sus controles y parámetros.
+- **RF-01-AC-6** Dado que se exportó un escenario, cuando se importa el JSON en un perfil vacío con la misma versión del motor y se reproduce, entonces se obtienen los mismos saldos e hitos.
+- **RF-01-AC-7** Dado que existe un modelo guardado, cuando se intenta importar un JSON incompatible, entonces se informa el motivo y se conserva el modelo original.
+
+#### RF-02 · Controlar la simulación · CU-02
 
 El simulador debe calcular entradas, cierres correctos, horas utilizadas y pendientes por etapa al corte y al final. Antes de ejecutar, el analista podrá elegir el hito de cumplimiento por proceso. El informe mostrará el hito, el corte y los tres tiempos registrados, indicando los eventos pendientes. Debe admitir una línea base sin IA e identificar tasas faltantes.
 
@@ -106,6 +118,9 @@ El simulador debe calcular entradas, cierres correctos, horas utilizadas y pendi
 
 - **RF-02-AC-3** Dado que el envío ocurre a las 14:55, la confirmación positiva a las 15:00 y la conciliación a las 15:10, cuando se evalúa el corte de las 15:00, entonces se cumple por envío y por confirmación, y se incumple por conciliación. Sin selección explícita en el piloto, se aplica confirmación positiva.
 - **RF-02-AC-4** Dado que solo hay envío al corte, cuando se selecciona envío, entonces el informe muestra envío puntual y confirmación pendiente. Con el criterio inicial, el caso no cumple al corte. En ambos casos RD-02 impide el reenvío automático.
+
+- **RF-02-AC-5** Dado que la ejecución iniciada está en pausa con dos eventos simultáneos pendientes, cuando se avanza un evento, entonces el historial añade solo el primero según el orden documentado y la ejecución continúa en pausa.
+- **RF-02-AC-6** Dado que una corrida tiene semilla fija, cuando se reinicia desde su estado inicial y se reproduce acelerada con las mismas decisiones, entonces coinciden el orden de eventos, los saldos y los tiempos simulados.
 
 #### RF-03 · Proponer alternativas por tarea · CU-03
 
@@ -123,6 +138,9 @@ El usuario debe poder definir picos, interrupciones de sistemas o de IA, su inic
 
 - **RF-04-AC-3** Dado que están disponibles ESC-01 a ESC-08, cuando el usuario combina ESC-02 con ESC-04 y modifica la duración de la falla, entonces la ejecución refleja el pico y la interrupción durante los intervalos elegidos sin modificar las plantillas.
 - **RF-04-AC-4** Dado que se guardó una variante con ESC-07, cuando se abre en la misma sesión tras modificar la copia de trabajo, entonces se recuperan el rol, la tasa manual, la referencia y los eventos guardados.
+
+- **RF-04-AC-5** Dado que una falla deja dos colas pendientes, cuando se crea una variante en ese punto, entonces ambas ramas parten con iguales saldos, recursos y eventos futuros, y la variante identifica su origen.
+- **RF-04-AC-6** Dado que la variante está en pausa, cuando el supervisor elige una reasignación permitida y reanuda, entonces el historial registra la decisión y solo la variante aplica el cambio desde ese instante.
 
 #### RF-05 · Ensayar la contingencia · CU-05
 
@@ -160,6 +178,9 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 
 - **RF-08-AC-3** Dado que se guardaron dos variantes del mismo pico y caída de IA, una con ESC-05 y otra con ESC-06, cuando se comparan con igual carga, turnos, horizonte y corte, entonces se identifica cada estrategia y se muestran sus cierres, pendientes, costos disponibles y capacidad de reversión.
 
+- **RF-08-AC-4** Dado que hay dos variantes comparables, cuando se abre el tablero, entonces se muestran simultáneamente sus cuatro dimensiones de resultado y se identifican los datos faltantes.
+- **RF-08-AC-5** Dado que el tablero muestra un costo unitario, cuando se abre su detalle, entonces se ven la fórmula, la moneda, los costos incluidos, los cierres y el origen de las entradas.
+
 #### Indicadores de comparación
 
 | Dimensión | Cálculo e interpretación |
@@ -173,10 +194,14 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 
 | ID | Categoría | Condición verificable |
 |---|---|---|
-| RNF-01 | Reproducibilidad | Con los mismos eventos, prioridades, parámetros y orden de ejecución, dos corridas deben producir los mismos saldos e hitos. |
-| RNF-02 | Explicabilidad | Cada indicador debe exponer fórmula, unidad y entradas. Distinguir supuestos, cálculos y observaciones. Una cifra faltante no se convierte en cero. |
+| RNF-01 | Reproducibilidad | Con la misma versión del motor, semilla, eventos, decisiones, prioridades, parámetros y orden de ejecución, dos corridas deben producir los mismos saldos e hitos. |
+| RNF-02 | Explicabilidad | El tablero presenta primero un resumen ejecutivo. Al consultar el detalle, cada indicador debe exponer fórmula, unidad y entradas. Distinguir supuestos, cálculos y observaciones. Una cifra faltante no se convierte en cero. |
 | RNF-03 | Privacidad y aislamiento | Ejecutar el cálculo en el navegador con roles sintéticos. Ninguna simulación debe enviar instrucciones a bancos ni requerir datos personales. |
 | RNF-04 | Integridad | Para cada cola y evento, saldo final = saldo inicial + entradas − salidas. Impedir saldos negativos y cierres duplicados. Un traslado se registra en ambas colas. |
+
+#### Orden determinista propuesto para el piloto
+
+Ordenar por instante simulado y, a igual instante, procesar primero los resultados y acuses ya emitidos, luego los cambios de disponibilidad, las llegadas, las decisiones y asignaciones y finalmente la evaluación del corte. Dentro de cada grupo usar una secuencia estable registrada. Un evento generado durante otro nunca lo precede. Evaluar el corte una vez agotados los eventos operativos de ese instante para incluir la confirmación exacta al corte. Mantener un identificador del caso y otro por intento para evitar duplicar cierres. Esta secuencia concreta es una propuesta técnica pendiente de prueba.
 
 ### 3.3 Reglas de dominio
 

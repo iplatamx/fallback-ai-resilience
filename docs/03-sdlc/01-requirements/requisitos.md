@@ -8,23 +8,23 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 
 | ID | Resultado que debe obtener el usuario | Origen | Por resolver |
 |---|---|---|---|
-| RF-01 | Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Configurar los siete controles de la [decisión 2](revision_SRS.md). Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
-| RF-02 | Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | Resuelto en RD-01. |
+| RF-01 | Guardar localmente, importar y exportar JSON. Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Configurar los siete controles de la [decisión 2](revision_SRS.md). Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
+| RF-02 | Controlar el tiempo y revisar el historial. Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | Resuelto en RD-01. |
 | RF-03 | Comparar por tarea el método actual con captura digital, reglas, IA asistida y agentes. Explicar los datos y supuestos de cada recomendación. | A, H, E4 | ¿Cómo priorizar alternativas empatadas? |
-| RF-04 | Modificar, combinar, guardar y reabrir [escenarios](SRS_final.md#escenarios-configurables). Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
+| RF-04 | Crear variantes desde un evento. Modificar, combinar, guardar y reabrir [escenarios](SRS_final.md#escenarios-configurables). Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
 | RF-05 | Ensayar suspensión, reasignación y operación manual o híbrida. Mostrar el impacto en el proceso que cede personal. | G, E2–3 | Criticidad y proximidad al vencimiento. Falta resolver conflictos entre ambas. |
 | RF-06 | Variar la práctica manual por rol y tarea y comparar capacidad y pendientes con una referencia manual previa. | A, G, C | ¿Qué referencias se podrán calibrar? |
 | RF-07 | Distinguir hora de restablecimiento técnico y hora de eliminación del atraso. Si queda trabajo al final, mostrar saldo y recuperación pendiente. | G, E3 | ¿Qué horizonte usará el piloto? |
-| RF-08 | Comparar variantes guardadas por cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
+| RF-08 | Comparar en paralelo variantes guardadas por cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
 
 ## Atributos de calidad
 
 | ID | Categoría y verificación propuesta | Origen | Por resolver |
 |---|---|---|---|
-| RNF-01 | Reproducibilidad. Repetir el mismo flujo con idénticos eventos, parámetros y prioridades debe generar iguales saldos. | G | ¿Se usará aleatoriedad con semilla? |
-| RNF-02 | Explicabilidad. Cada indicador debe mostrar unidad, fórmula y entradas. Distinguir datos simulados y observados. | C, H | ¿Qué detalle mostrar al inicio? |
-| RNF-03 | Privacidad y aislamiento. Usar perfiles sintéticos por rol. Ejecutar la simulación en el navegador sin datos personales, llamadas bancarias ni pagos reales. | A, G | ¿Se conservarán escenarios entre sesiones? |
-| RNF-04 | Integridad. Tras cada evento verificar saldo inicial más entradas menos salidas igual a saldo final, sin saldos negativos ni cierres duplicados. | G, P | ¿Cómo identificar reintentos del mismo caso? |
+| RNF-01 | Reproducibilidad. Repetir el mismo flujo con idénticos eventos, parámetros y prioridades debe generar iguales saldos. | G | Semilla configurable y orden estable. |
+| RNF-02 | Explicabilidad. Cada indicador debe mostrar unidad, fórmula y entradas. Distinguir datos simulados y observados. | C, H | Resumen ejecutivo y detalle bajo demanda. |
+| RNF-03 | Privacidad y aislamiento. Usar perfiles sintéticos por rol. Ejecutar la simulación en el navegador sin datos personales, llamadas bancarias ni pagos reales. | A, G | Sí, almacenamiento local e intercambio JSON. |
+| RNF-04 | Integridad. Tras cada evento verificar saldo inicial más entradas menos salidas igual a saldo final, sin saldos negativos ni cierres duplicados. | G, P | Propuesta de identificadores de caso e intento. |
 
 ## Reglas de dominio
 

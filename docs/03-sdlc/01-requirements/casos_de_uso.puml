@@ -9,7 +9,7 @@ actor "Responsable de transformación" as A1
 actor "Supervisor de continuidad" as A2
 rectangle "FALLBACK" {
   usecase "CU-01  Modelar el proceso" as UC1
-  usecase "CU-02  Simular la operación actual" as UC2
+  usecase "CU-02  Controlar la simulación" as UC2
   usecase "CU-03  Evaluar cambios por tarea" as UC3
   usecase "CU-08  Comparar los resultados" as UC8
   usecase "CU-04  Simular un pico o una falla" as UC4
