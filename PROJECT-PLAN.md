@@ -58,14 +58,14 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [x] 3.4 Definir [42 criterios de aceptación originales](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
 - [x] M2-R · Reflexión individual realizada el 31 de diciembre de 2026.
 - [x] Revisar la [CR-002](docs/03-sdlc/01-requirements/CR-002.md) y los 12 criterios adicionales del [SRS v1.2](docs/03-sdlc/01-requirements/SRS_final.md).
-- [ ] 3.5 Priorizar épicas e historias en el backlog.
+- [x] 3.5 Priorizar épicas e historias en el backlog.
   - [x] M3-L · Registrar las [responsabilidades aprobadas](docs/03-sdlc/03-backlog/responsabilidades.md).
   - [x] M3-A.0 · Conservar el [SRS de planificación](docs/03-sdlc/03-backlog/SRS_equipo.md) y documentar la [consolidación individual](docs/03-sdlc/03-backlog/diferencias_SRS.md).
   - [x] M3-A.1 · Preparar el [backlog](docs/03-sdlc/03-backlog/backlog_completo.md) y justificar el [desglose](docs/03-sdlc/03-backlog/ajustes_backlog.md).
   - [x] Aprobar 24 historias y 124 puntos. Preparar las [fichas locales](docs/03-sdlc/03-backlog/issues_github.json).
   - [x] M3-A.2 — Vincular 24 historias al [tablero](https://github.com/users/iplatamx/projects/4) y guardar la [captura](docs/03-sdlc/03-backlog/backlog_screenshot.png).
   - [x] M3-A.3 — Confirmar la [secuencia comparada](docs/03-sdlc/03-backlog/priorizacion_comparada.md).
-  - [ ] M3-A.4 — Registrar la reflexión del Product Owner sobre IA y calidad del SRS.
+  - [x] M3-A.4 — Registrar la [reflexión del Product Owner](docs/03-sdlc/03-backlog/reflexion.md) sobre IA y calidad del SRS.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
