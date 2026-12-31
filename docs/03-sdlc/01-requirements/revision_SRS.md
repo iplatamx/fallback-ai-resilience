@@ -1,6 +1,6 @@
 # Revisión técnica · M2-A · Paso 6
 
-31 de diciembre de 2026 · [SRS 0.2](SRS_final.md) · Pendiente de revisión humana.
+31 de diciembre de 2026 · [SRS 0.3](SRS_final.md) · Pendiente de revisión humana.
 
 Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos](contraste_entrevistas.md), la [clasificación](requisitos.md), los [casos](casos_de_uso.md) y el [diagrama](casos_de_uso.svg). Los ejemplos prueban la coherencia aritmética de la especificación. El comportamiento de la aplicación queda por probar.
 
@@ -15,10 +15,10 @@ Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos]
 
 ## Decisiones humanas
 
-El responsable separó la recopilación externa del avance del plan. Las respuestas reales podrán modificar requisitos con trazabilidad. Las decisiones 2 a 4 siguen abiertas. Registrar para cada una decisión, motivo, fecha, requisitos afectados y resultado de la nueva verificación.
+El responsable separó la recopilación externa del avance del plan. Las respuestas reales podrán modificar requisitos con trazabilidad. Las decisiones 3 y 4 siguen abiertas. Registrar para cada una decisión, motivo, fecha, requisitos afectados y resultado de la nueva verificación.
 
 1. **Cumplimiento al corte · Aprobada el 31 de diciembre de 2026.** El responsable eligió D para adaptar el hito al proceso y B como valor inicial del piloto. Se ajustaron CU-02, RF-02, RF-08 y RD-01. Al corte de las 15:00, con envío 14:55, confirmación 15:00 y conciliación 15:10, cumplen los dos primeros hitos. Sin confirmación, solo cumple el envío. Verificación de escritorio, pendiente de prueba en software.
-2. **Operación.** Definir perfiles que autorizan reintentos, canal alterno, límites de ciclos, prioridades, reglas de interrupción y desempate. No presumir accesos ni canales.
+2. **Operación · Aprobada el 31 de diciembre de 2026.** El responsable aprobó configurar siete controles por proceso para aplicar el modelo en distintos sectores. Se actualizaron CU-01, CU-05, RF-01, RF-05 y RD-02 a RD-04. Los cinco criterios nuevos cubren separación de funciones, supervisión, suspensión, reintentos y vencimientos. Queda probarlos en software. Para el piloto aún deben especificarse roles, canales, límites de ciclos, interrupciones, desempates y prioridad cuando criticidad y plazo entren en conflicto.
 3. **Escenarios.** Acordar horizonte, duración de interrupciones, tasas de referencia y costos evitables. Distinguir capacidad agrupada de trabajo indivisible por persona.
 4. **Diseño.** Resolver persistencia entre sesiones, orden de eventos simultáneos, uso de semilla, identificación de reintentos y detalle visible de los indicadores.
 

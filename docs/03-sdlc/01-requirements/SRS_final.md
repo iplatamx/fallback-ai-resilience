@@ -1,6 +1,6 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Borrador 0.2 · 31 de diciembre de 2026**
+**M2-A · 3.2–3.4 · Borrador 0.3 · 31 de diciembre de 2026**
 Estructura simplificada de IEEE 830-1998. Pendiente de decisión del responsable. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
@@ -61,10 +61,13 @@ Las cifras de prueba son editables y no constituyen metas de negocio. La duraci�
 
 #### RF-01 · Modelar el proceso · CU-01
 
-El editor debe permitir crear o editar una plantilla, conectar tareas y decisiones, mover o retirar nodos y asignar roles, competencias, sistemas, tiempos, costos, plazos y rutas alternativas. Debe señalar nodos desconectados, decisiones sin salida y ciclos sin límite.
+El editor debe permitir configurar por proceso los siete controles de la sección 3.3 y mostrar los valores aplicados en cada simulación. Debe permitir crear o editar una plantilla, conectar tareas y decisiones, mover o retirar nodos y asignar roles, competencias, sistemas, tiempos, costos, plazos y rutas alternativas. Debe señalar nodos desconectados, decisiones sin salida y ciclos sin límite.
 
 - **RF-01-AC-1** Dado que existe una ruta completa con una excepción y un límite de reintentos, cuando el analista valida el flujo, entonces el editor permite simularlo.
 - **RF-01-AC-2** Dado que una rama carece de destino, cuando se intenta ejecutar el flujo, entonces el editor identifica la rama y bloquea la ejecución.
+
+- **RF-01-AC-3** Dado que el piloto separa ejecución y autorización, cuando se asigna el mismo perfil individual a ambas funciones en una operación, entonces el editor señala el conflicto e impide ejecutar esa configuración.
+- **RF-01-AC-4** Dado que una tarea exige supervisión humana, cuando el agente termina su propuesta, entonces la tarea queda pendiente de revisión y no avanza sin la decisión humana requerida.
 
 #### RF-02 · Simular la operación actual · CU-02
 
@@ -96,6 +99,10 @@ El supervisor debe poder suspender tareas, elegir respaldo manual o híbrido y r
 
 - **RF-05-AC-1** Dado que hay 12 urgentes y 30 ordinarios con capacidad de 8 y 30 por hora, cuando se traslada un perfil habilitado que aporta 4 urgentes a cambio de 6 ordinarios, entonces al cabo de una hora quedan 0 urgentes y 6 ordinarios.
 - **RF-05-AC-2** Dado que se repite el caso anterior sin habilitación para urgentes, cuando se solicita el traslado, entonces se rechaza por competencia faltante y quedan 4 urgentes y 0 ordinarios tras una hora.
+
+- **RF-05-AC-3** Dado que falla el canal principal y el único alternativo carece de autorización, cuando se activa la contingencia, entonces se suspenden los envíos, se identifica el motivo y continúan las tareas independientes viables.
+- **RF-05-AC-4** Dado que un pago tiene resultado incierto, cuando se restablece el canal sin conciliación y autorización de reintento, entonces el pago queda apartado y no se genera otra transmisión.
+- **RF-05-AC-5** Dado que dos tareas habilitadas de igual criticidad compiten por el mismo recurso, cuando una vence antes, entonces se atiende primero la de vencimiento más próximo.
 
 #### RF-06 · Explorar pérdida de práctica · CU-06
 
@@ -138,10 +145,26 @@ El sistema debe comparar productividad, rentabilidad, riesgo y reversibilidad co
 
 ### 3.3 Reglas de dominio
 
+#### Controles configurables por proceso
+
+El modelador conserva la configuración de cada escenario. Los valores iniciales del piloto se aplican también durante las contingencias.
+
+| Control | Parámetro y comportamiento inicial | Referencia |
+|---|---|---|
+| Autorizaciones | Definir roles incompatibles. Quien ejecuta un pago no puede autorizarlo. | RD-03 |
+| Reintentos | Definir condiciones para reanudar. Ante incertidumbre exigir conciliación y autorización antes de retransmitir. | RD-02 |
+| Canales alternativos | Elegir únicamente entre canales previamente autorizados y disponibles. | RD-03 |
+| Prioridades | Considerar criticidad y proximidad al vencimiento. A igual criticidad se atiende primero el vencimiento más próximo. | RF-05 |
+| Reasignación | Evaluar disponibilidad, conocimientos, habilidades y permisos antes de trasladar capacidad. | RD-04 |
+| Supervisión humana | Configurar puntos de revisión, rol y decisión requerida por tarea. La autorización de pagos sigue siendo humana en el piloto. | RF-01, RF-03 |
+| Suspensión | Detener las tareas sin ruta viable y autorizada. Si ninguna puede continuar, suspender el proceso. Mostrar el motivo. | RF-05, RD-03 |
+
+#### Reglas del piloto
+
 | ID | Regla del piloto | Aplicación |
 |---|---|---|
 | RD-01 | Cada proceso define su hito de cumplimiento. El piloto ofrece envío, confirmación bancaria positiva (predeterminada) o conciliación completada. Se cumple si el hito ocurrió antes del corte o exactamente al corte. Un evento posterior no corrige el incumplimiento histórico. Registrar los tres eventos por separado. Cumplir el plazo de envío no acredita el pago. | RF-02, RF-07, RF-08 |
-| RD-02 | Un envío sin acuse queda apartado hasta conciliar y autorizar el reintento. El retorno del canal no autoriza el reenvío. | RF-01, RF-05 |
-| RD-03 | Sin canal autorizado se suspende la transmisión. Pueden continuar tareas con insumos disponibles. Separar revisión y autorización humana. | RF-01, RF-03, RF-04, RF-05 |
-| RD-04 | Asignar perfiles habilitados dentro de su turno y contabilizar cada minuto una sola vez entre procesos. | RF-02, RF-05, RF-06 |
+| RD-02 | Un envío con resultado incierto, incluido un acuse ausente, queda apartado hasta conciliar y autorizar el reintento. El retorno del canal no autoriza el reenvío. | RF-01, RF-05 |
+| RD-03 | Sin canal autorizado se suspende la transmisión. Pueden continuar tareas con insumos disponibles. Separar ejecución y revisión de la autorización humana. Solo se admiten alternativas previamente autorizadas y viables. | RF-01, RF-03, RF-04, RF-05 |
+| RD-04 | Asignar perfiles disponibles con conocimientos, habilidades y permisos para la tarea dentro de su turno y contabilizar cada minuto una sola vez entre procesos. | RF-02, RF-05, RF-06 |
 | RD-05 | Sin costos suficientes se omite rentabilidad. Sin cierres no se divide. Las horas liberadas solo se monetizan como ahorro si se acredita gasto evitable. | RF-08 |

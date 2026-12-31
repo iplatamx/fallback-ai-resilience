@@ -8,11 +8,11 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 
 | ID | Resultado que debe obtener el usuario | Origen | Por resolver |
 |---|---|---|---|
-| RF-01 | Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
+| RF-01 | Dibujar o editar un flujo con tareas, roles, decisiones, sistemas y plazos. Configurar los siete controles de la [decisión 2](revision_SRS.md). Identificar rutas inválidas antes de simular. | A, P | ¿Qué ciclos se permitirán? |
 | RF-02 | Ejecutar una línea base con o sin IA y consultar por etapa entradas, cierres, horas y pendientes al corte. | A, E1–2 | Resuelto en RD-01. |
 | RF-03 | Comparar por tarea el método actual con captura digital, reglas, IA asistida y agentes. Explicar los datos y supuestos de cada recomendación. | A, H, E4 | ¿Cómo priorizar alternativas empatadas? |
 | RF-04 | Repetir la carga en cada alternativa con picos, caída de IA o falla de un sistema y mostrar las etapas bloqueadas. | A, E3 | ¿Qué duraciones ofrecer por defecto? |
-| RF-05 | Ensayar suspensión, reasignación y operación manual o híbrida. Mostrar el impacto en el proceso que cede personal. | G, E2–3 | ¿Qué prioridad tiene cada cola? |
+| RF-05 | Ensayar suspensión, reasignación y operación manual o híbrida. Mostrar el impacto en el proceso que cede personal. | G, E2–3 | Criticidad y proximidad al vencimiento. Falta resolver conflictos entre ambas. |
 | RF-06 | Variar la práctica manual por rol y tarea y comparar capacidad y pendientes con una referencia manual previa. | A, G, C | ¿Qué referencias se podrán calibrar? |
 | RF-07 | Distinguir hora de restablecimiento técnico y hora de eliminación del atraso. Si queda trabajo al final, mostrar saldo y recuperación pendiente. | G, E3 | ¿Qué horizonte usará el piloto? |
 | RF-08 | Comparar cierres, vencimientos, costo por cierre, beneficio neto y capacidad de reversión con igual demanda y horizonte entre estrategias. | A, C, E4 | ¿Qué costos incluirá la preparación? |
@@ -31,9 +31,9 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 | ID | Regla propuesta | Origen | Por resolver |
 |---|---|---|---|
 | RD-01 | Configurar el hito por proceso. El piloto inicia con confirmación positiva y admite envío o conciliación. Corte inclusivo y registro separado de los tres eventos. | E1, P, [decisión 1](revision_SRS.md) | Resuelto. |
-| RD-02 | Si falta acuse, apartar el pago y exigir conciliación y autorización antes de reintentar. | P, E5 | ¿Quién autoriza? |
-| RD-03 | Sin canal autorizado, suspender envíos y permitir solo tareas con insumos disponibles. Conservar la separación entre revisión y autorización. | P, E2–5 | ¿Qué canal alterno existe? |
-| RD-04 | Asignar solo personal habilitado y disponible. Cada minuto asignado consume capacidad una sola vez. | G, E2 | ¿Las tareas se pueden interrumpir? |
+| RD-02 | Ante resultado incierto, apartar el pago y exigir conciliación y autorización antes de reintentar. | P, E5 | ¿Quién autoriza? |
+| RD-03 | Sin canal autorizado, suspender envíos y permitir solo tareas con insumos disponibles. Separar ejecución y revisión de la autorización humana. | P, E2–5 | ¿Qué canal alterno existe? |
+| RD-04 | Asignar solo personal disponible con conocimientos, habilidades y permisos. Cada minuto asignado consume capacidad una sola vez. | G, E2 | ¿Las tareas se pueden interrumpir? |
 | RD-05 | Sin costos suficientes, omitir rentabilidad. Sin cierres, mostrar costo unitario no calculable. Las horas liberadas requieren evidencia de reducción del gasto para computarse como ahorro. | C, G | ¿Qué gastos son evitables? |
 
 ## Contradicciones y límites
