@@ -39,3 +39,19 @@ Reproducir el [ejemplo sintético de 2.4](../02-entrepreneurship/2.4-mercado-glo
 En el tercer caso, rechazar el traslado y explicar qué habilidad falta. En los tres, comprobar que el restablecimiento técnico no borra el atraso.
 
 Para estimar dependencia de IA, comparar el mismo turno con y sin asistencia. Para explorar cambios de habilidades, variar por separado la tasa manual frente a una referencia manual previa, manteniendo iguales demanda, tareas y horas. La diferencia entre rendimiento asistido y manual no demuestra pérdida de conocimientos.
+
+## Pérdida de práctica
+
+3.11 · Alcance del MVP aprobado, pendiente de implementación. Por rol y tarea, registrar el tiempo sin práctica manual durante la automatización con reglas, IA o agentes. El supervisor define una referencia manual y una duración por caso para cada escenario. El tiempo transcurrido por sí solo no modifica la tasa. Simular por separado una reducción de perfiles habilitados. Evitar aplicar dos veces la misma penalización.
+
+### Comprobación de capacidad
+
+En el [piloto simulado](01-requirements/contraste_entrevistas.md), seis analistas durante cinco horas al 75 % disponen de 22,5 horas-persona. Otras tareas consumen 7,25. Quedan 915 minutos-persona para 120 excepciones. Suponiendo capacidad agrupada y sin otros bloqueos, dividir 915 entre los minutos por caso, redondear hacia abajo una vez y limitar a 120.
+
+| Minutos manuales por caso | Resueltas | Pendientes | Margen en horas-persona |
+|---|---:|---:|---:|
+| 6 | 120 | 0 | +3,25 |
+| 9 | 101 | 19 | −2,75 |
+| 12 | 76 | 44 | −8,75 |
+
+Controlar que variar únicamente el período sin práctica mantenga los resultados. El margen mide capacidad, no tiempo de retraso. En la simulación por persona, los permisos, turnos y tareas indivisibles pueden reducir los cierres. Las cifras son supuestos editables.

@@ -49,8 +49,8 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] Acordar el problema, la arquitectura inicial y el plazo del [MVP](docs/03-sdlc/01-requirements/proyecto_base.md).
   - [x] Documentar el [ensayo simulado](docs/03-sdlc/01-requirements/transcript_entrevista.md#ensayo-simulado) y sus hipótesis.
   - [x] [Comparar las dos simulaciones](docs/03-sdlc/01-requirements/contraste_entrevistas.md) y preparar preguntas de validación.
-  - [ ] Realizar la entrevista real con el [guion de pagos](docs/03-sdlc/01-requirements/guion_entrevista.md) y contrastar las hipótesis.
-- [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
+  - [ ] En paralelo, [contrastar las hipótesis con participantes reales](docs/03-sdlc/01-requirements/validacion_externa.md). La recopilación continúa sin bloquear el análisis.
+- [ ] 3.3 Revisar y aprobar la [clasificación de requisitos y reglas](docs/03-sdlc/01-requirements/requisitos.md) antes de modelar los casos de uso.
 - [ ] 3.4 Definir criterios de aceptación verificables.
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
