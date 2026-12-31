@@ -1,4 +1,4 @@
-# Sprint 1 · Definición de terminado propuesta
+# Sprint 1 · Definición de terminado aprobada
 
 Una tarea cumple su resultado en la [tabla técnica](tareas_tecnicas.md). Cada historia requiere además sus dos [criterios de aceptación](sprint1_planning.md). El incremento requiere todas las comprobaciones siguientes.
 

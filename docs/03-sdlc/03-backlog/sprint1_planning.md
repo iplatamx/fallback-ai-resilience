@@ -1,6 +1,6 @@
 # M3-B · Sprint 1 | Del diagrama a la cola de trabajo
 
-**Propuesta para el 1 y 2 de enero de 2027.** El analista podrá dibujar un flujo de validación de facturas, corregir rutas inválidas y explicar el saldo de una hora de operación actual en una demostración local con datos sintéticos.
+**Plan aprobado el 31 de diciembre de 2026 para el 1 y 2 de enero de 2027.** El analista podrá dibujar un flujo de validación de facturas, corregir rutas inválidas y explicar el saldo de una hora de operación actual en una demostración local con datos sintéticos.
 
 ## Alcance y pruebas de aceptación
 
@@ -24,7 +24,7 @@ Como analista de procesos, quiero ejecutar el lote de referencia por etapas para
 
 ## Capacidad y decisión de alcance
 
-El responsable individual indicó disponibilidad flexible. Sin velocidad histórica, se propone una capacidad inicial de 16 puntos, igual a las dos historias seleccionadas (8 + 8). Es una hipótesis basada en completar un recorrido funcional y verificarlo. La estimación independiente de [tareas](tareas_tecnicas.md) suma 14 horas de trabajo individual. Se reservan dos horas para revisión y correcciones dentro de dos jornadas propuestas de ocho horas. La IA apoya la ejecución sin sumar una segunda jornada de capacidad.
+El responsable individual indicó disponibilidad flexible. Sin velocidad histórica, se propone una capacidad inicial de 16 puntos, igual a las dos historias seleccionadas (8 + 8). Es una hipótesis basada en completar un recorrido funcional y verificarlo. La estimación independiente de [tareas](tareas_tecnicas.md) suma 14 horas de trabajo individual. Se reservan dos horas para revisión y correcciones dentro de dos jornadas previstas de ocho horas. La IA apoya la ejecución sin sumar una segunda jornada de capacidad.
 
 El primer día termina con T04 y una revisión de una hora. El segundo termina con T08 y una hora para correcciones. Si el validador no permite demostrar ambas rutas el primer día, se revisará el alcance con el Product Owner antes de iniciar HU-04. Solo cuentan historias que satisfagan la [definición de terminado](definition_of_done.md).
 

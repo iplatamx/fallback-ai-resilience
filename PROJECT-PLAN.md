@@ -66,7 +66,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] M3-A.2 — Vincular 24 historias al [tablero](https://github.com/users/iplatamx/projects/4) y guardar la [captura](docs/03-sdlc/03-backlog/backlog_screenshot.png).
   - [x] M3-A.3 — Confirmar la [secuencia comparada](docs/03-sdlc/03-backlog/priorizacion_comparada.md).
   - [x] M3-A.4 — Registrar la [reflexión del Product Owner](docs/03-sdlc/03-backlog/reflexion.md) sobre IA y calidad del SRS.
-- [ ] M3-B — Validar el [Sprint 1](docs/03-sdlc/03-backlog/sprint1_planning.md), las [ocho tareas](docs/03-sdlc/03-backlog/tareas_tecnicas.md) registradas en el README del [tablero](https://github.com/users/iplatamx/projects/4) y la [definición de terminado](docs/03-sdlc/03-backlog/definition_of_done.md).
+- [x] M3-B — Aprobados el [Sprint 1](docs/03-sdlc/03-backlog/sprint1_planning.md), las [ocho tareas](docs/03-sdlc/03-backlog/tareas_tecnicas.md) registradas en el README del [tablero](https://github.com/users/iplatamx/projects/4) y la [definición de terminado](docs/03-sdlc/03-backlog/definition_of_done.md).
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
