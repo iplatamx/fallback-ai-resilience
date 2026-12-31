@@ -48,6 +48,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS) a partir del [alcance aprobado](docs/03-sdlc/01-requirements/proyecto_base.md).
   - [x] Acordar el problema, la arquitectura inicial y el plazo del [MVP](docs/03-sdlc/01-requirements/proyecto_base.md).
   - [x] Documentar el [ensayo simulado](docs/03-sdlc/01-requirements/transcript_entrevista.md#ensayo-simulado) y sus hipótesis.
+  - [x] [Comparar las dos simulaciones](docs/03-sdlc/01-requirements/contraste_entrevistas.md) y preparar preguntas de validación.
   - [ ] Realizar la entrevista real con el [guion de pagos](docs/03-sdlc/01-requirements/guion_entrevista.md) y contrastar las hipótesis.
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
