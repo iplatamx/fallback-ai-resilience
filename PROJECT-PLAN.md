@@ -46,6 +46,8 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] Aprobar [M1-C](docs/03-sdlc/3.1-entorno.md#cotejo-con-sdlc-v1).
   - [x] [M1-R](docs/03-sdlc/3.1-entorno.md#cierre-del-módulo-1) Completar la reflexión y aprobar el cierre del módulo.
 - [ ] 3.2 Elaborar la especificación de requerimientos (SRS) a partir del [alcance aprobado](docs/03-sdlc/01-requirements/proyecto_base.md).
+  - [x] Acordar el problema, la arquitectura inicial y el plazo del [MVP](docs/03-sdlc/01-requirements/proyecto_base.md).
+  - [ ] Realizar el ensayo y la entrevista real con el [guion de pagos](docs/03-sdlc/01-requirements/guion_entrevista.md).
 - [ ] 3.3 Analizar requisitos funcionales, no funcionales y reglas de negocio.
 - [ ] 3.4 Definir criterios de aceptación verificables.
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
@@ -58,7 +60,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.12 Ejecutar pruebas unitarias, de integración y de extremo a extremo. Contrastar resultados con cálculos manuales.
 - [ ] 3.13 Revisar código, seguridad, dependencias y calidad.
 - [ ] 3.14 Integrar y desplegar en el nivel gratuito de AWS Amplify.
-- [ ] 3.15 Validar con usuarios, corregir defectos, repetir pruebas y liberar el MVP.
+- [ ] 3.15 Validar con usuarios, corregir defectos, repetir pruebas y liberar el MVP funcional. Fecha objetivo aprobada para el 10 de enero de 2027.
 - [ ] 3.16 Documentar instalación, operación, límites y recuperación.
 
 ## 4. Entregables AWS · 10–12 ene
