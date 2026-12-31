@@ -34,8 +34,8 @@ CU-08 puede comparar ejecuciones previas. No requiere volver a ejecutar CU-02 ni
 ## Recorrido de comprobación
 
 1. El analista modela el lote de pagos y ejecuta la línea base sin IA.
-2. El responsable de transformación propone asistencia con IA para revisar excepciones.
-3. El supervisor simula la indisponibilidad de IA y ensaya una ruta manual. Repite el ejercicio variando la práctica según el [ejemplo de capacidad](../gemelos.md#comprobación-de-capacidad).
-4. El supervisor mide el atraso después del restablecimiento. El responsable compara los resultados bajo la misma demanda y horizonte.
+2. El responsable propone asistencia con IA, genera una variante, redistribuye tareas y simula el TO-BE sin fallas.
+3. Sobre esa versión TO-BE, el supervisor simula la indisponibilidad de IA y ensaya una ruta manual. Repite el ejercicio variando la práctica según el [ejemplo de capacidad](../gemelos.md#comprobación-de-capacidad).
+4. El supervisor mide el atraso después del restablecimiento. El responsable compara los resultados bajo la misma demanda y horizonte, contrasta límites y genera el reporte ejecutivo.
 
 Los diez RF tienen representación. Los atributos de calidad y las reglas del dominio restringen los casos y se detallarán en el SRS. Los resultados del recorrido siguen pendientes de implementación.

@@ -1,4 +1,4 @@
-# 3.3 · Requisitos de FALLBACK · v1.1
+# 3.3 · Requisitos de FALLBACK · v1.2 en revisión
 
 M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a proveedores. La [validación externa](validacion_externa.md) sigue en paralelo.
 
@@ -44,3 +44,6 @@ M2-A · Paso 2 · 31 de diciembre de 2026. Propuesta para el piloto de pagos a p
 - La madurez tecnológica mencionada en la apertura no prueba que una herramienta sea predecible. RF-03 distingue mecanismos y RF-04 permite probar fallas en cada alternativa.
 - La diferencia entre rendimiento asistido y manual no demuestra pérdida de habilidad. RF-06 compara dos escenarios manuales con los mismos recursos. Ver el [ejemplo de 120 excepciones](../gemelos.md#comprobación-de-capacidad).
 - El ahorro de tiempo del 20 % y la tolerancia del 15 % de los ensayos siguen como hipótesis. Ninguno constituye un criterio aprobado.
+
+
+La [CR-002](CR-002.md) amplía RF-02 con la referencia AS-IS, RF-03 con la construcción y simulación TO-BE y RF-08 con la evaluación y el reporte ejecutivo.

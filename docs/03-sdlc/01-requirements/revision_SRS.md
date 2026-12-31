@@ -1,6 +1,6 @@
 # Revisión técnica · M2-A · Paso 6
 
-31 de diciembre de 2026 · [SRS v1.1](SRS_final.md) · Revisión humana concluida.
+31 de diciembre de 2026 · SRS v1.1 (histórico) · Revisión humana concluida.
 
 Se contrastaron el [guion y testimonio](transcript_entrevista.md), los [ensayos](contraste_entrevistas.md), la [clasificación](requisitos.md), los [casos](casos_de_uso.md) y el [diagrama](casos_de_uso.svg). Los ejemplos prueban la coherencia aritmética de la especificación. El comportamiento de la aplicación queda por probar.
 
@@ -37,3 +37,8 @@ La aprobación cubre la especificación. La calibración de los escenarios, las 
 ## Revisión de la línea base v1.1
 
 La [CR-001](CR-001.md) aprobada el 31 de diciembre de 2026 incorpora el gobierno de cambios y la auditoría simulada. Se conservan los 36 criterios originales y se agregan seis criterios de verificación. La matriz distingue al operador de los perfiles simulados. Las acciones del agente y los rechazos quedan trazados en CU-09 y CU-10. Se comprobaron los identificadores y las relaciones documentales. La prueba de los controles en ejecución sigue pendiente.
+
+
+## Versión de trabajo v1.2
+
+Ver [CR-002](CR-002.md). Se comprobó que HU-10 requiere HU-22 y que las 24 historias cubren los 54 criterios una vez. Falta validar con el responsable los criterios adicionales y las estimaciones. No se han ejecutado pruebas del producto.

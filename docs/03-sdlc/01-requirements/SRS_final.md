@@ -1,7 +1,7 @@
 # FALLBACK · Especificación de requisitos de software
 
-**M2-A · 3.2–3.4 · Línea base v1.1 · 31 de diciembre de 2026**
-Estructura simplificada de IEEE 830-1998. Aprobada por el responsable el 31 de diciembre de 2026. Véase el [registro de la CR-001](CR-001.md). Los criterios describen el comportamiento esperado de un producto aún sin implementar.
+**M2-A · 3.2–3.4 · Versión de trabajo v1.2 · 31 de diciembre de 2026**
+Estructura simplificada de IEEE 830-1998. E6 acordada en la [CR-002](CR-002.md). Los criterios adicionales están sujetos a revisión. La [CR-001](CR-001.md) sigue vigente. Los criterios describen el comportamiento esperado de un producto aún sin implementar.
 
 ## 1. Introducción
 
@@ -75,6 +75,12 @@ En pausa, el supervisor puede modificar una decisión futura dentro de los contr
 
 El usuario puede guardar procesos y escenarios entre sesiones en el mismo navegador, perfil y sitio mientras se conserven los datos locales. Puede exportar e importar JSON con versión de formato, modelo, controles, parámetros, semilla y decisiones necesarias para reproducir el escenario. Validar el archivo antes de incorporarlo. Ante una incompatibilidad, explicar el problema y conservar los datos existentes. El almacenamiento local no sincroniza dispositivos.
 
+#### Ciclo de transformación y recuperación
+
+Fijar el AS-IS y generar el TO-BE antes de evaluar la resiliencia de la transformación. Conservar el resultado normal de esa versión TO-BE. Para cada falla, derivar de ella una ejecución sin respaldo y ramas de recuperación humana, tecnológica o híbrida. En cada rama identificar el modelo de origen, el evento y la estrategia. El retorno al trabajo manual conserva la dotación y las capacidades disponibles tras el cambio. No se restaura automáticamente la plantilla original.
+
+Comparar AS-IS normal con TO-BE normal para medir la mejora. Comparar TO-BE normal con TO-BE interrumpido para medir exposición. Comparar la misma interrupción con y sin respaldo para medir recuperación. El AS-IS puede someterse también a una falla equivalente cuando la dependencia existe en ambos modelos. La evaluación final presenta productividad, rentabilidad, riesgo y reversibilidad sin aprobar ni desplegar cambios de forma automática.
+
 ### 2.3 Usuarios
 
 | Rol | Decisión | Casos de uso |
@@ -122,12 +128,32 @@ El simulador debe calcular entradas, cierres correctos, horas utilizadas y pendi
 - **RF-02-AC-5** Dado que la ejecución iniciada está en pausa con dos eventos simultáneos pendientes, cuando se avanza un evento, entonces el historial añade solo el primero según el orden documentado y la ejecución continúa en pausa.
 - **RF-02-AC-6** Dado que una corrida tiene semilla fija, cuando se reinicia desde su estado inicial y se reproduce acelerada con las mismas decisiones, entonces coinciden el orden de eventos, los saldos y los tiempos simulados.
 
+**Fijar la línea base.**
+
+- **RF-02-AC-7** Dado que una corrida AS-IS termina, cuando se fija como referencia, entonces quedan asociados el modelo, la demanda, los turnos, el corte, la semilla y los indicadores.
+- **RF-02-AC-8** Dado que una referencia está guardada, cuando se edita una variante, entonces los valores originales permanecen intactos.
+
 #### RF-03 · Proponer alternativas por tarea · CU-03
 
 El sistema debe analizar esperas, repetición, excepciones y retrabajo. Debe explicar cuándo usar captura digital, reglas exactas, asistencia de IA o agentes acotados, qué revisa la persona y qué datos faltan. El usuario elige la variante.
 
 - **RF-03-AC-1** Dado que una tarea solo compara dos identificadores completos por igualdad, cuando se generan alternativas, entonces se ofrece una regla determinista y se permite mantener el método actual.
 - **RF-03-AC-2** Dado que se propone un agente para recopilar evidencias, cuando se consulta su alcance, entonces se indica la revisión humana y se excluyen autorización y transmisión de fondos.
+
+**Generar el modelo TO-BE.**
+
+- **RF-03-AC-3** Dado que existe una referencia, cuando se aplica una propuesta a una copia, entonces la variante identifica su origen y las tareas modificadas.
+- **RF-03-AC-4** Dado que una modificación deja una ruta sin salida, cuando se valida el TO-BE, entonces se señala la ruta y se bloquea la corrida hasta corregirla.
+
+**Redistribuir el trabajo.**
+
+- **RF-03-AC-5** Dado que la revisión se automatiza, cuando se asigna la extracción a un agente, entonces se conservan las excepciones y su revisión humana con capacidad explícita.
+- **RF-03-AC-6** Dado que el piloto exige autorización humana, cuando se intenta transferirla al agente, entonces se rechaza el cambio y se explica la regla.
+
+**Simular el TO-BE sin fallas.**
+
+- **RF-03-AC-7** Dado que hay 100 facturas y capacidad de 80 por hora en AS-IS y 120 en TO-BE, cuando se simula una hora sin otros límites, entonces se validan 80 y 100 respectivamente y se conserva la versión TO-BE utilizada.
+- **RF-03-AC-8** Dado que la carga de la variante difiere de la referencia, cuando se solicita comparar el efecto del cambio, entonces se indica la diferencia y se evita atribuir el resultado a la transformación.
 
 #### RF-04 · Simular perturbaciones · CU-04
 
@@ -196,6 +222,16 @@ El responsable de transformación debe poder reconstruir para el comité el hist
 
 - **RF-10-AC-1** Dado que un agente propuso un cambio y una persona lo aprobó, cuando se consulta esa versión, entonces aparecen las dos acciones en orden con su fecha simulada, responsables sintéticos, versiones, decisión y motivo.
 - **RF-10-AC-2** Dado que se rechazó una autoaprobación, cuando el auditor filtra los rechazos, entonces ve el intento y su regla sin poder editar la evidencia ni el modelo.
+
+**Evaluar la viabilidad integral.**
+
+- **RF-08-AC-6** Dado que el responsable fijó un máximo de 10 vencimientos, cuando una alternativa rentable produce 12, entonces se señala el incumplimiento aunque exista beneficio económico.
+- **RF-08-AC-7** Dado que faltan costos o límites requeridos, cuando se evalúa la alternativa, entonces la conclusión queda pendiente y se enumeran los datos faltantes.
+
+**Generar el reporte ejecutivo.**
+
+- **RF-08-AC-8** Dado que existen ejecuciones comparables, cuando se genera el reporte, entonces se identifican las versiones AS-IS y TO-BE, falla, respaldo, resultados, supuestos y motivos de la recomendación.
+- **RF-08-AC-9** Dado que la evaluación está incompleta, cuando se genera el reporte, entonces se muestran los límites de evidencia y se omite la recomendación de implementar.
 
 #### Indicadores de comparación
 

@@ -51,12 +51,13 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] [Comparar las dos simulaciones](docs/03-sdlc/01-requirements/contraste_entrevistas.md) y preparar preguntas de validación.
   - [x] Cerrar la elicitación inicial con las fuentes separadas en el [registro](docs/03-sdlc/01-requirements/transcript_entrevista.md).
   - [x] Modelar los [casos de uso](docs/03-sdlc/01-requirements/casos_de_uso.md) de los diez RF.
-  - [x] Actualizar la línea base mediante [CR-001](docs/03-sdlc/01-requirements/CR-001.md) y registrar el [SRS v1.1](docs/03-sdlc/01-requirements/SRS_final.md).
+  - [x] Actualizar la línea base mediante [CR-001](docs/03-sdlc/01-requirements/CR-001.md) y registrar el SRS v1.1 (60fd7ba).
   - [x] Resolver la [revisión del SRS](docs/03-sdlc/01-requirements/revision_SRS.md) y aprobar la especificación.
 - [ ] En paralelo, [contrastar las hipótesis con participantes reales](docs/03-sdlc/01-requirements/validacion_externa.md). La recopilación continúa sin bloquear el análisis.
 - [x] 3.3 Usar como base de modelado la [clasificación de requisitos y reglas](docs/03-sdlc/01-requirements/requisitos.md).
-- [x] 3.4 Definir [42 criterios de aceptación](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
+- [x] 3.4 Definir [42 criterios de aceptación originales](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
 - [x] M2-R · Reflexión individual realizada el 31 de diciembre de 2026.
+- [ ] Revisar la [CR-002](docs/03-sdlc/01-requirements/CR-002.md) y los 12 criterios adicionales del [SRS v1.2](docs/03-sdlc/01-requirements/SRS_final.md).
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
   - [x] M3-L · Registrar las [responsabilidades aprobadas](docs/03-sdlc/03-backlog/responsabilidades.md).
   - [x] M3-A.0 · Conservar el [SRS de planificación](docs/03-sdlc/03-backlog/SRS_equipo.md) y documentar la [consolidación individual](docs/03-sdlc/03-backlog/diferencias_SRS.md).

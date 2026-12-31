@@ -9,7 +9,7 @@
 | Separar cálculo de costos del tablero en RF-08 | Un cálculo unitario puede probarse antes de integrar la comparación visual. |
 | Mantener permisos y auditoría en historias distintas | Rechazar una acción y reconstruir el rechazo son resultados independientes. |
 
-Se conservaron los 42 criterios sin agregar ni renumerar. Los 10 RF quedan cubiertos. Las estimaciones son iniciales. Como referencia, 3 puntos corresponden a reglas acotadas, 5 a integración de varios estados y 8 a coordinación de componentes o incertidumbre mayor.
+Se conservaron los 42 criterios originales y se proponen 12 adicionales en la [CR-002](../01-requirements/CR-002.md). Los 10 RF quedan cubiertos. Las estimaciones son iniciales. Como referencia, 3 puntos corresponden a reglas acotadas, 5 a integración de varios estados y 8 a coordinación de componentes o incertidumbre mayor.
 
 ## Controles transversales
 
@@ -26,3 +26,6 @@ Se conservaron los 42 criterios sin agregar ni renumerar. Los 10 RF quedan cubie
 | RD-05 · Costos | HU-08, HU-09 |
 
 Se registró el orden humano de épicas en la [comparación](priorizacion_comparada.md). Falta confirmar la propuesta por historia. Ninguna estimación representa un compromiso de sprint.
+
+
+HU-19 a HU-24 heredan RNF-01 a RNF-04. HU-21 respeta RD-03 y RD-04. HU-23 y HU-24 respetan RD-05. La revisión suma 26 puntos relativos al cálculo inicial de 98.

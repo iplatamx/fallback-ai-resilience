@@ -1,17 +1,18 @@
 # M3-A · Product Backlog de FALLBACK
 
-Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. Orden de negocio indicado por el Product Owner para las épicas: E1 → E2 → E3 → E4 → E5. Las prioridades individuales y la [secuencia técnica](priorizacion_comparada.md) son propuestas para revisión.
+Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. La recuperación se ensaya sobre el TO-BE. E5 se aplica durante todo el ciclo y E6 reúne la evaluación final. Las prioridades individuales y la [secuencia técnica](priorizacion_comparada.md) son propuestas para revisión.
 
 [SRS de planificación](SRS_equipo.md) · [Decisiones de desglose](ajustes_backlog.md)
 
 | Épica | Historias | Puntos |
 |---|---:|---:|
 | E1 · Modelado y conservación de procesos | 3 | 18 |
-| E2 · Simulación de la operación actual | 3 | 19 |
-| E3 · Transformación y comparación de alternativas | 3 | 16 |
-| E4 · Contingencia y recuperación | 7 | 37 |
+| E2 · Simulación AS-IS | 4 | 22 |
+| E3 · Transformación y simulación TO-BE | 4 | 20 |
+| E4 · Resiliencia y recuperación | 7 | 37 |
 | E5 · Gobierno y auditoría | 2 | 8 |
-| **Total** | **18** | **98** |
+| E6 · Evaluación y toma de decisiones | 4 | 19 |
+| **Total** | **24** | **124** |
 
 ## E1 · Modelado y conservación de procesos
 
@@ -49,7 +50,7 @@ Como analista de procesos, quiero guardar modelos locales e intercambiarlos en J
 - **RF-01-AC-6** Dado que se exportó un escenario, cuando se importa el JSON en un perfil vacío con la misma versión del motor y se reproduce, entonces se obtienen los mismos saldos e hitos.
 - **RF-01-AC-7** Dado que existe un modelo guardado, cuando se intenta importar un JSON incompatible, entonces se informa el motivo y se conserva el modelo original.
 
-## E2 · Simulación de la operación actual
+## E2 · Simulación AS-IS
 
 ### HU-04 · Medir capacidad
 
@@ -84,7 +85,18 @@ Como analista de procesos, quiero pausar, avanzar por evento, acelerar y reinici
 - **RF-02-AC-5** Dado que la ejecución iniciada está en pausa con dos eventos simultáneos pendientes, cuando se avanza un evento, entonces el historial añade solo el primero según el orden documentado y la ejecución continúa en pausa.
 - **RF-02-AC-6** Dado que una corrida tiene semilla fija, cuando se reinicia desde su estado inicial y se reproduce acelerada con las mismas decisiones, entonces coinciden el orden de eventos, los saldos y los tiempos simulados.
 
-## E3 · Transformación y comparación de alternativas
+### HU-19 · Fijar la línea base
+
+Prioridad propuesta por IA — alta.
+
+Como analista de procesos, quiero conservar el resultado AS-IS para comparar mejoras con una referencia estable.
+
+**E2 · RF-02 · CU-02 · 3 puntos.** Se reutiliza el motor y se fija una instantánea de resultados. Dependencias previstas — HU-04, HU-05, HU-06.
+
+- **RF-02-AC-7** Dado que una corrida AS-IS termina, cuando se fija como referencia, entonces quedan asociados el modelo, la demanda, los turnos, el corte, la semilla y los indicadores.
+- **RF-02-AC-8** Dado que una referencia está guardada, cuando se edita una variante, entonces los valores originales permanecen intactos.
+
+## E3 · Transformación y simulación TO-BE
 
 ### HU-07 · Evaluar mejoras
 
@@ -92,43 +104,53 @@ Prioridad propuesta por IA — alta.
 
 Como responsable de transformación, quiero comparar reglas, captura digital, IA y agentes con el método actual para elegir una intervención explicable y autorizada.
 
-**E3 · RF-03 · CU-03 · 5 puntos.** Combina diagnóstico por tarea y límites de actuación. Dependencias previstas — HU-01, HU-04.
+**E3 · RF-03 · CU-03 · 5 puntos.** Combina diagnóstico por tarea y límites de actuación. Dependencias previstas — HU-01, HU-04, HU-19.
 
 - **RF-03-AC-1** Dado que una tarea solo compara dos identificadores completos por igualdad, cuando se generan alternativas, entonces se ofrece una regla determinista y se permite mantener el método actual.
 - **RF-03-AC-2** Dado que se propone un agente para recopilar evidencias, cuando se consulta su alcance, entonces se indica la revisión humana y se excluyen autorización y transmisión de fondos.
 
-### HU-08 · Evaluar costos
+### HU-20 · Generar el modelo TO-BE
 
 Prioridad propuesta por IA — alta.
 
-Como responsable de transformación, quiero contrastar el costo por cierre y el beneficio neto para detectar mejoras aparentes cuando baja el volumen.
+Como responsable de transformación, quiero aplicar una mejora a una copia del proceso para probarla sin alterar el original.
 
-**E3 · RF-08 · CU-08 · 3 puntos.** Fórmulas con costos faltantes y divisores nulos. Dependencias previstas — HU-04.
+**E3 · RF-03 · CU-03 · 5 puntos.** Se requiere versionar tareas, relaciones y parámetros. Dependencias previstas — HU-07, HU-19.
 
-- **RF-08-AC-1** Dado que dos escenarios comparables cuestan 200 y 180 unidades monetarias y cierran correctamente 100 y 90 pagos, cuando se calcula el costo por cierre, entonces ambos muestran 2 unidades por pago.
-- **RF-08-AC-2** Dado que una variante no tiene cierres y carece de costos de preparación, cuando se compara, entonces el costo unitario figura como no calculable, se omite el beneficio neto y se muestran los pendientes.
+- **RF-03-AC-3** Dado que existe una referencia, cuando se aplica una propuesta a una copia, entonces la variante identifica su origen y las tareas modificadas.
+- **RF-03-AC-4** Dado que una modificación deja una ruta sin salida, cuando se valida el TO-BE, entonces se señala la ruta y se bloquea la corrida hasta corregirla.
 
-### HU-09 · Comparar estrategias
+### HU-21 · Redistribuir el trabajo
 
 Prioridad propuesta por IA — alta.
 
-Como responsable de transformación, quiero consultar dos variantes en paralelo y explorar sus indicadores para elegir una estrategia con evidencia verificable.
+Como responsable de transformación, quiero asignar tareas a personas, sistemas o agentes para definir la capacidad y supervisión del TO-BE.
 
-**E3 · RF-08 · CU-08 · 8 puntos.** Compara condiciones, cuatro dimensiones y detalle de cálculo. Dependencias previstas — HU-05, HU-08, HU-12, HU-16.
+**E3 · RF-03 · CU-03 · 5 puntos.** Combina perfiles, recursos y restricciones por tarea. Dependencias previstas — HU-02, HU-20.
 
-- **RF-08-AC-3** Dado que se guardaron dos variantes del mismo pico y caída de IA, una con ESC-05 y otra con ESC-06, cuando se comparan con igual carga, turnos, horizonte y corte, entonces se identifica cada estrategia y se muestran sus cierres, pendientes, costos disponibles y capacidad de reversión.
-- **RF-08-AC-4** Dado que hay dos variantes comparables, cuando se abre el tablero, entonces se muestran simultáneamente sus cuatro dimensiones de resultado y se identifican los datos faltantes.
-- **RF-08-AC-5** Dado que el tablero muestra un costo unitario, cuando se abre su detalle, entonces se ven la fórmula, la moneda, los costos incluidos, los cierres y el origen de las entradas.
+- **RF-03-AC-5** Dado que la revisión se automatiza, cuando se asigna la extracción a un agente, entonces se conservan las excepciones y su revisión humana con capacidad explícita.
+- **RF-03-AC-6** Dado que el piloto exige autorización humana, cuando se intenta transferirla al agente, entonces se rechaza el cambio y se explica la regla.
 
-## E4 · Contingencia y recuperación
+### HU-22 · Simular el TO-BE sin fallas
+
+Prioridad propuesta por IA — alta.
+
+Como responsable de transformación, quiero ejecutar la variante en condiciones normales para aislar el efecto de la transformación.
+
+**E3 · RF-03 · CU-03 · 5 puntos.** Usa el motor existente con validación de comparabilidad y versión. Dependencias previstas — HU-21.
+
+- **RF-03-AC-7** Dado que hay 100 facturas y capacidad de 80 por hora en AS-IS y 120 en TO-BE, cuando se simula una hora sin otros límites, entonces se validan 80 y 100 respectivamente y se conserva la versión TO-BE utilizada.
+- **RF-03-AC-8** Dado que la carga de la variante difiere de la referencia, cuando se solicita comparar el efecto del cambio, entonces se indica la diferencia y se evita atribuir el resultado a la transformación.
+
+## E4 · Resiliencia y recuperación
 
 ### HU-10 · Simular interrupciones
 
 Prioridad propuesta por IA — alta.
 
-Como supervisor de continuidad, quiero inyectar un pico o una caída de IA para identificar dónde se acumula trabajo.
+Como supervisor de continuidad, quiero partir del TO-BE normal e inyectar un pico o una caída de IA para identificar dónde se acumula trabajo.
 
-**E4 · RF-04 · CU-04 · 5 puntos.** Cambia la capacidad por intervalos y conserva las entradas. Dependencias previstas — HU-04.
+**E4 · RF-04 · CU-04 · 5 puntos.** Cambia la capacidad por intervalos y conserva las entradas. Dependencias previstas — HU-04, HU-22.
 
 - **RF-04-AC-1** Dado que una etapa procesa 80 facturas por hora, cuando recibe 150 al inicio de una hora sin otras restricciones, entonces cierra 80 y deja 70 pendientes.
 - **RF-04-AC-2** Dado que hay 100 facturas y capacidad asistida de 120 por hora, cuando la IA falla durante toda la primera hora y el respaldo autorizado procesa 50 por hora, entonces se validan 50 y quedan 50 pendientes.
@@ -161,7 +183,7 @@ Prioridad propuesta por IA — alta.
 
 Como supervisor de continuidad, quiero priorizar tareas y trasladar perfiles habilitados entre procesos para evitar que dos colas consuman la misma capacidad.
 
-**E4 · RF-05 · CU-05 · 8 puntos.** Asignación compartida con competencias y vencimientos. Dependencias previstas — HU-04.
+**E4 · RF-05 · CU-05 · 8 puntos.** Asignación compartida con competencias y vencimientos. Dependencias previstas — HU-04, HU-10.
 
 - **RF-05-AC-1** Dado que hay 12 urgentes y 30 ordinarios con capacidad de 8 y 30 por hora, cuando se traslada un perfil habilitado que aporta 4 urgentes a cambio de 6 ordinarios, entonces al cabo de una hora quedan 0 urgentes y 6 ordinarios.
 - **RF-05-AC-2** Dado que se repite el caso anterior sin habilitación para urgentes, cuando se solicita el traslado, entonces se rechaza por competencia faltante y quedan 4 urgentes y 0 ordinarios tras una hora.
@@ -226,3 +248,50 @@ Como responsable de transformación, quiero filtrar acciones y rechazos por perf
 
 - **RF-10-AC-1** Dado que un agente propuso un cambio y una persona lo aprobó, cuando se consulta esa versión, entonces aparecen las dos acciones en orden con su fecha simulada, responsables sintéticos, versiones, decisión y motivo.
 - **RF-10-AC-2** Dado que se rechazó una autoaprobación, cuando el auditor filtra los rechazos, entonces ve el intento y su regla sin poder editar la evidencia ni el modelo.
+
+## E6 · Evaluación y toma de decisiones
+
+### HU-08 · Evaluar costos
+
+Prioridad propuesta por IA — alta.
+
+Como responsable de transformación, quiero contrastar el costo por cierre y el beneficio neto para detectar mejoras aparentes cuando baja el volumen.
+
+**E6 · RF-08 · CU-08 · 3 puntos.** Fórmulas con costos faltantes y divisores nulos. Dependencias previstas — HU-04, HU-22.
+
+- **RF-08-AC-1** Dado que dos escenarios comparables cuestan 200 y 180 unidades monetarias y cierran correctamente 100 y 90 pagos, cuando se calcula el costo por cierre, entonces ambos muestran 2 unidades por pago.
+- **RF-08-AC-2** Dado que una variante no tiene cierres y carece de costos de preparación, cuando se compara, entonces el costo unitario figura como no calculable, se omite el beneficio neto y se muestran los pendientes.
+
+### HU-09 · Comparar estrategias
+
+Prioridad propuesta por IA — alta.
+
+Como responsable de transformación, quiero consultar dos variantes en paralelo y explorar sus indicadores para elegir una estrategia con evidencia verificable.
+
+**E6 · RF-08 · CU-08 · 8 puntos.** Compara condiciones, cuatro dimensiones y detalle de cálculo. Dependencias previstas — HU-05, HU-08, HU-12, HU-16.
+
+- **RF-08-AC-3** Dado que se guardaron dos variantes del mismo pico y caída de IA, una con ESC-05 y otra con ESC-06, cuando se comparan con igual carga, turnos, horizonte y corte, entonces se identifica cada estrategia y se muestran sus cierres, pendientes, costos disponibles y capacidad de reversión.
+- **RF-08-AC-4** Dado que hay dos variantes comparables, cuando se abre el tablero, entonces se muestran simultáneamente sus cuatro dimensiones de resultado y se identifican los datos faltantes.
+- **RF-08-AC-5** Dado que el tablero muestra un costo unitario, cuando se abre su detalle, entonces se ven la fórmula, la moneda, los costos incluidos, los cierres y el origen de las entradas.
+
+### HU-23 · Evaluar la viabilidad integral
+
+Prioridad propuesta por IA — alta.
+
+Como responsable de transformación, quiero contrastar beneficios y riesgos con límites definidos para decidir si conviene transformar.
+
+**E6 · RF-08 · CU-08 · 5 puntos.** Exige comprobar umbrales, información faltante y conflictos entre dimensiones. Dependencias previstas — HU-09, HU-14, HU-15.
+
+- **RF-08-AC-6** Dado que el responsable fijó un máximo de 10 vencimientos, cuando una alternativa rentable produce 12, entonces se señala el incumplimiento aunque exista beneficio económico.
+- **RF-08-AC-7** Dado que faltan costos o límites requeridos, cuando se evalúa la alternativa, entonces la conclusión queda pendiente y se enumeran los datos faltantes.
+
+### HU-24 · Generar el reporte ejecutivo
+
+Prioridad propuesta por IA — media.
+
+Como responsable de transformación, quiero resumir resultados y recomendaciones para justificar la decisión humana.
+
+**E6 · RF-08 · CU-08 · 3 puntos.** Se reutilizan métricas y explicaciones del tablero. Dependencias previstas — HU-23.
+
+- **RF-08-AC-8** Dado que existen ejecuciones comparables, cuando se genera el reporte, entonces se identifican las versiones AS-IS y TO-BE, falla, respaldo, resultados, supuestos y motivos de la recomendación.
+- **RF-08-AC-9** Dado que la evaluación está incompleta, cuando se genera el reporte, entonces se muestran los límites de evidencia y se omite la recomendación de implementar.
