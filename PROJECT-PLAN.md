@@ -58,6 +58,11 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [x] 3.4 Definir [42 criterios de aceptación](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
 - [x] M2-R · Reflexión individual realizada el 31 de diciembre de 2026.
 - [ ] 3.5 Priorizar épicas e historias en el backlog.
+  - [x] M3-L · Registrar las [responsabilidades aprobadas](docs/03-sdlc/03-backlog/responsabilidades.md).
+  - [x] M3-A.0 · Conservar el [SRS de planificación](docs/03-sdlc/03-backlog/SRS_equipo.md) y documentar la [consolidación individual](docs/03-sdlc/03-backlog/diferencias_SRS.md).
+  - [x] M3-A.1 · Preparar el [backlog](docs/03-sdlc/03-backlog/backlog_completo.md) y justificar el [desglose](docs/03-sdlc/03-backlog/ajustes_backlog.md).
+  - [ ] Revisar historias, puntos y prioridades con el Product Owner.
+  - [ ] Organizar el tablero, comparar el orden de negocio y registrar la reflexión.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
