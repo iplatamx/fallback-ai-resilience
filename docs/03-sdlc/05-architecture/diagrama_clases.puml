@@ -44,6 +44,8 @@ class Escenario {
   estrategia
 }
 class Ejecucion {
+  id
+  relojSimulado
   versionMotor
   ordenEventos
   estado
@@ -68,7 +70,25 @@ class Asignacion {
   turno
   capacidadReservada
 }
+class Recomendacion #63448B {
+  alternativa
+  justificacion
+  revisionHumana
+  estadoRevision
+}
+class GemeloOperacional #0C7168 {
+  pendientes
+  plazos
+  dependencias
+}
+class GemeloHumano #0C7168 {
+  disponibilidadPorTurno
+  capacidadPorTarea
+  nivelDePractica
+}
 class Decision {
+  idEjecutorSintetico
+  idAutorizadorSintetico
   rolEjecutor
   rolAutorizador
   resultado
@@ -86,7 +106,10 @@ Ruta "0..*" --> "0..1" Tarea
 Escenario "0..*" --> "1..*" VersionProceso : usa
 Escenario "1" *-- "0..*" Ejecucion
 Ejecucion "1" *-- "0..*" Evento
-Ejecucion "1" *-- "0..*" Cola
+Ejecucion "1" *-- "1" GemeloOperacional
+Ejecucion "1" *-- "1" GemeloHumano
+GemeloOperacional "1" *-- "0..*" Cola
+Tarea "1" *-- "0..*" Recomendacion
 Cola "0..*" --> "1" Tarea
 Escenario "1" *-- "0..*" Asignacion
 Asignacion "0..*" --> "1" Recurso

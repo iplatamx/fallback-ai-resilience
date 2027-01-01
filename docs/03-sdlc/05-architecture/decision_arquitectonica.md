@@ -39,7 +39,7 @@ Referencias de preparación: [SWEBOK v4, capítulos 2, 3 y 16](https://ieeecs-me
 
 [Componentes y contratos](imagenes/diagrama_componentes.png) · [Despliegue](imagenes/diagrama_despliegue.png) · [Clases](imagenes/diagrama_clases.png)
 
-Las dos primeras vistas usan bloques y flechas de interacción. La tercera usa UML. Las fuentes PlantUML se conservan junto a este documento. El backend de negocio es un conjunto de módulos locales. Amplify distribuye archivos estáticos. Se propone IndexedDB para conservar datos en el mismo origen y perfil (RF-01). No se presupone una base remota, una API bancaria ni un servidor de inferencia. El historial local puede alterarse y solo demuestra gobierno simulado.
+Las dos primeras vistas usan bloques y flechas de interacción. La tercera usa UML. Las fuentes PlantUML se conservan junto a este documento. El backend de negocio es un conjunto de módulos locales. Amplify distribuye archivos estáticos. Se aprueba IndexedDB para conservar datos en el mismo origen y perfil (RF-01). No se presupone una base remota, una API bancaria ni un servidor de inferencia. El historial local puede alterarse y solo demuestra gobierno simulado.
 
 ## Revisión del modelo de dominio
 
@@ -75,3 +75,15 @@ Construye una instantánea por escenario con las colas y dependencias operativas
 2. Tras la revisión humana, crear una copia TO-BE con origen y cambios identificables. Validar las rutas y los permisos antes de simular.
 3. Para 100 facturas y una hora sin otros límites, comprobar 80 validadas en AS-IS a 80/h y 100 en TO-BE a 120/h. Si varía la carga, advertir que los resultados no son directamente atribuibles al cambio.
 4. Ensayar la caída de IA y la recuperación sobre la versión TO-BE con los recursos que conserva. Comparar con su corrida normal y registrar la decisión humana.
+
+## Despliegue aprobado · 31 de diciembre de 2026
+
+El Product Owner aprobó Amplify Hosting, cálculo en navegador e IndexedDB para el MVP. La decisión cubre diseño y persistencia local. La selección del modelo de IA y el despliegue efectivo quedan pendientes. El almacenamiento se limita al perfil y origen del sitio. Para trasladar datos entre dispositivos se requiere exportar e importar. Borrar los datos del sitio puede eliminar los modelos guardados.
+
+Verificación prevista para RF-01-AC-5: guardar un proceso y una variante, cerrar y reabrir el sitio en el mismo perfil y comprobar sus identificadores, el origen de la variante y los cambios. Repetir la comprobación tras exportar e importar en un perfil de prueba.
+
+## Propuesta de clases para revisión
+
+- Cada ejecución posee un gemelo operacional y uno de capacidades humanas. Ambos son vistas del estado de la misma ejecución. Comparten reloj y eventos. El primero agrupa las colas y el segundo calcula capacidad a partir de asignaciones, turnos y habilidades. No se duplican los recursos al participar en varios procesos.
+- Cada tarea admite cero o más recomendaciones. Registrar la justificación y el estado de revisión permite descartar una alternativa sin perder la explicación. Aplicar una recomendación aprobada crea una variante con referencia a la versión original. La recomendación por sí sola no autoriza el cambio.
+- Una corrida de recuperación debe usar una versión TO-BE. La comparación incluye su corrida normal bajo carga equivalente. El AS-IS se conserva como referencia para medir el efecto de la transformación.
