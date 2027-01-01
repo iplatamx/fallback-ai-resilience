@@ -1,10 +1,10 @@
 # M3-B · Sprint 2 | ¿Se cumplió el corte bancario?
 
-**Propuesta para revisión del Product Owner · 1 de enero de 2027.** El analista podrá demostrar qué hito se cumplió al corte y repetir la corrida sin que la velocidad cambie el resultado. Se usarán datos sintéticos y un reloj local simulado, sin conexión bancaria.
+**Plan aprobado por el Product Owner · 1 de enero de 2027.** El analista podrá demostrar qué hito se cumplió al corte y repetir la corrida sin que la velocidad cambie el resultado. Se usarán datos sintéticos y un reloj local simulado, sin conexión bancaria.
 
 ## Selección y capacidad
 
-El [Sprint 1](https://github.com/iplatamx/fallback-ai-resilience/pull/25) terminó con 16 puntos y dos defectos corregidos. No se midieron las horas reales. Se mantiene como hipótesis la disponibilidad flexible de un responsable individual, con una ventana de 16 horas por confirmar. Se estiman 14 horas de tareas y dos de contingencia. La referencia de un sprint es provisional.
+El [Sprint 1](https://github.com/iplatamx/fallback-ai-resilience/pull/25) terminó con 16 puntos y dos defectos corregidos. No se midieron las horas reales. Se mantiene como hipótesis la disponibilidad flexible de un responsable individual, con una ventana estimada de 16 horas. Se estiman 14 horas de tareas y dos de contingencia. La referencia de un sprint es provisional.
 
 | Orden | Historia | Puntos | Dependencia | Valor |
 |---|---|---:|---|---|
@@ -24,7 +24,7 @@ Según [RF-02 y RD-02](../01-requirements/SRS_final.md), usar un mismo día y zo
 | RF-02-AC-5 | Pausar con dos eventos simultáneos pendientes y avanzar una vez. | Se registra exactamente el primero según el orden establecido y se conserva la pausa. |
 | RF-02-AC-6 | Reiniciar desde la misma instantánea, semilla y decisiones. Repetir acelerando. | Coinciden secuencia, saldos y tiempos simulados. El historial de la corrida previa no se acumula. |
 
-**Regla propuesta para empates.** Ordenar por instante simulado y secuencia estable asignada al crear los eventos. Evaluar el corte después de procesar los hitos del mismo instante. Al avanzar un único evento mantener visibles los demás pendientes. La aceleración solo afecta el tiempo de presentación.
+**Regla para empates.** Ordenar por instante simulado y secuencia estable asignada al crear los eventos. Evaluar el corte después de procesar los hitos del mismo instante. Al avanzar un único evento mantener visibles los demás pendientes. La aceleración solo afecta el tiempo de presentación.
 
 ## Definición de terminado
 

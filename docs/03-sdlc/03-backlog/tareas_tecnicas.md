@@ -167,7 +167,7 @@ RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disp
 
 ## Sprint 2
 
-[Propuesta M3-B](sprint2_planning.md). Responsable propuesto para T09–T14, Iván como desarrollador con apoyo de IA. T15 corresponde a Iván como Product Owner. Las horas incluyen pruebas. La selección y publicación en el tablero esperan aprobación.
+[Plan aprobado M3-B](sprint2_planning.md). Responsable propuesto para T09–T14, Iván como desarrollador con apoyo de IA. T15 corresponde a Iván como Product Owner. Las horas incluyen pruebas. Selección aprobada el 1 de enero de 2027. Publicación en el tablero pendiente.
 
 | Tarea | Historia | Horas | Depende de | Resultado verificable |
 |---|---|---:|---|---|
@@ -178,3 +178,13 @@ RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disp
 | T13 | HU-06 | 2 | T10, T12 | Controles de pausa, paso, aceleración y reinicio conectados al informe. Una confirmación al corte se contabiliza antes del dictamen. |
 | T14 | Ambas | 2 | T13 | Ejecutar controles L2 y pruebas de regresión. Adjuntar evidencia de AC-3 a AC-6 con revisión del cambio. |
 | T15 | Ambas | 1 | T14 | Demostrar ambos escenarios y registrar aceptación o ajustes por historia. |
+
+### T09 · DoR verificada el 1 de enero de 2027
+
+HU-05, RF-02-AC-3, CU-02. HU-04 integrada en 5b9f478. Distinguir cumplimiento por envío, confirmación positiva o conciliación sin confundir un envío con un pago confirmado. Motor local determinista en TypeScript, sin reloj externo, operaciones bancarias ni interfaz. Entrada de una operación sintética con minutos enteros no negativos desde un origen común, corte inclusivo e hito opcional. Devolver hito aplicado, corte, cumplimiento y estado de los tres tiempos. Conservar el dato posterior distinguiéndolo de un registro ausente. Sin selección aplicar confirmación positiva. Las entradas inválidas se rechazan. Verificar el caso del plan 14:55, 15:00 y 15:10 con corte 15:00, igualdad, ausencia y minuto cero. Terminar con compilación, pruebas y cobertura L2. T10 presentará el dictamen y verificará RD-02.
+
+### T09 · Verificación local
+
+El [motor](../../../src/simulation/corte.ts) y sus [12 pruebas](../../../tests/unit/corte.test.ts) usan minutos desde un origen común. Desde las 14:00, envío 55 ≤ 60, confirmación 60 ≤ 60 y conciliación 70 > 60. El criterio predeterminado cumple por confirmación. Con solo envío el dictamen inicial cambia a incumplimiento y la confirmación queda pendiente.
+
+Pasaron compilación, 74 pruebas Vitest y 6 regresiones de Edge del editor anterior. Cobertura global de 92.68 % de líneas y 86.66 % de ramas. Auditoría sin vulnerabilidades y Secretlint sin coincidencias en el alcance de T08. ESLint sin errores, tres advertencias previas y tres nuevas revisadas. Las claves de consulta de tiempos y pruebas proceden de constantes y el hito seleccionado se valida contra la lista cerrada antes de consultar el resultado. Pendientes interfaz, prueba de RD-02 y revisión humana de integración.
