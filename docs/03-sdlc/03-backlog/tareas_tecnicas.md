@@ -228,3 +228,20 @@ HU-06 y HU-05, RF-02-AC-3 a AC-6, RD-02. T10 y T12 disponibles en 09db57e y 9f37
 [Controles](../../../src/components/Reproduccion.tsx), [informe](../../../src/components/CorteBancario.tsx) y [pruebas de interfaz](../../../tests/unit/editor.test.jsx). El reloj empieza un minuto antes del primer evento, como mínimo a medianoche. La semilla se conserva y los hitos bancarios fijos no tienen demora aleatoria. Con envío y confirmación a las 15:00 el saldo pendiente pasa de 1 a 0 y el tercer paso emite el dictamen favorable. El historial coincide a 1x y 4x con temporizadores simulados. El reinicio limpia también el estado del canal.
 
 Compilación correcta, 92 pruebas Vitest aprobadas, cobertura global 95.21 % de líneas y 89.91 % de ramas. ESLint sin errores y 13 advertencias previas. Secretlint sin coincidencias y npm audit sin vulnerabilidades. La revisión automática interrumpió las [pruebas de Edge](../../../tests/editor.spec.mjs) tras detectar telemetría externa. Solo se registraron cuatro regresiones previas en esa ejecución. Pendiente verificar la revisión final en navegador, incluida la vista móvil. L2 abierto. Sin integración ni despliegue.
+
+#### T13 — Preparación de la verificación aislada
+
+HU-06, RF-02-AC-5 y AC-6. El bloqueo de telemetría exige separar el navegador de la red externa. Entrada de código y pruebas de T13, motor Docker local e imagen Linux local preparada con Edge, Node y dependencias del lock. Verificar los requisitos al ejecutar. Solo se permite la interfaz de bucle local dentro del contenedor. Sin motor, imagen, coincidencia de dependencias o aislamiento, detener antes de abrir el navegador. Comprobar las ramas de rechazo y conservar T13 abierta hasta ejecutar en navegador.
+
+#### T13 — Resultado parcial de aislamiento, 1 de enero de 2027
+
+El [ejecutor](../../../scripts/editor-aislado.mjs) usa el motor Docker local, una imagen preinstalada sin descarga, montajes de solo lectura y red desactivada. Antes de Playwright comprueba que solo exista el bucle local y que coincida el archivo de dependencias. Es una ruta adicional. El comando habitual de Edge no aplica estos controles.
+
+Con el motor local disponible y una imagen de confianza fallback-edge-base:local con Node 24, Edge estable Linux y caché de npm para Linux en /opt/npm-cache, preparar desde la raíz con el [Dockerfile](../../../scripts/editor.Dockerfile) y su [filtro de contexto](../../../scripts/editor.Dockerfile.dockerignore). Usar solo una base local verificada. No ejecutar el build si falta la base.
+
+~~~powershell
+docker build --network=none --pull=false -f scripts/editor.Dockerfile -t fallback-editor:local .
+node scripts/editor-aislado.mjs
+~~~
+
+El motor local no respondió. La ejecución real se detuvo antes de abrir Edge. La disponibilidad de la imagen, el build y las diez pruebas de navegador quedan sin verificar. Las [pruebas del control](../../../tests/unit/aislamiento.test.jsx) cubren interfaces no admitidas, motor ausente y argumentos del contenedor mediante dobles. Vitest con bloqueo temporal de interfaces de red de Node pasó 95 de 95, con 95.21 % de líneas y 89.91 % de ramas de producto. ESLint sin errores y con 13 advertencias anteriores. Secretlint sin hallazgos en scripts y prueba nueva. L2 sigue abierto.
