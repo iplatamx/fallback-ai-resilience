@@ -87,4 +87,17 @@ T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espe
 - RF-01-AC-1. Al preparar el ejemplo de cuatro tareas con la excepción limitada a dos reintentos, se confirmó la preparación sin efectuar cálculos. La entrega vuelve a validar el borrador actual.
 - RF-01-AC-2. En Validar factura, quitar el destino de la ruta 2 bloqueó el botón y señaló la rama. Seleccionar Corregir datos lo habilitó. Quitar el límite bloqueó el ciclo y restablecer dos reintentos permitió preparar otra vez sin recargar. Al eliminar la tarea se volvió a bloquear. El intento directo con borrador incompleto no llamó al receptor.
 - npm test -- --coverage --coverage.include=src/models/*.ts pasó 15 pruebas. V8 midió 57/57 líneas y 43/43 ramas en modelos. npm run test:editor pasó cuatro recorridos en Edge. npm run build terminó correctamente.
-- Revisión de impedimentos. Sin bloqueo técnico identificado para diseñar T05. Pendientes la revisión del Product Owner, la cobertura global y los análisis de seguridad L2 antes de integrar. El motor deberá conectarse al control previo. Repetir la prueba con el motor real en T07.
+- Revisión de impedimentos. Sin bloqueo técnico identificado para diseñar T05. Pendientes la cobertura global y los análisis de seguridad L2 antes de integrar. El motor deberá conectarse al control previo. Repetir la prueba con el motor real en T07.
+
+### Revisión funcional T04 aprobada · 1 de enero de 2027
+
+El Product Owner confirmó en la versión b01add9 la representación gráfica, la configuración de actividades, la claridad del mensaje ante una ruta sin destino y la recuperación sin recargar. Al restablecer Corregir datos en la ruta 2 se habilitó Preparar simulación y apareció Flujo preparado para las cuatro tareas.
+
+La aceptación cubre el editor y su control previo. El cálculo de saldos sigue pendiente. Este hito no autoriza integrar ni desplegar.
+
+### T05 · Preparación de HU-04
+
+- T05, RF-02-AC-1. Medir el atraso de una etapa manual sin bloqueos. T04 revisada. Entrada mediante el flujo validado, con lote, tasa y horizonte explícitos. Salida con identificador de etapa y cantidades validadas y pendientes.
+- Adaptador local asíncrono en TypeScript, sin reloj real ni servicios externos. Con saldo inicial cero, las validadas más las pendientes deben igualar las entradas. No procesar más facturas de las recibidas.
+- Pruebas a una hora con 100 facturas. A 80 por hora esperar 80 validadas y 20 pendientes. A 120 esperar 100 y 0. Con tasa explícita cero esperar 0 y 100. La tasa ausente se trata en T06.
+- Terminar con compilación, pruebas del adaptador y comparación con los resultados manuales. La conexión al editor corresponde a T07.
