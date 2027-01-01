@@ -28,3 +28,7 @@ Antes de generar código para una tarea, el agente debe verificar los siguientes
 - [ ] Condición de terminación observable.
 
 Si falta información o hay contradicciones, marcar la tarea como bloqueada e indicar el motivo. Consultar los artefactos aprobados y escalar a revisión humana las decisiones pendientes. Repetir la verificación antes de implementar. Si un campo no aplica, justificarlo. La presencia de texto por sí sola no demuestra que la tarea esté lista.
+
+## Desarrollo supervisado L2
+
+Aplicar los [controles de calidad L2](docs/03-sdlc/09-testing/controles_l2.md). Dentro de una tarea autorizada y preparada se permite implementar, probar y corregir. Exigir aprobación humana antes de integrar y autorización humana específica antes de desplegar. No considerar aprobado un control sin evidencia.
