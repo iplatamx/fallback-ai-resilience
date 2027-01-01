@@ -117,3 +117,24 @@ El lote llega completo al inicio. Para la tarea manual del flujo validado, las s
 npm run build pasó. Con npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasaron 37 pruebas, incluidas 22 de T05. V8 registró 23/23 líneas y 22/22 ramas del adaptador. Comprobación adicional local de 4235 combinaciones con tasas 0, 1, 17, 60, 80, 120 y 500, lotes 0, 1, 40, 100 y 500 y cortes enteros de 0 a 120 minutos. Todas conservaron el saldo y coincidieron con la fórmula.
 
 Sin tasa se devuelve la referencia sin saldo estimado. La duración equivalente se atenderá en T06. La conexión al editor se reserva para T07. Pendientes revisión L2 e integración.
+
+### T06 · DoR verificada antes de construir
+
+- HU-04, RF-02-AC-2. Evitar confundir ausencia de datos con capacidad nula. Adaptador T05 disponible en 341dd0b.
+- Entrada de una etapa manual validada con tasa opcional y duración opcional en minutos por factura. Usar la tasa explícita, incluso cero. Si falta, calcular con duración positiva. Sin ambas, devolver la etapa y el motivo sin saldos. Trabajar localmente, sin alterar el flujo.
+- Casos a 60 minutos con 100 facturas. Con 0.75 minutos por factura se esperan 80 procesadas y 20 pendientes. Con tasa explícita cero se esperan 0 y 100. Ante datos faltantes identificar la etapa y omitir cifras. Pruebas unitarias y compilación para terminar. Presentación en el editor reservada a T07.
+### T06 · Evidencia local de HU-04, RF-02-AC-2
+
+[Motor](../../../src/simulation/etapa.ts) · [Pruebas](../../../tests/unit/etapa.test.ts)
+
+Se interpreta minutos como duración por factura en una etapa manual secuencial. Se prioriza la tasa explícita, incluso cero. En su ausencia, dividir el corte entre la duración y contar solo unidades completas hasta agotar el lote. La tasa equivalente se comunica como referencia sin usarla redondeada para calcular.
+
+| Entrada para 100 facturas en 60 minutos | Resultado manual y observado |
+|---|---|
+| Sin tasa, 0.75 minutos por factura | 80 validadas y 20 pendientes |
+| Sin tasa, 7 minutos por factura | 8 validadas y 92 pendientes |
+| Tasa cero y 0.75 minutos por factura | 0 validadas y 100 pendientes |
+| Sin tasa ni duración | validar, faltaTasa, sin cifras de saldo |
+| Sin tasa y duración cero | validar, duracionCero, sin cifras de saldo |
+
+npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasó 50 pruebas, 13 nuevas. Cobertura V8 solo de etapa.ts, 33/33 líneas y 31/31 ramas. npm run build pasó. T07 deberá presentar la etapa y el motivo en lenguaje natural sin convertir saldos ausentes en cero. Integración y despliegue pendientes de controles L2.

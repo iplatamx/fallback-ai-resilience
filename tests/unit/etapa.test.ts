@@ -6,11 +6,15 @@ import {
 } from "../../src/simulation/etapa";
 import { conReintentos } from "./flujo.types";
 
-function caso(tasa?: number): SolicitudEtapa {
+function caso(tasa?: number, minutos?: number): SolicitudEtapa {
   const [{ tasaHora: _original, ...validar }, fin] = conReintentos.tareas;
   const resultado = validarFlujo({
     tareas: [
-      tasa === undefined ? validar : { ...validar, tasaHora: tasa },
+      {
+        ...validar,
+        ...(tasa === undefined ? {} : { tasaHora: tasa }),
+        ...(minutos === undefined ? {} : { minutos }),
+      },
       fin,
     ],
   });
@@ -92,4 +96,61 @@ describe("HU-04 · T05 · RF-02-AC-1", () => {
       motivo,
     );
   });
+});
+
+describe("HU-04 · T06 · RF-02-AC-2", () => {
+  it.each([
+    [0.75, 60, 80],
+    [7, 7, 1],
+    [7, 60, 8],
+    [0.1, 1, 10],
+    [0.25, 60, 100],
+    [2, 0, 0],
+  ])(
+    "duración %s, corte %s → %s validadas",
+    async (minutos, corteMinuto, salidas) => {
+      expect(
+        await simularEtapaLocal({ ...caso(undefined, minutos), corteMinuto }),
+      ).toEqual({
+        estado: "calculada",
+        version: "AS-IS-1",
+        tarea: "validar",
+        corteMinuto,
+        inicial: 0,
+        entradas: 100,
+        tasaHora: 60 / minutos,
+        minutosPorFactura: minutos,
+        salidas,
+        pendientes: 100 - salidas,
+      });
+    },
+  );
+  it.each([0, 50])(
+    "respeta la tasa explícita %s aunque exista duración",
+    async (tasaHora) => {
+      expect(await simularEtapaLocal(caso(tasaHora, 0.75))).toMatchObject({
+        estado: "calculada",
+        tasaHora,
+        salidas: tasaHora,
+        pendientes: 100 - tasaHora,
+      });
+    },
+  );
+  it("identifica una duración cero sin inventar saldos", async () => {
+    expect(await simularEtapaLocal(caso(undefined, 0))).toEqual({
+      estado: "sinEstimacion",
+      motivo: "duracionCero",
+      version: "AS-IS-1",
+      tarea: "validar",
+      corteMinuto: 60,
+    });
+  });
+  it.each([-1, NaN, Infinity, Number.MIN_VALUE])(
+    "rechaza duración no utilizable %s",
+    async (m) => {
+      await expect(simularEtapaLocal(caso(undefined, m))).rejects.toThrow(
+        RangeError,
+      );
+    },
+  );
 });
