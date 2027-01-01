@@ -154,3 +154,9 @@ Pasaron 59 pruebas unitarias y 5 en Edge. Cobertura V8 de etapa.ts y lotes.ts de
 ### T08 · [Demostración desde copia limpia](../09-testing/t08-demostracion.md)
 
 Cuatro criterios comprobados. Pendientes la revisión del Product Owner y los controles L2. Sin cambios de código.
+
+### T08 · Revisión funcional y preparación de correcciones L2
+
+El 1 de enero de 2027 Iván Plata, Product Owner, aprobó funcionalmente HU-01 y HU-04 sobre 1517aed con [evidencia](../09-testing/t08-demostracion.md) en 148bf05. Condicionó el cierre a L2. Integración y despliegue siguen sin autorización.
+
+DoR revisada para T08-L2. RF-01 y RF-02, cuatro criterios y entradas de la demostración T08. T07 y demostración disponibles. Reducir riesgo de regresión mediante pruebas de interfaz con datos sintéticos locales. Conservar bloqueo de ruta, recuperación, balance 80/20 y diagnóstico sin estimación. Sin modificar reglas del producto. Medir todo src, exigir líneas ≥80 % y ramas ≥75 %, repetir compilación y pruebas, registrar seguridad y pendientes según los controles L2.

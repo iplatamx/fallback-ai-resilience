@@ -8,13 +8,17 @@
     "build": "npm run typecheck && vite build",
     "test:editor": "playwright test tests/editor.spec.mjs",
     "test": "vitest run tests/unit",
-    "test:t03": "vitest run tests/unit/validarFlujo.test.ts --coverage --coverage.include=src/models/validarFlujo.ts"
+    "test:t03": "vitest run tests/unit/validarFlujo.test.ts --coverage --coverage.include=src/models/validarFlujo.ts",
+    "test:l2": "vitest run tests/unit --coverage --coverage.include=src/**/*.ts --coverage.include=src/**/*.tsx --coverage.thresholds.lines=80 --coverage.thresholds.branches=75"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "4.1.12",
+    "jsdom": "31.3.0",
     "typescript": "5.9.3",
     "vite": "8.4.6",
     "vitest": "4.1.12"
