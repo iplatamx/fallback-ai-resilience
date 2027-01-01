@@ -3,7 +3,7 @@ FROM fallback-edge-base:local
 USER root
 WORKDIR /tmp/editor
 COPY package.json package-lock.json ./
-RUN --network=none npm ci --offline --cache=/opt/npm-cache --no-audit --no-fund \
+RUN --network=none npm ci --ignore-scripts --offline --cache=/opt/npm-cache --no-audit --no-fund \
     && mkdir -p /opt/editor scripts \
     && cp package-lock.json /opt/editor/ \
     && chown -R 1000:1000 /tmp/editor

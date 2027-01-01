@@ -33,3 +33,29 @@ test("el contenedor exige aislamiento y no descarga imágenes", () => {
       .every((s) => s.endsWith(",readonly")),
   ).toBe(true);
 });
+
+test("prepara la base y después construye y ejecuta sin red", () => {
+  const run = vi.fn(() => ({ status: 0 }));
+  expect(ejecutarLocal(run, true)).toBe(0);
+  const [, base, editor, prueba] = run.mock.calls.map((c) => c[1]);
+  expect(base).toContain("scripts/base.Dockerfile");
+  expect(editor).toEqual(
+    expect.arrayContaining([
+      "--network=none",
+      "--pull=false",
+      "scripts/editor.Dockerfile",
+    ]),
+  );
+  expect(prueba).toEqual(
+    expect.arrayContaining(["run", "--network=none", "--pull=never"]),
+  );
+});
+test.each([2, 3])(
+  "si falla la construcción en llamada %i no lanza Edge",
+  (n) => {
+    let i = 0;
+    const run = vi.fn(() => ({ status: ++i === n ? 9 : 0 }));
+    expect(ejecutarLocal(run, true)).toBe(9);
+    expect(run).toHaveBeenCalledTimes(n);
+  },
+);

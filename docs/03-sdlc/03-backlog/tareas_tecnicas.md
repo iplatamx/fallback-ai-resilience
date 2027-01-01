@@ -245,3 +245,13 @@ node scripts/editor-aislado.mjs
 ~~~
 
 El motor local no respondió. La ejecución real se detuvo antes de abrir Edge. La disponibilidad de la imagen, el build y las diez pruebas de navegador quedan sin verificar. Las [pruebas del control](../../../tests/unit/aislamiento.test.jsx) cubren interfaces no admitidas, motor ausente y argumentos del contenedor mediante dobles. Vitest con bloqueo temporal de interfaces de red de Node pasó 95 de 95, con 95.21 % de líneas y 89.91 % de ramas de producto. ESLint sin errores y con 13 advertencias anteriores. Secretlint sin hallazgos en scripts y prueba nueva. L2 sigue abierto.
+
+#### T13 — Preparación de imágenes autorizada
+
+HU-06, RF-02-AC-5 y AC-6. El usuario autorizó las descargas iniciales. La base local ausente impide ejecutar las pruebas aisladas. Preparar Node 24, Edge estable y caché Linux desde el lock. Limitar el contexto a los manifiestos. Permitir red durante el aprovisionamiento de la base, bloquearla en la segunda construcción y en las pruebas. Ante fallo detener la secuencia sin abrir Edge en el host. Verificar órdenes y fallos con dobles y registrar por separado la construcción y prueba reales.
+
+#### T13 — Instalación inicial y verificación
+
+Desde la raíz, ejecutar una vez `node scripts/editor-aislado.mjs --preparar` para construir la [base](../../../scripts/base.Dockerfile) con acceso a los repositorios de Node, Debian, Microsoft y npm. El [filtro](../../../scripts/base.Dockerfile.dockerignore) limita los archivos del proyecto a los manifiestos. Esta secuencia sustituye el paso manual de construcción anterior. La segunda imagen usa la caché de Linux sin red y después se ejecutan las pruebas con red aislada. Para repeticiones usar `node scripts/editor-aislado.mjs`. Se requiere Docker Desktop local en modo Linux con soporte para Dockerfile y BuildKit.
+
+Vitest pasó 98 de 98 con tres comprobaciones nuevas mediante dobles. Secretlint sin hallazgos y ESLint sin mensajes en los dos archivos JS modificados. La consulta inicial de la API de Docker fue denegada en la sesión del agente. Pendientes ambas construcciones y las pruebas reales de Edge.

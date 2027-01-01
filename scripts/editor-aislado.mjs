@@ -20,7 +20,7 @@ export function verificarRed(red) {
 
 const ruta = fileURLToPath(import.meta.url);
 const raiz = fileURLToPath(new URL("../", import.meta.url));
-export function ejecutarLocal(run = spawnSync) {
+export function ejecutarLocal(run = spawnSync, preparar = false) {
   const host =
     process.platform === "win32"
       ? "npipe:////./pipe/docker_engine"
@@ -29,7 +29,34 @@ export function ejecutarLocal(run = spawnSync) {
     run("docker", ["--host", host, ...args], { stdio: "inherit", cwd: raiz })
       .status;
   if (docker(["version", "--format", "{{.Server.Version}}"]) !== 0)
-    throw new Error("Motor Docker local no disponible.");
+    throw new Error(
+      "No se pudo consultar el motor Docker local. Revisa el servicio y los permisos.",
+    );
+  if (preparar) {
+    const base = docker([
+      "build",
+      "--platform=linux/amd64",
+      "--pull",
+      "--file",
+      "scripts/base.Dockerfile",
+      "--tag",
+      "fallback-edge-base:local",
+      ".",
+    ]);
+    if (base !== 0) return base;
+    const editor = docker([
+      "build",
+      "--platform=linux/amd64",
+      "--network=none",
+      "--pull=false",
+      "--file",
+      "scripts/editor.Dockerfile",
+      "--tag",
+      "fallback-editor:local",
+      ".",
+    ]);
+    if (editor !== 0) return editor;
+  }
   const archivos = [
     "src",
     "tests",
@@ -85,6 +112,7 @@ if (process.argv[1] && resolve(process.argv[1]) === ruta) {
         { stdio: "inherit" },
       ).status ?? 1;
   } else {
-    process.exitCode = ejecutarLocal() ?? 1;
+    process.exitCode =
+      ejecutarLocal(spawnSync, process.argv[2] === "--preparar") ?? 1;
   }
 }
