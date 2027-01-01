@@ -37,6 +37,39 @@ function detectarCiclos(grafo: Map<string, Arco[]>, problemas: Problema[]) {
   }
 }
 
+// No hay un inicio declarado. La conectividad y la salida dirigida se validan por separado.
+function detectarDesconexion(
+  anteriores: Map<string, string[]>,
+  problemas: Problema[],
+) {
+  const vecinos = new Map<string, string[]>();
+  for (const id of anteriores.keys()) vecinos.set(id, []);
+  for (const [destino, origenes] of anteriores) {
+    for (const origen of origenes) {
+      vecinos.get(destino)!.push(origen);
+      vecinos.get(origen)!.push(destino);
+    }
+  }
+  const vistos = new Set<string>();
+  let principal = new Set<string>();
+  for (const inicio of vecinos.keys()) {
+    if (vistos.has(inicio)) continue;
+    const grupo = new Set([inicio]);
+    for (const id of grupo) {
+      vistos.add(id);
+      for (const vecino of vecinos.get(id)!) grupo.add(vecino);
+    }
+    if (grupo.size > principal.size) principal = grupo;
+  }
+  for (const tarea of vecinos.keys()) {
+    if (!principal.has(tarea))
+      problemas.push({
+        tarea,
+        motivo: "Tarea desconectada. Conecta este grupo al resto del flujo.",
+      });
+  }
+}
+
 export const validarFlujo: ValidarFlujo = (borrador: Borrador) => {
   const problemas: Problema[] = [];
   const sinLimite = new Map<string, Arco[]>();
@@ -91,6 +124,7 @@ export const validarFlujo: ValidarFlujo = (borrador: Borrador) => {
       }
     }
   }
+  if (!problemas.length) detectarDesconexion(anteriores, problemas);
   const [primero, ...resto] = problemas;
   if (primero) return { valido: false, problemas: [primero, ...resto] };
   return { valido: true, flujo: structuredClone(borrador) as FlujoEjecutable };

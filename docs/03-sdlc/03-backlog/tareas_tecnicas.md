@@ -160,3 +160,7 @@ Cuatro criterios comprobados. Pendientes la revisión del Product Owner y los co
 El 1 de enero de 2027 Iván Plata, Product Owner, aprobó funcionalmente HU-01 y HU-04 sobre 1517aed con [evidencia](../09-testing/t08-demostracion.md) en 148bf05. Condicionó el cierre a L2. Integración y despliegue siguen sin autorización.
 
 DoR revisada para T08-L2. RF-01 y RF-02, cuatro criterios y entradas de la demostración T08. T07 y demostración disponibles. Reducir riesgo de regresión mediante pruebas de interfaz con datos sintéticos locales. Conservar bloqueo de ruta, recuperación, balance 80/20 y diagnóstico sin estimación. Sin modificar reglas del producto. Medir todo src, exigir líneas ≥80 % y ramas ≥75 %, repetir compilación y pruebas, registrar seguridad y pendientes según los controles L2.
+
+### T08-L2 · DoR de CR-01 y CR-02
+
+RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disponible. Evitar validar fragmentos aislados y atribuir saldos a otra tarea. Con datos sintéticos, bloquear componentes separados, permitir una tarea única y reactivar al conectar. Sin inicio explícito, comprobar conectividad sin dirección entre rutas habilitadas y conservar la validación de salida dirigida. Usar el componente mayor como referencia del diagnóstico. Conservar nombres repetidos y distinguirlos con el ID estable en editor, diagnóstico, parámetros y resultados. Esperar 80/20 para validar y sin estimación para su homónima. Terminar con regresiones, compilación, controles L2 y evidencia en la rama del PR 25. Sin integración ni despliegue.

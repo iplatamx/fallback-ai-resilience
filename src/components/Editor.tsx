@@ -122,12 +122,33 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
   });
   const previo = useRef<HTMLDialogElement>(null);
   const estado = useMemo(() => validar(borrador(nodos)), [nodos, validar]);
+  const nombres = useMemo(() => {
+    const etiquetas = new Map(
+      nodos.map((n) => [n.id, n.data.nombre.trim() || n.id]),
+    );
+    const claves = new Set<string>();
+    const repetidas = new Set<string>();
+    const clave = (nombre: string) =>
+      nombre.normalize().toLocaleLowerCase("es");
+    for (const nombre of etiquetas.values()) {
+      const k = clave(nombre);
+      if (claves.has(k)) repetidas.add(k);
+      claves.add(k);
+    }
+    for (const [id, nombre] of etiquetas) {
+      if (!repetidas.has(clave(nombre))) continue;
+      let etiqueta = nombre + " [" + id + "]";
+      while (claves.has(clave(etiqueta))) etiqueta += " [" + id + "]";
+      etiquetas.set(id, etiqueta);
+      claves.add(clave(etiqueta));
+    }
+    return etiquetas;
+  }, [nodos]);
   function diagnostico(resultado: ResultadoValidacion) {
     if (resultado.valido) return "Flujo válido";
     return resultado.problemas
       .map((p) => {
-        const nombre =
-          nodos.find((n) => n.id === p.tarea)?.data.nombre || p.tarea;
+        const nombre = nombres.get(p.tarea) ?? p.tarea;
         const ruta =
           p.indiceRuta === undefined ? "" : " · Ruta " + (p.indiceRuta + 1);
         return nombre + ruta + " · " + p.motivo;
@@ -232,7 +253,11 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
           <ReactFlow<Nodo, Edge>
             nodes={nodos.map((n) => ({
               ...n,
-              data: { ...n.data, activo: n.id === id },
+              data: {
+                ...n.data,
+                nombre: nombres.get(n.id)!,
+                activo: n.id === id,
+              },
             }))}
             edges={edges}
             nodeTypes={nodeTypes}
@@ -307,7 +332,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
             <select value={id} onChange={(e) => elegir(e.target.value)}>
               {nodos.map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.data.nombre || n.id}
+                  {nombres.get(n.id)}
                 </option>
               ))}
             </select>
@@ -382,7 +407,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
                       <option value="">Sin destino</option>
                       {nodos.map((n) => (
                         <option key={n.id} value={n.id}>
-                          {n.data.nombre || n.id}
+                          {nombres.get(n.id)}
                         </option>
                       ))}
                     </select>
@@ -435,7 +460,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
             flujo={preparado}
             validar={validar}
             inicial={parametros}
-            nombres={new Map(nodos.map((n) => [n.id, n.data.nombre]))}
+            nombres={nombres}
             cerrar={() => previo.current?.close()}
             guardar={(modelo, datos) => {
               configurar(datos);

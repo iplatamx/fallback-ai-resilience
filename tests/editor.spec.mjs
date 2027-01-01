@@ -190,3 +190,35 @@ test("T07 · lote, tasa cero, datos ausentes y duración equivalente", async ({
       .evaluate((d) => d.scrollWidth <= d.clientWidth),
   ).toBe(true);
 });
+
+test("CR-01 y CR-02 · conectar la tarea aislada y distinguir saldos", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const preparar = page.getByRole("button", { name: "Preparar simulación" });
+  await page.getByText("Nueva tarea").click();
+  await expect(preparar).toBeDisabled();
+  await expect(page.locator("#estado-flujo")).toContainText(
+    "Tarea desconectada",
+  );
+  await page.getByLabel("Nombre visible").fill("Validar factura");
+  await expect(page.locator("#estado-flujo")).toContainText(
+    "Validar factura [tarea-1]",
+  );
+  await page.getByText("Añadir ruta").click();
+  await page.locator("fieldset select").selectOption("validar");
+  await preparar.click();
+  await page
+    .getByLabel("Facturas de Validar factura [tarea-1]", { exact: true })
+    .fill("50");
+  await page.getByRole("button", { name: "Simular", exact: true }).click();
+  await expect(
+    page
+      .locator("article")
+      .filter({ hasText: "Validar factura [validar]" })
+      .locator("dd"),
+  ).toHaveText(["100", "80", "20"]);
+  await expect(
+    page.locator("article").filter({ hasText: "Validar factura [tarea-1]" }),
+  ).toContainText("Sin estimación");
+});

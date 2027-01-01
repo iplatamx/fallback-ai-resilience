@@ -47,3 +47,7 @@ En copia limpia de bdcbae3 con las versiones anteriores pasaron npm ci --offline
 - ESLint con eslint-plugin-security recommended y parser TypeScript sobre src, tests, scripts y configuración de Playwright registró cero errores y tres advertencias. La revisión de verify-amplify.mjs (9 y 10) confirmó lecturas en rutas derivadas del directorio local y su inventario. Editor.tsx (49) consulta iconos con identificadores predefinidos o generados por contador. Ninguna de las tres operaciones recibe rutas o claves arbitrarias del formulario. Sin hallazgos altos o críticos identificados en ese alcance.
 
 Los analizadores se ejecutaron fuera de las dependencias del producto. Pendientes la trazabilidad en la solicitud de integración y la aprobación humana de la revisión final conforme a [L2](controles_l2.md). No se autoriza despliegue.
+
+### PR 25 · Verificación de CR-01 y CR-02
+
+Compilación correcta. Pasaron 62 pruebas de Vitest (92.39 % de líneas y 85.98 % de ramas en src) y 6 de Edge. El [validador](../../../tests/unit/validarFlujo.test.ts) rechazó dos grupos separados incluso con un enlace desactivado. La [regresión en Edge](../../../tests/editor.spec.mjs) verificó bloqueo, reconexión y resultados diferenciados para dos tareas con el mismo nombre. Auditoría de dependencias y Secretlint sin hallazgos en el alcance anterior. ESLint mantuvo las tres advertencias revisadas, sin errores. Pendiente revisión humana del cambio antes de integrar.

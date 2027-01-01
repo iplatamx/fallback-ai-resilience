@@ -100,3 +100,20 @@ describe("HU-01 · T03", () => {
     expect(validarFlujo({ tareas: [...tareas, fin] }).valido).toBe(true);
   });
 });
+
+it("CR-01 · separa dos componentes completos incluso con un enlace desactivado", () => {
+  const tareas = [tarea("a", a("b")), tarea("b"), tarea("c", a("fin")), fin];
+  expect(validarFlujo({ tareas })).toMatchObject({
+    valido: false,
+    problemas: [{ tarea: "c" }, { tarea: "fin" }],
+  });
+  expect(
+    validarFlujo({
+      tareas: [
+        tarea("a", a("b"), { ...a("c"), maxReintentos: 0 }),
+        ...tareas.slice(1),
+      ],
+    }).valido,
+  ).toBe(false);
+  expect(validarFlujo({ tareas: [fin] }).valido).toBe(true);
+});
