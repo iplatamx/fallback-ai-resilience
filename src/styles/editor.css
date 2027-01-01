@@ -368,3 +368,127 @@ button.primario:disabled {
     font-size: 19px;
   }
 }
+dialog.simulacion {
+  width: min(720px, 95vw);
+  max-height: 92dvh;
+  padding: 24px;
+}
+.simulacion p {
+  line-height: 1.5;
+  color: #465d70;
+}
+.simulacion fieldset {
+  margin: 16px 0;
+  padding: 16px;
+}
+.simulacion .corte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.corte input {
+  width: 95px;
+  margin: 0;
+}
+.simulacion .sello {
+  border-radius: 14px;
+  background: #dcf6ee;
+  color: #04685b;
+  padding: 4px 12px;
+}
+.parametros {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+.parametros strong,
+.simulacion h3 {
+  overflow-wrap: anywhere;
+}
+.parametros input {
+  margin: 0;
+}
+.simulacion fieldset p,
+.titulos {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.titulos {
+  color: #415972;
+  font-weight: 600;
+}
+.simulacion .acciones {
+  justify-content: space-between;
+}
+.simulacion article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.simulacion article span {
+  margin-left: auto;
+  color: #465d70;
+}
+.simulacion dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.simulacion dl div {
+  padding: 12px;
+  background: #edf3f9;
+  border-radius: 10px;
+}
+.simulacion dl div:nth-child(2) {
+  color: #006355;
+  background: #def6ee;
+}
+.simulacion dl div:last-child {
+  background: #fff3e3;
+  color: #87400b;
+}
+.simulacion dd {
+  font-weight: bold;
+  font-size: 25px;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.simulacion summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+}
+.simulacion .bloqueado {
+  padding: 10px;
+  color: #873b0b;
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  dialog.simulacion {
+    padding: 12px;
+  }
+  .simulacion fieldset {
+    padding: 8px;
+  }
+  .parametros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    font-size: 12px;
+  }
+  .parametros strong {
+    grid-column: 1/-1;
+  }
+  .titulos span:first-child {
+    display: none;
+  }
+  .simulacion dl div {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .simulacion button {
+    padding: 9px;
+  }
+}

@@ -138,3 +138,15 @@ Se interpreta minutos como duración por factura en una etapa manual secuencial.
 | Sin tasa y duración cero | validar, duracionCero, sin cifras de saldo |
 
 npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasó 50 pruebas, 13 nuevas. Cobertura V8 solo de etapa.ts, 33/33 líneas y 31/31 ramas. npm run build pasó. T07 deberá presentar la etapa y el motivo en lenguaje natural sin convertir saldos ausentes en cero. Integración y despliegue pendientes de controles L2.
+
+### T07 · DoR verificada antes de construir
+
+- HU-04, RF-02-AC-1 y RF-02-AC-2, RNF-04. Verificar capacidad y detectar datos faltantes desde el editor. Disponibles control T04 y motor T05-T06.
+- Entrada de flujo preparado, lote por etapa manual, tasa o duración y corte. Mostrar saldos por etapa y diagnóstico sin cifras ficticias. El usuario define las entradas de cada etapa de manera independiente. No inferir el reparto de facturas entre rutas.
+- Solo datos sintéticos locales. A 60 minutos verificar 100 = 80 + 20, capacidad cero, duración equivalente y ausencia de parámetros. Rechazar un saldo inconsistente. Terminar con compilación, pruebas unitarias y recorrido en Edge.
+
+### T07 · Evidencia local
+
+[Simulación en Edge](../07-ux-ui/simulacion-t07.png). A 60 minutos, Validar factura procesó 80 de 100 y dejó 20 pendientes. La tasa cero prevalece sobre la duración. Sin tasa ni duración válida se identifica la etapa sin inventar saldos. El motor rechaza balances inconsistentes.
+
+Pasaron 59 pruebas unitarias y 5 en Edge. Cobertura V8 de etapa.ts y lotes.ts de 43/43 líneas y 48/48 ramas. Compilación correcta. Los lotes son independientes y los parámetros se conservan en memoria durante la sesión del editor. Quedan T08, demostración desde inicio limpio y control L2.

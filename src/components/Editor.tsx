@@ -1,3 +1,4 @@
+import { Simulacion, type Parametros } from "./Simulacion";
 import { useState, useRef, useMemo } from "react";
 import {
   ReactFlow,
@@ -31,6 +32,7 @@ import {
 } from "lucide-react";
 import { prepararSimulacion } from "../models/prepararSimulacion";
 import type {
+  FlujoEjecutable,
   RutaEditable,
   ValidarFlujo,
   ResultadoValidacion,
@@ -113,7 +115,11 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
   const [nodos, set] = useState(inicial);
   const [id, elegir] = useState("validar");
   const [revisado, marcar] = useState(false);
-  const [cantidad, contar] = useState(0);
+  const [preparado, establecer] = useState<FlujoEjecutable>();
+  const [parametros, configurar] = useState<Parametros>({
+    corte: "60",
+    lotes: { validar: "100" },
+  });
   const previo = useRef<HTMLDialogElement>(null);
   const estado = useMemo(() => validar(borrador(nodos)), [nodos, validar]);
   function diagnostico(resultado: ResultadoValidacion) {
@@ -130,7 +136,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
   }
   function preparar() {
     prepararSimulacion(borrador(nodos), validar, (flujo) => {
-      contar(flujo.tareas.length);
+      establecer(flujo);
       previo.current?.showModal();
     });
   }
@@ -418,15 +424,31 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
           <output>{revisado && diagnostico(estado)}</output>
         </aside>
       </main>
-      <dialog ref={previo} aria-labelledby="titulo-previo">
-        <h2 id="titulo-previo">Flujo preparado</h2>
-        <p>
-          Revisión de rutas superada para {cantidad} tareas. Todavía no se han
-          calculado resultados.
-        </p>
-        <button onClick={() => previo.current?.close()}>
-          Volver al editor
-        </button>
+      <dialog
+        className="simulacion"
+        ref={previo}
+        aria-labelledby="titulo-previo"
+        onClose={() => establecer(undefined)}
+      >
+        {preparado && (
+          <Simulacion
+            flujo={preparado}
+            validar={validar}
+            inicial={parametros}
+            nombres={new Map(nodos.map((n) => [n.id, n.data.nombre]))}
+            cerrar={() => previo.current?.close()}
+            guardar={(modelo, datos) => {
+              configurar(datos);
+              const tareas = new Map(modelo.tareas.map((t) => [t.id, t]));
+              cambiar(
+                nodos.map((n) => ({
+                  ...n,
+                  data: { ...n.data, tarea: tareas.get(n.id)! },
+                })),
+              );
+            }}
+          />
+        )}
       </dialog>
       <dialog ref={modal}>
         <div className="fila">

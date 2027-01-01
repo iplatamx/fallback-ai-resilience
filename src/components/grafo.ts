@@ -17,6 +17,7 @@ export function nodo(
   x: number,
   y: number,
   rutas: RutaEditable[] = [],
+  tasaHora?: number,
 ): Nodo {
   return {
     id,
@@ -24,7 +25,13 @@ export function nodo(
     position: { x, y },
     data: {
       nombre,
-      tarea: { id, metodo: "manual", revisionHumana: true, rutas },
+      tarea: {
+        id,
+        metodo: "manual",
+        revisionHumana: true,
+        rutas,
+        ...(tasaHora === undefined ? {} : { tasaHora }),
+      },
     },
   };
 }
@@ -33,10 +40,17 @@ export const inicial: Nodo[] = [
   nodo("recibir", "Recibir factura", 0, 0, [
     { condicion: "Recibida", destino: "validar" },
   ]),
-  nodo("validar", "Validar factura", 350, 0, [
-    { condicion: "Aceptada", destino: "autorizar" },
-    { condicion: "Corregir", destino: "corregir", maxReintentos: 2 },
-  ]),
+  nodo(
+    "validar",
+    "Validar factura",
+    350,
+    0,
+    [
+      { condicion: "Aceptada", destino: "autorizar" },
+      { condicion: "Corregir", destino: "corregir", maxReintentos: 2 },
+    ],
+    80,
+  ),
   nodo("autorizar", "Autorizar pago", 700, 0),
   nodo("corregir", "Corregir datos", 350, 278, [
     { condicion: "Revisar", destino: "validar" },

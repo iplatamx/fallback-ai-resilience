@@ -144,3 +144,49 @@ test("T04 · bloqueo inmediato y recuperación sin recargar", async ({
   await page.getByLabel("Eliminar tarea").click();
   await expect(boton).toBeDisabled();
 });
+test("T07 · lote, tasa cero, datos ausentes y duración equivalente", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const preparar = page.getByRole("button", { name: "Preparar simulación" });
+  await preparar.click();
+  const simular = page.getByRole("button", { name: "Simular", exact: true });
+  const tasa = page.getByLabel("Tasa de Validar factura");
+  const minutos = page.getByLabel("Duración de Validar factura");
+  const saldos = page.locator("article dd");
+  await simular.click();
+  await expect(saldos).toHaveText(["100", "80", "20"]);
+  if (process.env.T07_CAPTURE)
+    await page.screenshot({ path: process.env.T07_CAPTURE });
+  await page.getByText("Ver cálculo y balance").click();
+  await expect(page.locator("details")).toContainText("0 + 100 = 80 + 20");
+  await tasa.fill("0");
+  await expect(saldos).toHaveCount(0);
+  await simular.click();
+  await expect(saldos).toHaveText(["100", "0", "100"]);
+  await tasa.fill("");
+  await simular.click();
+  await expect(saldos).toHaveCount(0);
+  await expect(page.locator("article")).toContainText("Sin estimación");
+  await minutos.fill("0.75");
+  await page.getByLabel("Facturas de Recibir factura").fill("30");
+  await simular.click();
+  await expect(page.locator("article").first()).toContainText(
+    "Recibir factura",
+  );
+  await expect(page.locator("article").first()).toContainText("Sin estimación");
+  await expect(saldos).toHaveText(["100", "80", "20"]);
+  await page.getByText("Volver al editor").click();
+  await preparar.click();
+  await expect(minutos).toHaveValue("0.75");
+  await expect(tasa).toHaveValue("");
+  await page.getByLabel("Corte en minutos").fill("30");
+  await simular.click();
+  await expect(saldos).toHaveText(["100", "40", "60"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page
+      .locator("dialog[open]")
+      .evaluate((d) => d.scrollWidth <= d.clientWidth),
+  ).toBe(true);
+});
