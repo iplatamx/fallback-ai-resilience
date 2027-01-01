@@ -71,7 +71,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] [Matriz inicial](docs/03-sdlc/04-traceability/matriz.md) de requisitos, historias y pruebas previstas. Código y ejecución pendientes.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
   - [x] M4-A — [Arquitectura y modelo de dominio aprobados](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
-  - [ ] M4-B — [Contrato de referencia](docs/03-sdlc/06-design/openapi.yaml), [revisión](docs/03-sdlc/06-design/revision_rest.md) y [trazabilidad](docs/03-sdlc/06-design/decisiones_y_trazabilidad.md). [Transformación](docs/03-sdlc/06-design/imagenes/secuencia_flujo1.png) y [recuperación](docs/03-sdlc/06-design/imagenes/secuencia_flujo2.png). 54 criterios vinculados con 12 operaciones. Pendiente validación formal en Swagger Editor.
+  - [ ] M4-B — [Contrato de referencia](docs/03-sdlc/06-design/openapi.yaml), [revisión](docs/03-sdlc/06-design/revision_rest.md) y [trazabilidad](docs/03-sdlc/06-design/decisiones_y_trazabilidad.md). [Transformación](docs/03-sdlc/06-design/imagenes/secuencia_flujo1.png) y [recuperación](docs/03-sdlc/06-design/imagenes/secuencia_flujo2.png). 54 criterios vinculados con 12 operaciones. Contrato validado en Swagger Editor y Swagger Parser. Pendiente aprobación de M4-B.
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.

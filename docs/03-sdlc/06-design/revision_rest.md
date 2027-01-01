@@ -23,7 +23,7 @@ La clave de cada POST se vincula a identidad, operación y contenido. Repetir un
 
 ## Comprobación local
 
-Se verificaron la lectura JSON compatible con YAML, las referencias de esquemas, los campos obligatorios, los parámetros de ruta, la unicidad de las 12 operaciones y la correspondencia con los 54 identificadores del SRS. Se añadieron costos, cierres y procedencia de los indicadores para poder contrastar el costo por cierre. La validación formal en Swagger Editor permanece pendiente. No se ha desplegado ni probado un servidor.
+Se verificaron la lectura JSON compatible con YAML, las referencias de esquemas, los campos obligatorios, los parámetros de ruta, la unicidad de las 12 operaciones y la correspondencia con los 54 identificadores del SRS. Se añadieron costos, cierres y procedencia de los indicadores para poder contrastar el costo por cierre. La validación formal se documenta al final de esta revisión. No se ha desplegado ni probado un servidor.
 
 ## Contraste de secuencias
 
@@ -33,4 +33,14 @@ Se cotejaron 14 llamadas descritas en UML (9 y 5, contando el cuerpo del bucle u
 
 Se corrigieron tres omisiones. Las alternativas ya tienen identificador, la aplicación asistida exige decisión y propuesta, y la contingencia exige ejecución normal. Los clientes deben declarar fuentePropuesta y modo en los respectivos objetos.
 
-La segunda revisión cotejó 54 filas con 12 operaciones en ambos sentidos, resolvió referencias internas y verificó 16 respuestas de los dos diagramas. Una comprobación local de las ramas oneOf cubrió variantes válidas, referencias omitidas, referencias fuera de contexto y una propuesta IA sobre AS_IS. No valida el documento completo. Swagger Editor y las pruebas de integridad entre registros en la aplicación siguen pendientes.
+La segunda revisión cotejó 54 filas con 12 operaciones en ambos sentidos, resolvió referencias internas y verificó 16 respuestas de los dos diagramas. Una comprobación local de las ramas oneOf cubrió variantes válidas, referencias omitidas, referencias fuera de contexto y una propuesta IA sobre AS_IS. No valida el documento completo. Quedan pendientes las pruebas de integridad entre registros en la aplicación.
+
+## Validación formal local del 31 de diciembre de 2026
+
+Contrato 0.2.0, OpenAPI 3.0.3, 11 rutas y 12 operaciones. SHA-256 del archivo UTF-8 con saltos LF `82d8e7fd3516865e984d2555d829d25da82d7dc8dc426762cb43551b839d7322`.
+
+- Swagger Parser 12.1.0 completó validate sobre el archivo sin errores.
+- Swagger Editor 4.14.8 se ejecutó localmente con peticiones externas bloqueadas. Una copia en memoria sin info.title produjo el error estructural esperado. Al cargar el contrato completo, el editor reconoció el título y las 11 rutas, y la lista de errores quedó vacía. Se observaron dos fallos de carga de red durante la sesión aislada.
+- Para repetir la prueba, cargar el contrato en una instalación local del editor, retirar info.title en una copia y restaurar el original. Verificar que el error aparece y desaparece.
+
+El resultado cubre la estructura del contrato. La autorización real, la coincidencia de versiones y la persistencia requieren pruebas funcionales.
