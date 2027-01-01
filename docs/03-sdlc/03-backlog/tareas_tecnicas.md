@@ -19,7 +19,7 @@ La primera jornada cubre T01–T04 y la segunda T05–T08. Cada jornada suma sie
 
 [Stack y ejercicio aprobados](../05-architecture/stack_mvp.md). La adaptación conserva el alcance del [sprint](sprint1_planning.md). Los controles [L2](../09-testing/controles_l2.md) y la [DoR](../../../AGENTS.md) aplican antes de integrar y antes de iniciar cada tarea, respectivamente.
 
-### T01 · Lista para iniciar, sin ejecutar
+### T01 · Contrato comprobado localmente, pendiente de revisión L2
 
 | Elementos de la DoR | Evidencia |
 |---|---|
@@ -32,4 +32,12 @@ La primera jornada cubre T01–T04 y la segunda T05–T08. Cada jornada suma sie
 
 ### Dependencias por resolver
 
-T02 y T03 esperan T01. T04 espera el editor y el validador. T05 a T08 conservan las dependencias de la tabla. Revisar la DoR de cada tarea cuando sus entradas estén disponibles. La persistencia ampliada y la selección del modelo de IA quedan fuera de esta demostración.
+T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espera el editor y el validador. T05 a T08 conservan las dependencias de la tabla. Revisar la DoR de cada tarea cuando sus entradas estén disponibles. La persistencia ampliada y la selección del modelo de IA quedan fuera de esta demostración.
+
+## Evidencia T01 · 1 de enero de 2027
+
+- [Contrato de flujo](../../../src/models/flujo.ts) y [ejemplos sintéticos](../../../tests/unit/flujo.types.ts). La proyección abarca los campos del primer sprint. No incluye datos de interfaz ni implementa la validación de T03.
+- Se consultó la guía de Amplify del Agent Toolkit descrita en [3.1](../3.1-entorno.md). Se conserva el destino estático Gen 3 sin backend remoto ni credenciales en el navegador. Al ejecutar `node scripts/verify-amplify.mjs` coincidieron los 99 archivos y se detectó AWS CLI 2.44.8. La ayuda local avisó que no encontró cat. No se verificó acceso remoto ni se desplegó.
+- Node 24.22.1 y TypeScript 5.9.3. Desde la raíz reproducir con `npm ci --ignore-scripts` y `npm run typecheck`. Instalación limpia desde caché y compilación estricta completadas sin errores. npm avisó de una opción de entorno http-proxy desconocida.
+- RF-01-AC-1 y RF-01-AC-2. Se esperaba y se observó que ambos borradores son representables y solo el primero satisface la forma completa. Al desactivar en memoria las cuatro directivas de error esperado, se observaron cuatro diagnósticos TS2322. Se rechazaron la forma incompleta, su envío al motor, el flujo completo sin validar y un límite textual.
+- Pendientes para T03 y T04 las pruebas funcionales de destinos existentes, límites enteros no negativos, ciclos y bloqueo del botón. Las comprobaciones de tipos no acreditan cobertura funcional ni autorización para integrar.
