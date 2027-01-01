@@ -109,3 +109,38 @@ test("T03 · corregir ruta incompleta y ciclo ilimitado sin recargar", async ({
   await validar.click();
   await expect(salida).toHaveText("Flujo válido");
 });
+test("T04 · bloqueo inmediato y recuperación sin recargar", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const boton = page.getByRole("button", { name: "Preparar simulación" });
+  const estado = page.locator("#estado-flujo");
+  const ruta = page.locator("fieldset").nth(1);
+  const destino = ruta.locator("select");
+  const limite = ruta.getByRole("spinbutton");
+  const previo = page.getByRole("dialog", { name: "Flujo preparado" });
+  await boton.click();
+  await expect(previo).toContainText("4 tareas");
+  await page.getByText("Volver al editor").click();
+  await destino.selectOption("");
+  await expect(boton).toBeDisabled();
+  await expect(estado).toContainText(
+    "Validar factura · Ruta 2 · Selecciona un destino",
+  );
+  await boton.evaluate((b) => b.click());
+  await expect(previo).not.toBeVisible();
+  if (process.env.BLOCK_CAPTURE)
+    await page.screenshot({ path: process.env.BLOCK_CAPTURE });
+  await destino.selectOption("corregir");
+  await expect(boton).toBeEnabled();
+  await limite.fill("");
+  await expect(boton).toBeDisabled();
+  await expect(estado).toContainText("Ciclo sin límite");
+  await limite.fill("2");
+  await expect(boton).toBeEnabled();
+  await boton.click();
+  await expect(previo).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Eliminar tarea").click();
+  await expect(boton).toBeDisabled();
+});

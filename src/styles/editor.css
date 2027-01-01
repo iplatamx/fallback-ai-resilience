@@ -329,3 +329,42 @@ aside output:not(:empty) {
   border-radius: 8px;
   overflow-wrap: anywhere;
 }
+button.primario:disabled {
+  background: #e5eaf0;
+  color: #52667a;
+  border-color: #d4dde6;
+  cursor: not-allowed;
+}
+#estado-flujo {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  line-height: 1.45;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.listo {
+  background: #def6ee;
+  color: #005d50;
+}
+.bloqueado {
+  background: #fff1de;
+  color: #873b0b;
+}
+.bloqueado strong {
+  display: block;
+  margin-bottom: 4px;
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  .barra {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .barra button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}

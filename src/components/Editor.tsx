@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import {
   ReactFlow,
   Background,
@@ -13,6 +13,7 @@ import {
   type Edge,
 } from "@xyflow/react";
 import {
+  Play,
   Workflow,
   FileInput,
   FileCheck2,
@@ -28,7 +29,12 @@ import {
   ArrowRight,
   RotateCcw,
 } from "lucide-react";
-import type { RutaEditable, ValidarFlujo } from "../models/flujo";
+import { prepararSimulacion } from "../models/prepararSimulacion";
+import type {
+  RutaEditable,
+  ValidarFlujo,
+  ResultadoValidacion,
+} from "../models/flujo";
 import { inicial, nodo, aristas, borrador, type Nodo } from "./grafo";
 
 const iconos: Record<string, typeof Square> = {
@@ -103,10 +109,31 @@ function Ciclo({
 const nodeTypes = { tarea: Tarjeta };
 const edgeTypes = { ciclo: Ciclo };
 const encuadre = { padding: 0.14, maxZoom: 1.2 };
-export function Editor({ validar }: { validar?: ValidarFlujo }) {
+export function Editor({ validar }: { validar: ValidarFlujo }) {
   const [nodos, set] = useState(inicial);
   const [id, elegir] = useState("validar");
-  const [mensaje, avisar] = useState("");
+  const [revisado, marcar] = useState(false);
+  const [cantidad, contar] = useState(0);
+  const previo = useRef<HTMLDialogElement>(null);
+  const estado = useMemo(() => validar(borrador(nodos)), [nodos, validar]);
+  function diagnostico(resultado: ResultadoValidacion) {
+    if (resultado.valido) return "Flujo válido";
+    return resultado.problemas
+      .map((p) => {
+        const nombre =
+          nodos.find((n) => n.id === p.tarea)?.data.nombre || p.tarea;
+        const ruta =
+          p.indiceRuta === undefined ? "" : " · Ruta " + (p.indiceRuta + 1);
+        return nombre + ruta + " · " + p.motivo;
+      })
+      .join(" / ");
+  }
+  function preparar() {
+    prepararSimulacion(borrador(nodos), validar, (flujo) => {
+      contar(flujo.tareas.length);
+      previo.current?.showModal();
+    });
+  }
   const contador = useRef(0);
   const ref = useRef<ReactFlowInstance<Nodo, Edge> | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
@@ -115,7 +142,7 @@ export function Editor({ validar }: { validar?: ValidarFlujo }) {
   const edges = aristas(nodos);
   function cambiar(ns: Nodo[]) {
     set(ns);
-    avisar("");
+    marcar(false);
   }
   function guardar(origen: string, nuevas: readonly RutaEditable[]) {
     cambiar(
@@ -182,8 +209,16 @@ export function Editor({ validar }: { validar?: ValidarFlujo }) {
         <button onClick={() => modal.current?.showModal()}>
           <Code2 /> Ver modelo
         </button>
-        <button className="primario" onClick={agregar}>
+        <button onClick={agregar}>
           <Plus /> Nueva tarea
+        </button>
+        <button
+          className="primario"
+          disabled={!estado.valido}
+          onClick={preparar}
+          aria-describedby="estado-flujo"
+        >
+          <Play /> Preparar simulación
         </button>
       </div>
       <main>
@@ -235,6 +270,20 @@ export function Editor({ validar }: { validar?: ValidarFlujo }) {
           </div>
         </section>
         <aside>
+          <div
+            id="estado-flujo"
+            role="status"
+            className={estado.valido ? "listo" : "bloqueado"}
+          >
+            {estado.valido ? (
+              "Listo para preparar"
+            ) : (
+              <>
+                <strong>Simulación bloqueada</strong>
+                {diagnostico(estado)}
+              </>
+            )}
+          </div>
           <div className="fila">
             <h2>Propiedades</h2>
             {actual && (
@@ -363,34 +412,22 @@ export function Editor({ validar }: { validar?: ValidarFlujo }) {
           ) : (
             <p>Crea una tarea para empezar.</p>
           )}
-          {validar && (
-            <button
-              onClick={() => {
-                const resultado = validar(borrador(nodos));
-                avisar(
-                  resultado.valido
-                    ? "Flujo válido"
-                    : resultado.problemas
-                        .map((p) => {
-                          const nombre =
-                            nodos.find((n) => n.id === p.tarea)?.data.nombre ||
-                            p.tarea;
-                          const ruta =
-                            p.indiceRuta === undefined
-                              ? ""
-                              : " · Ruta " + (p.indiceRuta + 1);
-                          return nombre + ruta + " · " + p.motivo;
-                        })
-                        .join(" / "),
-                );
-              }}
-            >
-              Validar flujo <ArrowRight />
-            </button>
-          )}
-          <output>{mensaje}</output>
+          <button onClick={() => marcar(true)}>
+            Validar flujo <ArrowRight />
+          </button>
+          <output>{revisado && diagnostico(estado)}</output>
         </aside>
       </main>
+      <dialog ref={previo} aria-labelledby="titulo-previo">
+        <h2 id="titulo-previo">Flujo preparado</h2>
+        <p>
+          Revisión de rutas superada para {cantidad} tareas. Todavía no se han
+          calculado resultados.
+        </p>
+        <button onClick={() => previo.current?.close()}>
+          Volver al editor
+        </button>
+      </dialog>
       <dialog ref={modal}>
         <div className="fila">
           <h2>Modelo del borrador</h2>

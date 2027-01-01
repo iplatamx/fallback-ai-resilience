@@ -73,3 +73,18 @@ T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espe
 - Se consideran finales las tareas sin rutas. Cero desactiva la ruta de reintento. Se exige que cada tarea pueda alcanzar un final. Se analiza el grafo sin arcos limitados para detectar ciclos que eludan los contadores. El motor deberá respetar esos límites por caso sin reiniciarlos en cada visita.
 - npm run test:t03 pasó 14 pruebas, incluida una cadena de 12 000 etapas y un ciclo sin límite junto a otro limitado. Cobertura V8 exclusiva del validador de 54/54 líneas y 41/41 ramas. npm run test:editor pasó tres pruebas en Edge. npm run build completó la comprobación TypeScript y la construcción.
 - La comprobación corresponde a las rutas de un borrador tipado. No valida archivos externos ni certifica la autorización de pagos. T04 debe impedir el inicio de una simulación inválida. Integración y despliegue pendientes de controles L2.
+
+### T04 · DoR verificada antes de construir
+
+- HU-01, RF-01-AC-1 y RF-01-AC-2. Evitar iniciar una corrida a partir de rutas incompletas o resultados de validación obsoletos. T02 y T03 disponibles en c53dc83 y 170a3ec.
+- Entrada Borrador actual del editor. Salida FlujoEjecutable solo tras validar. Debe mostrarse el motivo con tarea y ruta cuando se bloquea. Datos sintéticos en memoria. El cálculo queda para T05.
+- Comprobar flujo inicial, retirar destino, corregirlo, retirar límite, restaurarlo y rechazar un intento de inicio inválido incluso al omitir la barrera visual. Terminar con pruebas en Edge sin recarga, pruebas unitarias y compilación.
+
+### T04 · Hito de revisión humana de HU-01
+
+[Captura del bloqueo](../07-ux-ui/bloqueo-t04.png) · [Control previo](../../../src/models/prepararSimulacion.ts) · [Prueba unitaria](../../../tests/unit/prepararSimulacion.test.ts) · [Recorrido en Edge](../../../tests/editor.spec.mjs)
+
+- RF-01-AC-1. Al preparar el ejemplo de cuatro tareas con la excepción limitada a dos reintentos, se confirmó la preparación sin efectuar cálculos. La entrega vuelve a validar el borrador actual.
+- RF-01-AC-2. En Validar factura, quitar el destino de la ruta 2 bloqueó el botón y señaló la rama. Seleccionar Corregir datos lo habilitó. Quitar el límite bloqueó el ciclo y restablecer dos reintentos permitió preparar otra vez sin recargar. Al eliminar la tarea se volvió a bloquear. El intento directo con borrador incompleto no llamó al receptor.
+- npm test -- --coverage --coverage.include=src/models/*.ts pasó 15 pruebas. V8 midió 57/57 líneas y 43/43 ramas en modelos. npm run test:editor pasó cuatro recorridos en Edge. npm run build terminó correctamente.
+- Revisión de impedimentos. Sin bloqueo técnico identificado para diseñar T05. Pendientes la revisión del Product Owner, la cobertura global y los análisis de seguridad L2 antes de integrar. El motor deberá conectarse al control previo. Repetir la prueba con el motor real en T07.
