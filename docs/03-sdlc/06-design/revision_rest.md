@@ -28,3 +28,9 @@ Se verificaron la lectura JSON compatible con YAML, las referencias de esquemas,
 ## Contraste de secuencias
 
 Se cotejaron 14 llamadas descritas en UML (9 y 5, contando el cuerpo del bucle una vez) y 15 respuestas con los métodos, rutas y códigos de OpenAPI. Cada POST declara cuerpo y parámetro de idempotencia. El cotejo es estático y deja pendiente la validación formal.
+
+## M4-B.4 · Contrato 0.2.0
+
+Se corrigieron tres omisiones. Las alternativas ya tienen identificador, la aplicación asistida exige decisión y propuesta, y la contingencia exige ejecución normal. Los clientes deben declarar fuentePropuesta y modo en los respectivos objetos.
+
+La segunda revisión cotejó 54 filas con 12 operaciones en ambos sentidos, resolvió referencias internas y verificó 16 respuestas de los dos diagramas. Una comprobación local de las ramas oneOf cubrió variantes válidas, referencias omitidas, referencias fuera de contexto y una propuesta IA sobre AS_IS. No valida el documento completo. Swagger Editor y las pruebas de integridad entre registros en la aplicación siguen pendientes.

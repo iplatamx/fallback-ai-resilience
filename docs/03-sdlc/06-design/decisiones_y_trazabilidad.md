@@ -10,7 +10,7 @@ Cada fila muestra la operación principal. Las asociaciones adicionales están e
 | RF-01-AC-2 | el editor identifica la rama y bloquea la ejecución. | /procesos | POST | Parcial | Validación y persistencia en el navegador |
 | RF-01-AC-3 | el editor señala el conflicto e impide ejecutar esa configuración. | /procesos | POST | Parcial | Validación y persistencia en el navegador |
 | RF-01-AC-4 | la tarea queda pendiente de revisión y no avanza sin la decisión humana requerida. | /ejecuciones | POST | Parcial | Validación y persistencia en el navegador |
-| RF-01-AC-5 | ambos están disponibles con sus controles y parámetros. | /procesos | POST | Parcial | Validación y persistencia en el navegador |
+| RF-01-AC-5 | ambos están disponibles con sus controles y parámetros. | /procesos/{version} | GET | Parcial | Validación y persistencia en el navegador |
 | RF-01-AC-6 | se obtienen los mismos saldos e hitos. | /procesos/{version} | GET | Parcial | Validación y persistencia en el navegador |
 | RF-01-AC-7 | se informa el motivo y se conserva el modelo original. | /procesos | POST | Parcial | Validación y persistencia en el navegador |
 | RF-02-AC-1 | hay 80 validadas y 20 pendientes. | /ejecuciones | POST | Parcial | Reloj, saldos y corte |
@@ -23,7 +23,7 @@ Cada fila muestra la operación principal. Las asociaciones adicionales están e
 | RF-02-AC-8 | los valores originales permanecen intactos. | /procesos/{version} | GET | Parcial | Reloj, saldos y corte |
 | RF-03-AC-1 | se ofrece una regla determinista y se permite mantener el método actual. | /recomendaciones | POST | Parcial | Control humano y variantes |
 | RF-03-AC-2 | se indica la revisión humana y se excluyen autorización y transmisión de fondos. | /recomendaciones | POST | Parcial | Control humano y variantes |
-| RF-03-AC-3 | la variante identifica su origen y las tareas modificadas. | /procesos | POST | Parcial | Control humano y variantes |
+| RF-03-AC-3 | la variante identifica su origen y las tareas modificadas. | /procesos | POST | Parcial | Contrastar propuesta, aprobación, origen y cambios aplicados |
 | RF-03-AC-4 | se señala la ruta y se bloquea la corrida hasta corregirla. | /procesos | POST | Parcial | Control humano y variantes |
 | RF-03-AC-5 | se conservan las excepciones y su revisión humana con capacidad explícita. | /procesos | POST | Parcial | Control humano y variantes |
 | RF-03-AC-6 | se rechaza el cambio y se explica la regla. | /procesos | POST | Parcial | Control humano y variantes |
@@ -31,7 +31,7 @@ Cada fila muestra la operación principal. Las asociaciones adicionales están e
 | RF-03-AC-8 | se indica la diferencia y se evita atribuir el resultado a la transformación. | /comparaciones | POST | Parcial | Control humano y variantes |
 | RF-04-AC-1 | cierra 80 y deja 70 pendientes. | /ejecuciones | POST | Parcial | Inyección y orden de eventos |
 | RF-04-AC-2 | se validan 50 y quedan 50 pendientes. | /ejecuciones | POST | Parcial | Inyección y orden de eventos |
-| RF-04-AC-3 | la ejecución refleja el pico y la interrupción durante los intervalos elegidos sin modificar las plantillas. | /escenarios | POST | Parcial | Inyección y orden de eventos |
+| RF-04-AC-3 | la ejecución refleja el pico y la interrupción durante los intervalos elegidos sin modificar las plantillas. | /escenarios | POST | Parcial | Validar referencia normal y comprobar intervalos sin alterar plantillas |
 | RF-04-AC-4 | se recuperan el rol, la tasa manual, la referencia y los eventos guardados. | /escenarios | POST | Parcial | Inyección y orden de eventos |
 | RF-04-AC-5 | ambas ramas parten con iguales saldos, recursos y eventos futuros, y la variante identifica su origen. | /escenarios | POST | Parcial | Inyección y orden de eventos |
 | RF-04-AC-6 | el historial registra la decisión y solo la variante aplica el cambio desde ese instante. | /escenarios | POST | Parcial | Inyección y orden de eventos |
@@ -74,6 +74,25 @@ Las lecturas se hacen por identificador, sin listados generales ni filtros. Para
 
 HTTP describe el contrato de referencia. El prototipo opera localmente y la autenticación Bearer corresponde a una futura API. Cada intención de escritura recibe una clave de idempotencia distinta que se conserva al reintentar la misma solicitud.
 
-### Revisión pendiente
+### Controles acordados para M4-B.4
 
-Se propone vincular cada transformación asistida con la decisión humana sobre su versión de origen y cada contingencia con una ejecución normal de la misma versión TO-BE. Falta acordar cómo exigir ambos vínculos en el contrato.
+- Para aplicar una propuesta de IA, unir Alternativa.propuestaId con Registro.decision.propuestaId y Proceso.propuestaId. Proceso.decisionId apunta a Registro.id. Exigir resultado aprobado, revisor humano autorizado, versión de origen y contenido coincidentes. Si se edita la propuesta después de revisarla, emitir otro identificador y solicitar nueva aprobación.
+- Para simular contingencias, resolver Escenario.ejecucionNormalId y su escenario. Exigir ejecución finalizada sin perturbaciones sobre las mismas versiones TO_BE. Una corrida AS_IS, activa o de otra versión queda excluida.
+- Verificar la procedencia y los eventos desde el modelo guardado para impedir que una etiqueta manual o normal omita los controles. Revalidar antes de ejecutar. Ante una referencia incompatible, devolver 422 y no guardar ni iniciar la variante.
+
+### Índice inverso de operaciones y criterios
+
+La asociación documenta alcance de diseño. Cada criterio requiere todavía evidencia funcional.
+
+- POST /procesos — RF-01-AC-1, RF-01-AC-2, RF-01-AC-3, RF-01-AC-5, RF-01-AC-7, RF-03-AC-3, RF-03-AC-4, RF-03-AC-5, RF-03-AC-6
+- GET /procesos/{version} — RF-01-AC-5, RF-01-AC-6, RF-02-AC-8
+- DELETE /procesos/{version} — RF-09-AC-4
+- POST /recomendaciones — RF-03-AC-1, RF-03-AC-2, RF-03-AC-5, RF-03-AC-6
+- POST /escenarios — RF-01-AC-5, RF-01-AC-7, RF-02-AC-7, RF-02-AC-8, RF-04-AC-3, RF-04-AC-4, RF-04-AC-5, RF-04-AC-6
+- GET /escenarios/{id} — RF-01-AC-5, RF-01-AC-6, RF-04-AC-4, RF-04-AC-5
+- POST /ejecuciones — RF-01-AC-4, RF-01-AC-6, RF-02-AC-1, RF-02-AC-2, RF-02-AC-3, RF-02-AC-4, RF-02-AC-6, RF-03-AC-4, RF-03-AC-7, RF-04-AC-1, RF-04-AC-2, RF-04-AC-3, RF-04-AC-6, RF-05-AC-1, RF-05-AC-2, RF-05-AC-3, RF-05-AC-4, RF-05-AC-5, RF-05-AC-6, RF-06-AC-1, RF-06-AC-2, RF-07-AC-1, RF-07-AC-2
+- GET /ejecuciones/{id} — RF-02-AC-1, RF-02-AC-2, RF-02-AC-3, RF-02-AC-4, RF-02-AC-6, RF-02-AC-7, RF-07-AC-1, RF-07-AC-2
+- POST /ejecuciones/{id}/pasos — RF-02-AC-5, RF-02-AC-6
+- POST /comparaciones — RF-03-AC-7, RF-03-AC-8, RF-06-AC-1, RF-06-AC-2, RF-07-AC-1, RF-07-AC-2, RF-08-AC-1, RF-08-AC-2, RF-08-AC-3, RF-08-AC-4, RF-08-AC-5, RF-08-AC-6, RF-08-AC-7, RF-08-AC-8, RF-08-AC-9
+- POST /decisiones — RF-01-AC-4, RF-03-AC-6, RF-09-AC-1, RF-09-AC-2, RF-09-AC-3, RF-10-AC-1, RF-10-AC-2
+- GET /registros/{id} — RF-10-AC-1, RF-10-AC-2

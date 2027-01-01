@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "FALLBACK · Contrato de referencia",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Diseño sin servicio desplegado. El MVP usa llamadas locales e IndexedDB. Bearer JWT se reserva para una eventual interfaz remota autorizada. Solo datos sintéticos."
   },
   "servers": [
@@ -141,7 +141,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Si la propuesta procede de IA, comprobar que decisionId identifica un Registro aprobado por una persona autorizada sobre la misma propuesta inmutable y versión de origen. El contenido debe coincidir con lo aprobado. Validar la clasificación con datos de origen antes de guardar. Un incumplimiento de negocio devuelve 422 sin persistir."
       }
     },
     "/procesos/{version}": {
@@ -603,7 +604,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Para contingencia, resolver ejecucionNormalId y exigir ejecución finalizada, normal, sin perturbaciones y con el mismo conjunto de versiones TO_BE. Rechazar contingencias declaradas como normales. Validar la clasificación con datos de origen antes de guardar. Un incumplimiento de negocio devuelve 422 sin persistir."
       }
     },
     "/escenarios/{id}": {
@@ -1368,7 +1370,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Para revisar una propuesta de IA exigir propuestaId y verificar su versión de origen. Conservar la propuesta inmutable y su decisión antes de permitir su aplicación."
       }
     },
     "/registros/{id}": {
@@ -1615,6 +1618,23 @@
               "minLength": 1
             },
             "minItems": 0
+          },
+          "fuentePropuesta": {
+            "type": "string",
+            "enum": [
+              "IA",
+              "manual"
+            ]
+          },
+          "decisionId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -1622,9 +1642,54 @@
           "version",
           "tipo",
           "hito",
-          "tareas"
+          "tareas",
+          "fuentePropuesta"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "fuentePropuesta": {
+                "enum": [
+                  "IA"
+                ]
+              },
+              "tipo": {
+                "enum": [
+                  "TO_BE"
+                ]
+              }
+            },
+            "required": [
+              "decisionId",
+              "propuestaId",
+              "origen"
+            ]
+          },
+          {
+            "properties": {
+              "fuentePropuesta": {
+                "enum": [
+                  "manual"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "decisionId"
+                  ]
+                },
+                {
+                  "required": [
+                    "propuestaId"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "Alternativa": {
         "type": "object",
@@ -1656,6 +1721,11 @@
               "minLength": 1
             },
             "minItems": 0
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -1663,7 +1733,8 @@
           "metodo",
           "justificacion",
           "revisionHumana",
-          "exclusiones"
+          "exclusiones",
+          "propuestaId"
         ],
         "additionalProperties": false
       },
@@ -1840,6 +1911,18 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "modo": {
+            "type": "string",
+            "enum": [
+              "contingencia",
+              "normal"
+            ]
+          },
+          "ejecucionNormalId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -1849,9 +1932,42 @@
           "corteMinuto",
           "estrategia",
           "eventos",
-          "asignaciones"
+          "asignaciones",
+          "modo"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "modo": {
+                "enum": [
+                  "contingencia"
+                ]
+              }
+            },
+            "required": [
+              "ejecucionNormalId"
+            ]
+          },
+          {
+            "properties": {
+              "modo": {
+                "enum": [
+                  "normal"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "ejecucionNormalId"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "Cola": {
         "type": "object",
@@ -2148,6 +2264,11 @@
           "minuto": {
             "type": "integer",
             "minimum": 0
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "required": [

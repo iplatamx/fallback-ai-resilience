@@ -39,14 +39,15 @@ F -> A : POST /recomendaciones · versión V1 y tarea
 A --> F : 201 · Lista de alternativas y límites
 F --> U : Mostrar justificación y revisión requerida
 U -> F : Decidir con perfil sintético y motivo
-F -> A : POST /decisiones · Decision sobre V1
+F -> A : POST /decisiones · Decision sobre V1 y propuesta P1
 A -> D : Registrar resultado y regla aplicada
-A --> F : 201 · Registro de la decisión
+A --> F : 201 · Registro D1 de la decisión
 alt Rechazada
  F --> U : Mostrar motivo y conservar V1
 else Aprobada
- F -> A : POST /procesos · TO_BE con origen V1
- alt Rama inválida o autorización delegada
+ F -> A : POST /procesos · TO_BE de V1, IA, propuesta P1, decisionId D1
+ A -> D : Verificar aprobación humana de P1 sobre V1
+ alt Aprobación inválida, rama inválida o autorización delegada
   A --> F : 422 · Error con motivo y regla
   F --> U : Corregir antes de ejecutar
  else Variante válida

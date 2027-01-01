@@ -37,7 +37,12 @@ end
 U -> F : Definir el intervalo de caída de IA
 == Mismo incidente, distintas estrategias ==
 loop Una vez por estrategia humana e híbrida
- F -> A : POST /escenarios · Variante de S2 con caída
+ F -> A : POST /escenarios · contingencia de S2, ejecucionNormalId R2
+ A -> D : Verificar R2 finalizada, normal y misma versión TO_BE
+ break Referencia ausente o incompatible
+  A --> F : 422 · Referencia inválida
+  F --> U : Corregir referencia antes de simular
+ end
  A -> D : Guardar eventos y asignaciones sin alterar S2
  A --> F : 201 · Escenario de contingencia
  F -> A : POST /ejecuciones · Escenario, inicio continuo
