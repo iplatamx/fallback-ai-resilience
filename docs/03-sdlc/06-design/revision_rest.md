@@ -24,3 +24,7 @@ La clave de cada POST se vincula a identidad, operación y contenido. Repetir un
 ## Comprobación local
 
 Se verificaron la lectura JSON compatible con YAML, las referencias de esquemas, los campos obligatorios, los parámetros de ruta, la unicidad de las 12 operaciones y la correspondencia con los 54 identificadores del SRS. Se añadieron costos, cierres y procedencia de los indicadores para poder contrastar el costo por cierre. La validación formal en Swagger Editor permanece pendiente. No se ha desplegado ni probado un servidor.
+
+## Contraste de secuencias
+
+Se cotejaron 14 llamadas descritas en UML (9 y 5, contando el cuerpo del bucle una vez) y 15 respuestas con los métodos, rutas y códigos de OpenAPI. Cada POST declara cuerpo y parámetro de idempotencia. El cotejo es estático y deja pendiente la validación formal.

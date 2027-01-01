@@ -66,3 +66,14 @@ Cada fila muestra la operación principal. Las asociaciones adicionales están e
 La versión /v1 separa el contrato de una futura revisión incompatible. Los recursos representan versiones, alternativas, escenarios, corridas, pasos, decisiones, registros y comparaciones. Los gemelos son vistas internas de la corrida. El MVP no envía información por HTTP. El dominio de ejemplo es deliberadamente inválido.
 
 Las lecturas se hacen por identificador, sin listados generales ni filtros. Para historiales grandes queda pendiente separar eventos por ejecución con paginación por secuencia. El acceso autenticado futuro no debe confiar en el rol sintético declarado en una decisión. No existen operaciones de pagos reales ni de edición de registros.
+
+## Secuencias de referencia
+
+1. [Transformación del proceso](imagenes/secuencia_flujo1.png) · [Fuente UML](secuencia_flujo1.puml). Se conserva el AS-IS y se revisa la propuesta antes de generar el TO-BE. Una regla incumplida devuelve 422 e interrumpe esa rama.
+2. [Recuperación del TO-BE](imagenes/secuencia_flujo2.png) · [Fuente UML](secuencia_flujo2.puml). La ejecución normal del proceso transformado sirve de referencia para comparar la contingencia humana y la híbrida. Solo se comparan ejecuciones finalizadas. Si faltan costos se indica el faltante y se omite el cálculo afectado.
+
+HTTP describe el contrato de referencia. El prototipo opera localmente y la autenticación Bearer corresponde a una futura API. Cada intención de escritura recibe una clave de idempotencia distinta que se conserva al reintentar la misma solicitud.
+
+### Revisión pendiente
+
+Se propone vincular cada transformación asistida con la decisión humana sobre su versión de origen y cada contingencia con una ejecución normal de la misma versión TO-BE. Falta acordar cómo exigir ambos vínculos en el contrato.
