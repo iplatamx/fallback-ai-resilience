@@ -1,0 +1,2412 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FALLBACK · Contrato de referencia",
+    "version": "0.3.0",
+    "description": "Diseño sin servicio desplegado. El MVP usa llamadas locales e IndexedDB. Bearer JWT se reserva para una eventual interfaz remota autorizada. Solo datos sintéticos."
+  },
+  "servers": [
+    {
+      "url": "https://fallback.invalid/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/procesos": {
+      "post": {
+        "operationId": "crearProceso",
+        "summary": "Guardar una versión validada sin sobrescribir su origen",
+        "responses": {
+          "201": {
+            "description": "Guardar una versión validada sin sobrescribir su origen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proceso"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-1",
+          "RF-01-AC-2",
+          "RF-01-AC-3",
+          "RF-01-AC-5",
+          "RF-01-AC-7",
+          "RF-03-AC-3",
+          "RF-03-AC-4",
+          "RF-03-AC-5",
+          "RF-03-AC-6"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proceso"
+              }
+            }
+          }
+        },
+        "description": "Si la propuesta procede de IA, comprobar que decisionId identifica un Registro aprobado por una persona autorizada sobre la misma propuesta inmutable y versión de origen. El contenido debe coincidir con lo aprobado. Validar la clasificación con datos de origen antes de guardar. Un incumplimiento de negocio devuelve 422 sin persistir."
+      }
+    },
+    "/procesos/{version}": {
+      "get": {
+        "operationId": "leerProceso",
+        "summary": "Recuperar una versión guardada",
+        "responses": {
+          "200": {
+            "description": "Recuperar una versión guardada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proceso"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-5",
+          "RF-01-AC-6",
+          "RF-02-AC-8"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "eliminarProceso",
+        "summary": "Eliminar solo con permiso específico y sin referencias activas",
+        "responses": {
+          "204": {
+            "description": "Eliminar solo con permiso específico y sin referencias activas"
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-09-AC-4"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ]
+      }
+    },
+    "/recomendaciones": {
+      "post": {
+        "operationId": "proponer",
+        "summary": "Crear alternativas sin aplicarlas",
+        "responses": {
+          "201": {
+            "description": "Crear alternativas sin aplicarlas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Alternativa"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-03-AC-1",
+          "RF-03-AC-2",
+          "RF-03-AC-5",
+          "RF-03-AC-6"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tarea": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "version",
+                  "tarea"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/escenarios": {
+      "post": {
+        "operationId": "crearEscenario",
+        "summary": "Guardar una variante independiente",
+        "responses": {
+          "201": {
+            "description": "Guardar una variante independiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Escenario"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-5",
+          "RF-01-AC-7",
+          "RF-02-AC-7",
+          "RF-02-AC-8",
+          "RF-04-AC-3",
+          "RF-04-AC-4",
+          "RF-04-AC-5",
+          "RF-04-AC-6"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Escenario"
+              }
+            }
+          }
+        },
+        "description": "Para contingencia, resolver ejecucionNormalId y exigir ejecución finalizada, normal, sin perturbaciones y con el mismo conjunto de versiones TO_BE. Rechazar contingencias declaradas como normales. Validar la clasificación con datos de origen antes de guardar. Un incumplimiento de negocio devuelve 422 sin persistir. Validar que cada par versión y tarea existe en el escenario, sin prioridades omitidas ni duplicadas. Rechazar la sobreasignación de tiempo del mismo recurso entre procesos con 422."
+      }
+    },
+    "/escenarios/{id}": {
+      "get": {
+        "operationId": "leerEscenario",
+        "summary": "Leer parámetros reproducibles",
+        "responses": {
+          "200": {
+            "description": "Leer parámetros reproducibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Escenario"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-5",
+          "RF-01-AC-6",
+          "RF-04-AC-4",
+          "RF-04-AC-5"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ]
+      }
+    },
+    "/ejecuciones": {
+      "post": {
+        "operationId": "simular",
+        "summary": "Iniciar una corrida local con versiones fijadas",
+        "responses": {
+          "201": {
+            "description": "Iniciar una corrida local con versiones fijadas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ejecucion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-4",
+          "RF-01-AC-6",
+          "RF-02-AC-1",
+          "RF-02-AC-2",
+          "RF-02-AC-3",
+          "RF-02-AC-4",
+          "RF-02-AC-6",
+          "RF-03-AC-4",
+          "RF-03-AC-7",
+          "RF-04-AC-1",
+          "RF-04-AC-2",
+          "RF-04-AC-3",
+          "RF-04-AC-6",
+          "RF-05-AC-1",
+          "RF-05-AC-2",
+          "RF-05-AC-3",
+          "RF-05-AC-4",
+          "RF-05-AC-5",
+          "RF-05-AC-6",
+          "RF-06-AC-1",
+          "RF-06-AC-2",
+          "RF-07-AC-1",
+          "RF-07-AC-2"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "escenario": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "inicio": {
+                    "type": "string",
+                    "enum": [
+                      "pausa",
+                      "continuo"
+                    ]
+                  }
+                },
+                "required": [
+                  "escenario",
+                  "inicio"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ejecuciones/{id}": {
+      "get": {
+        "operationId": "leerEjecucion",
+        "summary": "Consultar saldos e hitos sin avanzar el reloj",
+        "responses": {
+          "200": {
+            "description": "Consultar saldos e hitos sin avanzar el reloj",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ejecucion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-02-AC-1",
+          "RF-02-AC-2",
+          "RF-02-AC-3",
+          "RF-02-AC-4",
+          "RF-02-AC-6",
+          "RF-02-AC-7",
+          "RF-07-AC-1",
+          "RF-07-AC-2"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ]
+      }
+    },
+    "/ejecuciones/{id}/pasos": {
+      "post": {
+        "operationId": "crearPaso",
+        "summary": "Consumir un solo evento en pausa y mantener la pausa",
+        "responses": {
+          "201": {
+            "description": "Consumir un solo evento en pausa y mantener la pausa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ejecucion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-02-AC-5",
+          "RF-02-AC-6"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "secuenciaEsperada": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "secuenciaEsperada"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comparaciones": {
+      "post": {
+        "operationId": "comparar",
+        "summary": "Comparar corridas e indicar límites de evidencia",
+        "responses": {
+          "201": {
+            "description": "Comparar corridas e indicar límites de evidencia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparacion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-03-AC-7",
+          "RF-03-AC-8",
+          "RF-06-AC-1",
+          "RF-06-AC-2",
+          "RF-07-AC-1",
+          "RF-07-AC-2",
+          "RF-08-AC-1",
+          "RF-08-AC-2",
+          "RF-08-AC-3",
+          "RF-08-AC-4",
+          "RF-08-AC-5",
+          "RF-08-AC-6",
+          "RF-08-AC-7",
+          "RF-08-AC-8",
+          "RF-08-AC-9"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ejecuciones": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 2,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "ejecuciones"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decisiones": {
+      "post": {
+        "operationId": "decidir",
+        "summary": "Registrar un dictamen simulado incluso si es desfavorable",
+        "responses": {
+          "201": {
+            "description": "Registrar un dictamen simulado incluso si es desfavorable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registro"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado o clave",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Regla de dominio incumplida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-01-AC-4",
+          "RF-03-AC-6",
+          "RF-09-AC-1",
+          "RF-09-AC-2",
+          "RF-09-AC-3",
+          "RF-10-AC-1",
+          "RF-10-AC-2"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "description": "Para revisar una propuesta de IA exigir propuestaId y verificar su versión de origen. Conservar la propuesta inmutable y su decisión antes de permitir su aplicación."
+      }
+    },
+    "/registros/{id}": {
+      "get": {
+        "operationId": "leerRegistro",
+        "summary": "Consultar evidencia de solo lectura",
+        "responses": {
+          "200": {
+            "description": "Consultar evidencia de solo lectura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registro"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            }
+          },
+          "403": {
+            "description": "Acceso denegado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referencia inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-acceptance-criteria": [
+          "RF-10-AC-1",
+          "RF-10-AC-2"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "campo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regla": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "codigo",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "Ruta": {
+        "type": "object",
+        "properties": {
+          "destino": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condicion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxReintentos": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "destino",
+          "condicion"
+        ],
+        "additionalProperties": false
+      },
+      "Tarea": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metodo": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "regla",
+              "ia",
+              "agente"
+            ]
+          },
+          "rutas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ruta"
+            },
+            "minItems": 0
+          },
+          "revisionHumana": {
+            "type": "boolean"
+          },
+          "tasaHora": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minutos": {
+            "type": "number",
+            "minimum": 0
+          },
+          "rolesIncompatibles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "metodo",
+          "rutas",
+          "revisionHumana"
+        ],
+        "additionalProperties": false
+      },
+      "Proceso": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "AS_IS",
+              "TO_BE"
+            ]
+          },
+          "hito": {
+            "type": "string",
+            "enum": [
+              "envio",
+              "confirmacion",
+              "conciliacion"
+            ]
+          },
+          "tareas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tarea"
+            },
+            "minItems": 1
+          },
+          "origen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modificadas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "fuentePropuesta": {
+            "type": "string",
+            "enum": [
+              "IA",
+              "manual"
+            ]
+          },
+          "decisionId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "tipo",
+          "hito",
+          "tareas",
+          "fuentePropuesta"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "fuentePropuesta": {
+                "enum": [
+                  "IA"
+                ]
+              },
+              "tipo": {
+                "enum": [
+                  "TO_BE"
+                ]
+              }
+            },
+            "required": [
+              "decisionId",
+              "propuestaId",
+              "origen"
+            ]
+          },
+          {
+            "properties": {
+              "fuentePropuesta": {
+                "enum": [
+                  "manual"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "decisionId"
+                  ]
+                },
+                {
+                  "required": [
+                    "propuestaId"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "Alternativa": {
+        "type": "object",
+        "properties": {
+          "tarea": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "metodo": {
+            "type": "string",
+            "enum": [
+              "actual",
+              "regla",
+              "ia",
+              "agente"
+            ]
+          },
+          "justificacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revisionHumana": {
+            "type": "boolean"
+          },
+          "exclusiones": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "Versión de proceso que contiene la tarea."
+          }
+        },
+        "required": [
+          "tarea",
+          "metodo",
+          "justificacion",
+          "revisionHumana",
+          "exclusiones",
+          "propuestaId",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "Asignacion": {
+        "type": "object",
+        "properties": {
+          "perfil": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tarea": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "turno": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capacidad": {
+            "type": "number",
+            "minimum": 0
+          },
+          "habilidades": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "permisos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "minutosSinPractica": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tasaManual": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tasaConIA": {
+            "type": "number",
+            "minimum": 0
+          },
+          "experiencia": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "Versión de proceso que contiene la tarea."
+          },
+          "recursoId": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "Identificador sintético estable entre procesos y turnos."
+          }
+        },
+        "required": [
+          "perfil",
+          "tarea",
+          "turno",
+          "capacidad",
+          "habilidades",
+          "permisos",
+          "version",
+          "recursoId"
+        ],
+        "additionalProperties": false
+      },
+      "Evento": {
+        "type": "object",
+        "properties": {
+          "minuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "secuencia": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tipo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tarea": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "cantidad": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duracion": {
+            "type": "number",
+            "minimum": 0
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "Versión de proceso que contiene la tarea."
+          }
+        },
+        "required": [
+          "minuto",
+          "secuencia",
+          "tipo",
+          "tarea",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "Escenario": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "versiones": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "semilla": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "corteMinuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "estrategia": {
+            "type": "string",
+            "minLength": 1
+          },
+          "eventos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "minItems": 0
+          },
+          "asignaciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Asignacion"
+            },
+            "minItems": 0
+          },
+          "origen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "versionMotor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "costoFijo": {
+            "type": "number",
+            "minimum": 0
+          },
+          "costoPorHora": {
+            "type": "number",
+            "minimum": 0
+          },
+          "costoPorCierre": {
+            "type": "number",
+            "minimum": 0
+          },
+          "moneda": {
+            "type": "string",
+            "minLength": 1
+          },
+          "demanda": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "plantillas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "modo": {
+            "type": "string",
+            "enum": [
+              "contingencia",
+              "normal"
+            ]
+          },
+          "ejecucionNormalId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "prioridades": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/Prioridad"
+            },
+            "description": "Una entrada por tarea habilitada. Ordenar por criticidad descendente, vencimiento ascendente y posición original en la lista."
+          }
+        },
+        "required": [
+          "id",
+          "versiones",
+          "semilla",
+          "corteMinuto",
+          "estrategia",
+          "eventos",
+          "asignaciones",
+          "modo",
+          "prioridades"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "modo": {
+                "enum": [
+                  "contingencia"
+                ]
+              }
+            },
+            "required": [
+              "ejecucionNormalId"
+            ]
+          },
+          {
+            "properties": {
+              "modo": {
+                "enum": [
+                  "normal"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "ejecucionNormalId"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "Cola": {
+        "type": "object",
+        "properties": {
+          "tarea": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "inicial": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "entradas": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "salidas": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pendientes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minutosSinCobertura": {
+            "type": "number",
+            "minimum": 0
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "Versión de proceso que contiene la tarea."
+          }
+        },
+        "required": [
+          "tarea",
+          "inicial",
+          "entradas",
+          "salidas",
+          "pendientes",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "Ejecucion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "escenario": {
+            "type": "string",
+            "minLength": 1
+          },
+          "versionMotor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pausa",
+              "activa",
+              "finalizada"
+            ]
+          },
+          "minuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "colas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cola"
+            },
+            "minItems": 0
+          },
+          "historial": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "minItems": 0
+          },
+          "avisos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "cumpleCorte": {
+            "type": "boolean"
+          },
+          "hitos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "minItems": 0
+          },
+          "restauracionMinuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "recuperacionMinuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "recuperacionPendiente": {
+            "type": "boolean"
+          },
+          "cierres": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "costoTotal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "moneda": {
+            "type": "string",
+            "minLength": 1
+          },
+          "causasSuspension": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "casosPorConciliar": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "escenario",
+          "versionMotor",
+          "estado",
+          "minuto",
+          "colas",
+          "historial",
+          "avisos"
+        ],
+        "additionalProperties": false
+      },
+      "Indicador": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unidad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entradas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "valor": {
+            "type": "number"
+          },
+          "motivoAusencia": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ejecucion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origen": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "nombre",
+          "unidad",
+          "formula",
+          "entradas"
+        ],
+        "additionalProperties": false
+      },
+      "Comparacion": {
+        "type": "object",
+        "properties": {
+          "ejecuciones": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2
+          },
+          "comparables": {
+            "type": "boolean"
+          },
+          "diferencias": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "indicadores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Indicador"
+            },
+            "minItems": 0
+          },
+          "faltantes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "recomendacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supuestos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "incumplimientos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "limitesEvidencia": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "ejecuciones",
+          "comparables",
+          "diferencias",
+          "indicadores",
+          "faltantes"
+        ],
+        "additionalProperties": false
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "actorSintetico": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ejecucion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minuto": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "propuestaId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "actorSintetico",
+          "rol",
+          "accion",
+          "version",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "Registro": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "aprobada",
+              "rechazada"
+            ]
+          },
+          "regla": {
+            "type": "string",
+            "minLength": 1
+          },
+          "versionAnterior": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fechaSimulada": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fecha del reloj simulado con zona horaria."
+          },
+          "secuencia": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Orden único del registro dentro del historial local."
+          }
+        },
+        "required": [
+          "id",
+          "decision",
+          "resultado",
+          "regla",
+          "fechaSimulada",
+          "secuencia"
+        ],
+        "additionalProperties": false
+      },
+      "Prioridad": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "tarea": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "criticidad": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Mayor valor primero."
+          },
+          "vencimientoMinuto": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minutos desde el inicio. En empate de criticidad vence primero el menor valor."
+          }
+        },
+        "required": [
+          "version",
+          "tarea",
+          "criticidad",
+          "vencimientoMinuto"
+        ]
+      }
+    }
+  }
+}

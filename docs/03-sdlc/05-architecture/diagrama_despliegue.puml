@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #355672
+skinparam ArrowFontColor #183653
+skinparam TitleFontColor #15304C
+skinparam TitleFontSize 21
+skinparam rectangleFontColor white
+skinparam rectangleBackgroundColor #183B5B
+skinparam rectangleBorderColor #15304C
+skinparam classBackgroundColor #183B5B
+skinparam classBorderColor #15304C
+skinparam classFontColor white
+skinparam classAttributeFontColor white
+skinparam classAttributeIconSize 0
+skinparam nodesep 75
+skinparam ranksep 75
+hide circle
+title FALLBACK   /   02    Despliegue aprobado del MVP
+rectangle "AWS Amplify Hosting\nSitio estático versionado" as Host #0C7168
+rectangle "Equipo del analista · navegador\nAplicación TypeScript compilada a JavaScript" as Web
+rectangle "Hilo principal\nInterfaz, coordinación y simulación\nRecomendaciones y gemelos digitales" as Main
+rectangle "Perfil y origen del sitio\nIndexedDB · persistencia local" as DB #0C7168
+rectangle "Archivos locales\nIntercambio manual de modelos" as File #0C7168
+Host --> Web : HTTPS · HTML, CSS y JavaScript
+Web --> Main : carga del módulo
+Main <--> DB : lectura y escritura local
+Main <--> File : importar y exportar
+
+@enduml

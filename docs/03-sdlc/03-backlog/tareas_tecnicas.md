@@ -1,0 +1,166 @@
+# Sprint 1 · Plan técnico
+
+El responsable individual asume el rol de Developer en T01–T08. Como Scrum Master revisa los impedimentos al finalizar T04 y como Product Owner valida la demostración de T08. La IA apoya código, pruebas y revisión. Las horas incluyen comprobación de cada tarea.
+
+| ID | Historia | Horas | Requiere | Trabajo y resultado verificable |
+|---|---|---:|---|---|
+| T01 | HU-01 | 1 | Inicio | Revisar la guía de Amplify y definir el contrato TypeScript de nodos, rutas y reintentos. Registrar la consulta y dos ejemplos sintéticos. |
+| T02 | HU-01 | 3 | T01 | Dibujar un flujo con excepción, destino y límite de reintentos. El editor entrega el modelo al validador. |
+| T03 | HU-01 | 2 | T01 | Detectar ramas sin destino y ciclos sin límite. Las pruebas identifican la rama defectuosa y aceptan el ciclo acotado. |
+| T04 | HU-01 | 1 | T02, T03 | Bloquear la ejecución inválida. Corregir la rama habilita el botón sin recargar. |
+| T05 | HU-04 | 2 | T04 | Implementar el adaptador local del motor. Una hora a 80 facturas por hora deja 80 validadas y 20 pendientes de 100. |
+| T06 | HU-04 | 1 | T05 | Omitir la estimación sin tasa ni duración. Mostrar la etapa afectada sin inventar capacidad cero. |
+| T07 | HU-04 | 2 | T05, T06 | Conectar el editor al motor y mostrar saldos por etapa. Verificar que entradas más saldo inicial igualen salidas más saldo final. |
+| T08 | HU-04 | 2 | T07 | Repetir los cuatro casos desde un inicio limpio, documentar resultados y demostrar el flujo completo al Product Owner. |
+
+La primera jornada cubre T01–T04 y la segunda T05–T08. Cada jornada suma siete horas más una de margen. La reserva no se utiliza para añadir historias.
+
+## Preparación de M5-I · 1 de enero de 2027
+
+[Stack y ejercicio aprobados](../05-architecture/stack_mvp.md). La adaptación conserva el alcance del [sprint](sprint1_planning.md). Los controles [L2](../09-testing/controles_l2.md) y la [DoR](../../../AGENTS.md) aplican antes de integrar y antes de iniciar cada tarea, respectivamente.
+
+### T01 · Contrato comprobado localmente, pendiente de revisión L2
+
+| Elementos de la DoR | Evidencia |
+|---|---|
+| Identificador, origen y valor | T01, HU-01, RF-01-AC-1 y RF-01-AC-2. Detectar rutas incompletas antes de obtener resultados engañosos. |
+| Alcance y dependencias | Primera tarea. Definir el contrato del editor y la conversión al modelo de dominio. Sin predecesoras. |
+| Entradas y salidas | Nodos y rutas editables de una validación de facturas. Producir tipos TypeScript, dos ejemplos sintéticos y evidencia de consulta de la guía de Amplify. |
+| Reglas y restricciones | El borrador permite una rama incompleta. El modelo ejecutable exige destino existente, condición y ciclos acotados. maxReintentos es un entero no negativo según [OpenAPI 0.3.0](../06-design/openapi.yaml). Mantener tipos independientes de React Flow. Sin pagos reales. |
+| Criterios y casos de prueba | A. Validación con salida a fin y excepción que retorna a validación con dos reintentos. B. Mismo flujo sin destino de excepción. El contrato debe representar ambos borradores y excluir la ruta incompleta del tipo ejecutable. T03 comprobará las referencias y ciclos en ejecución. |
+| Terminación | Compilación de tipos y ejemplos verificada, referencias a la guía y a los dos criterios registradas. |
+
+### Dependencias por resolver
+
+T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espera el editor y el validador. T05 a T08 conservan las dependencias de la tabla. Revisar la DoR de cada tarea cuando sus entradas estén disponibles. La persistencia ampliada y la selección del modelo de IA quedan fuera de esta demostración.
+
+## Evidencia T01 · 1 de enero de 2027
+
+- [Contrato de flujo](../../../src/models/flujo.ts) y [ejemplos sintéticos](../../../tests/unit/flujo.types.ts). La proyección abarca los campos del primer sprint. No incluye datos de interfaz ni implementa la validación de T03.
+- Se consultó la guía de Amplify del Agent Toolkit descrita en [3.1](../3.1-entorno.md). Se conserva el destino estático Gen 3 sin backend remoto ni credenciales en el navegador. Al ejecutar `node scripts/verify-amplify.mjs` coincidieron los 99 archivos y se detectó AWS CLI 2.44.8. La ayuda local avisó que no encontró cat. No se verificó acceso remoto ni se desplegó.
+- Node 24.22.1 y TypeScript 5.9.3. Desde la raíz reproducir con `npm ci --ignore-scripts` y `npm run typecheck`. Instalación limpia desde caché y compilación estricta completadas sin errores. npm avisó de una opción de entorno http-proxy desconocida.
+- RF-01-AC-1 y RF-01-AC-2. Se esperaba y se observó que ambos borradores son representables y solo el primero satisface la forma completa. Al desactivar en memoria las cuatro directivas de error esperado, se observaron cuatro diagnósticos TS2322. Se rechazaron la forma incompleta, su envío al motor, el flujo completo sin validar y un límite textual.
+- Pendientes para T03 y T04 las pruebas funcionales de destinos existentes, límites enteros no negativos, ciclos y bloqueo del botón. Las comprobaciones de tipos no acreditan cobertura funcional ni autorización para integrar.
+
+### T02 · DoR verificada antes de construir
+
+- T02, HU-01, RF-01-AC-1 y RF-01-AC-2. Permitir al analista corregir el recorrido de las facturas antes de simular. Contrato T01 disponible en 9b62d30.
+- Entrada de nodos, posiciones, condiciones, destinos y límites. Salida Borrador sin coordenadas ni referencias de React Flow, entregado mediante ValidarFlujo. Conservar las conexiones incompletas al retirar su destino.
+- React y TypeScript en el navegador, datos sintéticos en memoria. No simular aprobación. El validador de negocio corresponde a T03 y el bloqueo a T04.
+- Aceptar una salida y una excepción con dos reintentos, editar el límite, desconectar y reconectar el destino sin recarga. Terminar al comprobar edición en navegador, entrega a una función de prueba y compilación estricta.
+
+### T02 · Evidencia local y revisión pendiente
+
+[Editor](../../../src/components/Editor.tsx) · [Conversión](../../../src/components/grafo.ts) · [Pruebas](../../../tests/editor.spec.mjs) · [Captura en Edge](../07-ux-ui/editor-t02.png)
+
+- Desde la raíz, usar npm ci, npm run build y npm run test:editor con Microsoft Edge instalado. Para editar, npm run dev. Los cambios del borrador se pierden al recargar.
+- Compilación correcta y dos pruebas de navegador aprobadas. RF-01-AC-1 y RF-01-AC-2 quedan parcialmente cubiertos. Se observaron dos reintentos, cambio a tres, destino ausente y reconexión. Al eliminar la tarea, se conservaron las ramas entrantes sin destino. El doble de ValidarFlujo recibió el borrador sin posiciones. La aplicación normal espera el validador de T03.
+- La segunda prueba creó una quinta tarea, conectó por arrastre, comprobó el destino en el JSON y verificó ausencia de desbordamiento horizontal a 390 px.
+- Vite 8 sustituyó a Vite 7 porque la preparación de dependencias de desarrollo falló con permisos restringidos. Se conserva TypeScript estricto en el producto. Se omite la comprobación interna de declaraciones de bibliotecas mediante skipLibCheck por incompatibilidades de React Flow con exactOptionalPropertyTypes.
+- No hay integración, despliegue ni aceptación de la historia. Quedan pendientes los controles L2.
+
+### T03 · DoR verificada antes de construir
+
+- T03, HU-01, RF-01-AC-1 y RF-01-AC-2. Evitar simular ramas incompletas o ciclos sin límite. T01 disponible en 9b62d30 y editor de prueba en c53dc83.
+- Entrada Borrador, salida ResultadoValidacion con flujo comprobado o problemas por tarea y ruta. TypeScript local sin dependencias de la interfaz ni llamadas externas.
+- Comprobar identidad, condiciones, destinos existentes y límites enteros no negativos. Aceptar la excepción acotada con salida y rechazar la rama sin destino, un ciclo sin límite y un ciclo sin límite coexistente con uno acotado.
+- Terminar con pruebas unitarias, compilación estricta del producto y diagnóstico visible en Edge. Los controles de ejecución corresponden a T04.
+### T03 · Evidencia local y revisión pendiente
+
+[Validador](../../../src/models/validarFlujo.ts) · [Pruebas unitarias](../../../tests/unit/validarFlujo.test.ts) · [Recorrido del editor](../../../tests/editor.spec.mjs)
+
+- RF-01-AC-1 y RF-01-AC-2. La ruta Corregir con dos reintentos y salida se aceptó. Sin destino se identificó Validar factura, ruta 2. Al reconectar y retirar el límite se detectó el ciclo. Volver a dos reintentos produjo un flujo válido sin recargar.
+- Se consideran finales las tareas sin rutas. Cero desactiva la ruta de reintento. Se exige que cada tarea pueda alcanzar un final. Se analiza el grafo sin arcos limitados para detectar ciclos que eludan los contadores. El motor deberá respetar esos límites por caso sin reiniciarlos en cada visita.
+- npm run test:t03 pasó 14 pruebas, incluida una cadena de 12 000 etapas y un ciclo sin límite junto a otro limitado. Cobertura V8 exclusiva del validador de 54/54 líneas y 41/41 ramas. npm run test:editor pasó tres pruebas en Edge. npm run build completó la comprobación TypeScript y la construcción.
+- La comprobación corresponde a las rutas de un borrador tipado. No valida archivos externos ni certifica la autorización de pagos. T04 debe impedir el inicio de una simulación inválida. Integración y despliegue pendientes de controles L2.
+
+### T04 · DoR verificada antes de construir
+
+- HU-01, RF-01-AC-1 y RF-01-AC-2. Evitar iniciar una corrida a partir de rutas incompletas o resultados de validación obsoletos. T02 y T03 disponibles en c53dc83 y 170a3ec.
+- Entrada Borrador actual del editor. Salida FlujoEjecutable solo tras validar. Debe mostrarse el motivo con tarea y ruta cuando se bloquea. Datos sintéticos en memoria. El cálculo queda para T05.
+- Comprobar flujo inicial, retirar destino, corregirlo, retirar límite, restaurarlo y rechazar un intento de inicio inválido incluso al omitir la barrera visual. Terminar con pruebas en Edge sin recarga, pruebas unitarias y compilación.
+
+### T04 · Hito de revisión humana de HU-01
+
+[Captura del bloqueo](../07-ux-ui/bloqueo-t04.png) · [Control previo](../../../src/models/prepararSimulacion.ts) · [Prueba unitaria](../../../tests/unit/prepararSimulacion.test.ts) · [Recorrido en Edge](../../../tests/editor.spec.mjs)
+
+- RF-01-AC-1. Al preparar el ejemplo de cuatro tareas con la excepción limitada a dos reintentos, se confirmó la preparación sin efectuar cálculos. La entrega vuelve a validar el borrador actual.
+- RF-01-AC-2. En Validar factura, quitar el destino de la ruta 2 bloqueó el botón y señaló la rama. Seleccionar Corregir datos lo habilitó. Quitar el límite bloqueó el ciclo y restablecer dos reintentos permitió preparar otra vez sin recargar. Al eliminar la tarea se volvió a bloquear. El intento directo con borrador incompleto no llamó al receptor.
+- npm test -- --coverage --coverage.include=src/models/*.ts pasó 15 pruebas. V8 midió 57/57 líneas y 43/43 ramas en modelos. npm run test:editor pasó cuatro recorridos en Edge. npm run build terminó correctamente.
+- Revisión de impedimentos. Sin bloqueo técnico identificado para diseñar T05. Pendientes la cobertura global y los análisis de seguridad L2 antes de integrar. El motor deberá conectarse al control previo. Repetir la prueba con el motor real en T07.
+
+### Revisión funcional T04 aprobada · 1 de enero de 2027
+
+El Product Owner confirmó en la versión b01add9 la representación gráfica, la configuración de actividades, la claridad del mensaje ante una ruta sin destino y la recuperación sin recargar. Al restablecer Corregir datos en la ruta 2 se habilitó Preparar simulación y apareció Flujo preparado para las cuatro tareas.
+
+La aceptación cubre el editor y su control previo. El cálculo de saldos sigue pendiente. Este hito no autoriza integrar ni desplegar.
+
+### T05 · Preparación de HU-04
+
+- T05, RF-02-AC-1. Medir el atraso de una etapa manual sin bloqueos. T04 revisada. Entrada mediante el flujo validado, con lote, tasa y horizonte explícitos. Salida con identificador de etapa y cantidades validadas y pendientes.
+- Adaptador local asíncrono en TypeScript, sin reloj real ni servicios externos. Con saldo inicial cero, las validadas más las pendientes deben igualar las entradas. No procesar más facturas de las recibidas.
+- Pruebas a una hora con 100 facturas. A 80 por hora esperar 80 validadas y 20 pendientes. A 120 esperar 100 y 0. Con tasa explícita cero esperar 0 y 100. La tasa ausente se trata en T06.
+- Terminar con compilación, pruebas del adaptador y comparación con los resultados manuales. La conexión al editor corresponde a T07.
+### T05 · Motor local de una etapa, comprobado en la rama de trabajo
+
+[Adaptador](../../../src/simulation/etapa.ts) · [Pruebas](../../../tests/unit/etapa.test.ts) · HU-04 · RF-02-AC-1
+
+El lote llega completo al inicio. Para la tarea manual del flujo validado, las salidas son el mínimo entre el lote y la parte entera de la tasa por hora multiplicada por los minutos y dividida entre 60. Se cuentan solo facturas completas. Saldo inicial cero, sin llegadas posteriores ni bloqueos.
+
+| Facturas | Tasa por hora | Minutos | Salidas y pendientes esperadas | Observadas |
+|---:|---:|---:|---|---|
+| 100 | 80 | 60 | 80 y 20 | 80 y 20 |
+| 100 | 120 | 60 | 100 y 0 | 100 y 0 |
+| 100 | 0 | 60 | 0 y 100 | 0 y 100 |
+| 100 | 81 | 30 | 40 y 60 | 40 y 60 |
+
+npm run build pasó. Con npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasaron 37 pruebas, incluidas 22 de T05. V8 registró 23/23 líneas y 22/22 ramas del adaptador. Comprobación adicional local de 4235 combinaciones con tasas 0, 1, 17, 60, 80, 120 y 500, lotes 0, 1, 40, 100 y 500 y cortes enteros de 0 a 120 minutos. Todas conservaron el saldo y coincidieron con la fórmula.
+
+Sin tasa se devuelve la referencia sin saldo estimado. La duración equivalente se atenderá en T06. La conexión al editor se reserva para T07. Pendientes revisión L2 e integración.
+
+### T06 · DoR verificada antes de construir
+
+- HU-04, RF-02-AC-2. Evitar confundir ausencia de datos con capacidad nula. Adaptador T05 disponible en 341dd0b.
+- Entrada de una etapa manual validada con tasa opcional y duración opcional en minutos por factura. Usar la tasa explícita, incluso cero. Si falta, calcular con duración positiva. Sin ambas, devolver la etapa y el motivo sin saldos. Trabajar localmente, sin alterar el flujo.
+- Casos a 60 minutos con 100 facturas. Con 0.75 minutos por factura se esperan 80 procesadas y 20 pendientes. Con tasa explícita cero se esperan 0 y 100. Ante datos faltantes identificar la etapa y omitir cifras. Pruebas unitarias y compilación para terminar. Presentación en el editor reservada a T07.
+### T06 · Evidencia local de HU-04, RF-02-AC-2
+
+[Motor](../../../src/simulation/etapa.ts) · [Pruebas](../../../tests/unit/etapa.test.ts)
+
+Se interpreta minutos como duración por factura en una etapa manual secuencial. Se prioriza la tasa explícita, incluso cero. En su ausencia, dividir el corte entre la duración y contar solo unidades completas hasta agotar el lote. La tasa equivalente se comunica como referencia sin usarla redondeada para calcular.
+
+| Entrada para 100 facturas en 60 minutos | Resultado manual y observado |
+|---|---|
+| Sin tasa, 0.75 minutos por factura | 80 validadas y 20 pendientes |
+| Sin tasa, 7 minutos por factura | 8 validadas y 92 pendientes |
+| Tasa cero y 0.75 minutos por factura | 0 validadas y 100 pendientes |
+| Sin tasa ni duración | validar, faltaTasa, sin cifras de saldo |
+| Sin tasa y duración cero | validar, duracionCero, sin cifras de saldo |
+
+npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasó 50 pruebas, 13 nuevas. Cobertura V8 solo de etapa.ts, 33/33 líneas y 31/31 ramas. npm run build pasó. T07 deberá presentar la etapa y el motivo en lenguaje natural sin convertir saldos ausentes en cero. Integración y despliegue pendientes de controles L2.
+
+### T07 · DoR verificada antes de construir
+
+- HU-04, RF-02-AC-1 y RF-02-AC-2, RNF-04. Verificar capacidad y detectar datos faltantes desde el editor. Disponibles control T04 y motor T05-T06.
+- Entrada de flujo preparado, lote por etapa manual, tasa o duración y corte. Mostrar saldos por etapa y diagnóstico sin cifras ficticias. El usuario define las entradas de cada etapa de manera independiente. No inferir el reparto de facturas entre rutas.
+- Solo datos sintéticos locales. A 60 minutos verificar 100 = 80 + 20, capacidad cero, duración equivalente y ausencia de parámetros. Rechazar un saldo inconsistente. Terminar con compilación, pruebas unitarias y recorrido en Edge.
+
+### T07 · Evidencia local
+
+[Simulación en Edge](../07-ux-ui/simulacion-t07.png). A 60 minutos, Validar factura procesó 80 de 100 y dejó 20 pendientes. La tasa cero prevalece sobre la duración. Sin tasa ni duración válida se identifica la etapa sin inventar saldos. El motor rechaza balances inconsistentes.
+
+Pasaron 59 pruebas unitarias y 5 en Edge. Cobertura V8 de etapa.ts y lotes.ts de 43/43 líneas y 48/48 ramas. Compilación correcta. Los lotes son independientes y los parámetros se conservan en memoria durante la sesión del editor. Quedan T08, demostración desde inicio limpio y control L2.
+
+### T08 · [Demostración desde copia limpia](../09-testing/t08-demostracion.md)
+
+Cuatro criterios comprobados. Pendientes la revisión del Product Owner y los controles L2. Sin cambios de código.
+
+### T08 · Revisión funcional y preparación de correcciones L2
+
+El 1 de enero de 2027 Iván Plata, Product Owner, aprobó funcionalmente HU-01 y HU-04 sobre 1517aed con [evidencia](../09-testing/t08-demostracion.md) en 148bf05. Condicionó el cierre a L2. Integración y despliegue siguen sin autorización.
+
+DoR revisada para T08-L2. RF-01 y RF-02, cuatro criterios y entradas de la demostración T08. T07 y demostración disponibles. Reducir riesgo de regresión mediante pruebas de interfaz con datos sintéticos locales. Conservar bloqueo de ruta, recuperación, balance 80/20 y diagnóstico sin estimación. Sin modificar reglas del producto. Medir todo src, exigir líneas ≥80 % y ramas ≥75 %, repetir compilación y pruebas, registrar seguridad y pendientes según los controles L2.
+
+### T08-L2 · DoR de CR-01 y CR-02
+
+RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disponible. Evitar validar fragmentos aislados y atribuir saldos a otra tarea. Con datos sintéticos, bloquear componentes separados, permitir una tarea única y reactivar al conectar. Sin inicio explícito, comprobar conectividad sin dirección entre rutas habilitadas y conservar la validación de salida dirigida. Usar el componente mayor como referencia del diagnóstico. Conservar nombres repetidos y distinguirlos con el ID estable en editor, diagnóstico, parámetros y resultados. Esperar 80/20 para validar y sin estimación para su homónima. Terminar con regresiones, compilación, controles L2 y evidencia en la rama del PR 25. Sin integración ni despliegue.

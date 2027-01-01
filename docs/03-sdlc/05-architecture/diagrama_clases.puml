@@ -1,0 +1,132 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #355672
+skinparam ArrowFontColor #183653
+skinparam TitleFontColor #15304C
+skinparam TitleFontSize 21
+skinparam rectangleFontColor white
+skinparam rectangleBackgroundColor #183B5B
+skinparam rectangleBorderColor #15304C
+skinparam classBackgroundColor #183B5B
+skinparam classBorderColor #15304C
+skinparam classFontColor white
+skinparam classAttributeFontColor white
+skinparam classAttributeIconSize 0
+skinparam nodesep 75
+skinparam ranksep 75
+hide circle
+title FALLBACK   /   03    Modelo de dominio propuesto
+class Proceso {
+  id
+  hitoDeCumplimiento
+}
+class VersionProceso {
+  id
+  tipo AS_IS o TO_BE
+  versionOrigen
+}
+class Tarea {
+  id
+  tasaOpcional
+  duracionOpcional
+}
+class Ruta {
+  condicion
+  maxReintentos
+}
+class Escenario {
+  prioridadesOrdenadas (version, tarea, criticidad, vencimientoMinuto)
+  id
+  semilla
+  estrategia
+}
+class Ejecucion {
+  id
+  relojSimulado
+  versionMotor
+  ordenEventos
+  estado
+}
+class Evento {
+  version
+  tarea
+  instante
+  tipo
+  secuencia
+}
+class Cola {
+  version
+  tarea
+  saldoInicial
+  entradas
+  salidas
+}
+class Recurso {
+  id
+  tipo
+  capacidad
+  habilidades
+}
+class Asignacion {
+  recursoId
+  version
+  tarea
+  turno
+  capacidadReservada
+}
+class Recomendacion #63448B {
+  version
+  tarea
+  alternativa
+  justificacion
+  revisionHumana
+  estadoRevision
+}
+class GemeloOperacional #0C7168 {
+  pendientes
+  plazos
+  dependencias
+}
+class GemeloHumano #0C7168 {
+  disponibilidadPorTurno
+  capacidadPorTarea
+  nivelDePractica
+}
+class Decision {
+  fechaSimulada
+  secuencia
+  idEjecutorSintetico
+  idAutorizadorSintetico
+  rolEjecutor
+  rolAutorizador
+  resultado
+  motivo
+}
+class Comparacion {
+  costo
+  viabilidad
+  recomendacion
+}
+Proceso "1" *-- "1..*" VersionProceso
+VersionProceso "1" *-- "1..*" Tarea
+Tarea "1" *-- "0..*" Ruta
+Ruta "0..*" --> "0..1" Tarea
+Escenario "0..*" --> "1..*" VersionProceso : usa
+Escenario "1" *-- "0..*" Ejecucion
+Ejecucion "1" *-- "0..*" Evento
+Ejecucion "1" *-- "1" GemeloOperacional
+Ejecucion "1" *-- "1" GemeloHumano
+GemeloOperacional "1" *-- "0..*" Cola
+Tarea "1" *-- "0..*" Recomendacion
+Cola "0..*" --> "1" Tarea
+Escenario "1" *-- "0..*" Asignacion
+Asignacion "0..*" --> "1" Recurso
+Asignacion "0..*" --> "1" Tarea
+Evento "1" *-- "0..*" Decision
+Comparacion "0..*" --> "2..*" Ejecucion
+
+@enduml

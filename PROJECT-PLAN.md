@@ -57,16 +57,22 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [x] 3.3 Usar como base de modelado la [clasificación de requisitos y reglas](docs/03-sdlc/01-requirements/requisitos.md).
 - [x] 3.4 Definir [42 criterios de aceptación originales](docs/03-sdlc/01-requirements/SRS_final.md#31-requerimientos-funcionales-y-criterios-propuestos).
 - [x] M2-R · Reflexión individual realizada el 31 de diciembre de 2026.
-- [ ] Revisar la [CR-002](docs/03-sdlc/01-requirements/CR-002.md) y los 12 criterios adicionales del [SRS v1.2](docs/03-sdlc/01-requirements/SRS_final.md).
-- [ ] 3.5 Priorizar épicas e historias en el backlog.
+- [x] Revisar la [CR-002](docs/03-sdlc/01-requirements/CR-002.md) y los 12 criterios adicionales del [SRS v1.2](docs/03-sdlc/01-requirements/SRS_final.md).
+- [x] 3.5 Priorizar épicas e historias en el backlog.
   - [x] M3-L · Registrar las [responsabilidades aprobadas](docs/03-sdlc/03-backlog/responsabilidades.md).
   - [x] M3-A.0 · Conservar el [SRS de planificación](docs/03-sdlc/03-backlog/SRS_equipo.md) y documentar la [consolidación individual](docs/03-sdlc/03-backlog/diferencias_SRS.md).
   - [x] M3-A.1 · Preparar el [backlog](docs/03-sdlc/03-backlog/backlog_completo.md) y justificar el [desglose](docs/03-sdlc/03-backlog/ajustes_backlog.md).
-  - [ ] Revisar historias, puntos y prioridades con el Product Owner.
-  - [ ] Organizar el tablero, comparar el orden de negocio y registrar la reflexión.
+  - [x] Aprobar 24 historias y 124 puntos. Preparar las [fichas locales](docs/03-sdlc/03-backlog/issues_github.json).
+  - [x] M3-A.2 — Vincular 24 historias al [tablero](https://github.com/users/iplatamx/projects/4) y guardar la [captura](docs/03-sdlc/03-backlog/backlog_screenshot.png).
+  - [x] M3-A.3 — Confirmar la [secuencia comparada](docs/03-sdlc/03-backlog/priorizacion_comparada.md).
+  - [x] M3-A.4 — Registrar la [reflexión del Product Owner](docs/03-sdlc/03-backlog/reflexion.md) sobre IA y calidad del SRS.
+- [x] M3-B — Aprobados el [Sprint 1](docs/03-sdlc/03-backlog/sprint1_planning.md), las [ocho tareas](docs/03-sdlc/03-backlog/tareas_tecnicas.md) registradas en el README del [tablero](https://github.com/users/iplatamx/projects/4) y la [definición de terminado](docs/03-sdlc/03-backlog/definition_of_done.md).
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
-- [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR).
-- [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
+  - [x] [Matriz inicial](docs/03-sdlc/04-traceability/matriz.md) de requisitos, historias y pruebas previstas. Código y ejecución pendientes.
+- [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md). [Revisión tecnológica del MVP](docs/03-sdlc/05-architecture/stack_mvp.md) y adaptación M5-I aprobadas el 1 de enero de 2027.
+  - [x] M4-A — [Arquitectura y modelo de dominio aprobados](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
+  - [x] M4-B — [Contrato de referencia](docs/03-sdlc/06-design/openapi.yaml), [revisión](docs/03-sdlc/06-design/revision_rest.md) y [trazabilidad](docs/03-sdlc/06-design/decisiones_y_trazabilidad.md). [Transformación](docs/03-sdlc/06-design/imagenes/secuencia_flujo1.png) y [recuperación](docs/03-sdlc/06-design/imagenes/secuencia_flujo2.png). 54 criterios vinculados con 12 operaciones. Contrato validado en Swagger Editor y Swagger Parser. Actividad aprobada el 31 de diciembre de 2026.
+- [ ] 3.8 Diseñar interfaces, datos y diagramas UML. [Persistencia local](docs/03-sdlc/06-design/persistencia_local.md) aprobada en M5-L. Contrato 0.3.0 validado. Diseño físico pendiente.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
 - [ ] 3.11 Registrar el uso de Amplify Skill desde la primera construcción según [3.1](docs/03-sdlc/3.1-entorno.md). Implementar [editor visual y recomendaciones automáticas](docs/03-sdlc/procesos.md) sobre los [dos gemelos](docs/03-sdlc/gemelos.md). Probar operación normal, picos, fallas, mejoras y reversión.

@@ -1,0 +1,67 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam titleFontColor #17365D
+skinparam titleFontSize 21
+skinparam sequence {
+ ParticipantBackgroundColor #17365D
+ ParticipantBorderColor #17365D
+ ParticipantFontColor white
+ LifeLineBorderColor #8195A9
+ ArrowColor #126B67
+ ArrowFontColor #17365D
+ GroupBackgroundColor #E7F1F4
+ GroupHeaderFontColor #17365D
+ GroupFontColor #17365D
+}
+skinparam maxMessageSize 290
+participant "Analista · navegador" as U
+participant "Interfaz web" as F
+participant "API local · TypeScript" as A #086961
+participant "IndexedDB" as D
+autonumber
+title FALLBACK   /   01    Transformación digital
+== Referencia AS-IS ==
+U -> F : Modelar tareas, rutas y controles
+F -> A : POST /procesos · Proceso AS_IS
+A -> D : Conservar versión original V1
+A --> F : 201 · Proceso V1
+F -> A : POST /escenarios · Escenario S1 con V1
+A -> D : Guardar demanda, turnos y semilla
+A --> F : 201 · Escenario S1
+F -> A : POST /ejecuciones · S1, inicio continuo
+A -> D : Guardar línea base R1
+A --> F : 201 · Ejecucion R1
+== Propuesta y control humano ==
+F -> A : POST /recomendaciones · versión V1 y tarea
+A --> F : 201 · Lista de alternativas y límites
+F --> U : Mostrar justificación y revisión requerida
+U -> F : Decidir con perfil sintético y motivo
+F -> A : POST /decisiones · Decision sobre V1 y propuesta P1
+A -> D : Registrar resultado y regla aplicada
+A --> F : 201 · Registro D1 de la decisión
+alt Rechazada
+ F --> U : Mostrar motivo y conservar V1
+else Aprobada
+ F -> A : POST /procesos · TO_BE de V1, IA, propuesta P1, decisionId D1
+ A -> D : Verificar aprobación humana de P1 sobre V1
+ alt Aprobación inválida, rama inválida o autorización delegada
+  A --> F : 422 · Error con motivo y regla
+  F --> U : Corregir antes de ejecutar
+ else Variante válida
+  A -> D : Guardar V2 sin sustituir V1
+  A --> F : 201 · Proceso V2
+  F -> A : POST /escenarios · S2 con V2, carga equivalente
+  A -> D : Conservar S2 sin perturbaciones
+  A --> F : 201 · Escenario S2
+  F -> A : POST /ejecuciones · S2, inicio continuo
+  A -> D : Guardar referencia normal TO-BE R2
+  A --> F : 201 · Ejecucion R2
+  F -> A : POST /comparaciones · R1 y R2 finalizadas
+  A --> F : 201 · Comparacion con diferencias
+  F --> U : Mostrar impacto solo si son comparables
+ end
+end
+@enduml

@@ -1,0 +1,494 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  color: #172f46;
+  --line: #dbe3ea;
+  --teal: #00796e;
+}
+header,
+.barra,
+.fila,
+small,
+button,
+.leyenda,
+.leyenda span,
+.limite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  background: #102942;
+  color: white;
+  padding: 0 28px;
+  height: 58px;
+}
+header svg {
+  color: #65e7cb;
+}
+header b {
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+header span {
+  border-left: 1px solid #ffffff40;
+  padding-left: 20px;
+  margin-left: 12px;
+  color: #ccdae7;
+}
+header small {
+  margin-left: auto;
+  color: #adf2e5;
+  background: #19434f;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.barra {
+  padding: 0 28px;
+  height: 92px;
+  border-bottom: 1px solid var(--line);
+}
+.barra > div {
+  margin-right: auto;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+h2 {
+  font-size: 19px;
+}
+h3 {
+  font-size: 16px;
+}
+small {
+  font-size: 13px;
+  color: #5b7184;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cdd8e1;
+  border-radius: 8px;
+  padding: 9px 11px;
+  min-width: 0;
+}
+button {
+  font-weight: 600;
+  cursor: pointer;
+  justify-content: center;
+  padding: 10px 15px;
+}
+button svg,
+aside svg {
+  width: 17px;
+  height: 17px;
+}
+button:hover {
+  background: #eff9f7;
+  color: #00685e;
+}
+.primario {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.primario:hover {
+  background: #005c53;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #0e9485;
+  outline-offset: 2px;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 334px;
+  height: calc(100dvh - 150px);
+}
+section {
+  min-width: 0;
+  position: relative;
+  background: #f4f8fb;
+}
+.leyenda {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  gap: 18px;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 9px;
+  box-shadow: 0 2px 9px #10294210;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  pointer-events: none;
+}
+.leyenda span + span {
+  border-left: 1px solid var(--line);
+  padding-left: 15px;
+}
+.leyenda i {
+  width: 18px;
+  border-top: 2px dashed #bb5b15;
+}
+.tarjeta {
+  width: 220px;
+  background: white;
+  border: 1px solid #bacbd9;
+  box-shadow: 0 4px 10px #16456510;
+  border-radius: 13px;
+  padding: 17px;
+  font-size: 16px;
+}
+.tarjeta.activa {
+  border-color: var(--teal);
+  box-shadow:
+    0 0 0 2px var(--teal),
+    0 0 0 7px #009e8612;
+}
+.tarjeta strong {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tarjeta small {
+  margin-top: 14px;
+  border-top: 1px solid #e8edf1;
+  padding-top: 10px;
+}
+.tarjeta b {
+  color: #ad4710;
+  margin-left: auto;
+}
+.icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: #2863ac;
+  background: #e7f0ff;
+}
+.validar .icono {
+  background: #daf6ef;
+  color: var(--teal);
+}
+.corregir .icono {
+  background: #fff0dc;
+  color: #b35911;
+}
+.autorizar .icono {
+  background: #eeeafd;
+  color: #6650ba;
+}
+.tarjeta .react-flow__handle {
+  background: #fff;
+  border: 2px solid #59788b;
+  width: 10px;
+  height: 10px;
+}
+.tarjeta .source {
+  background: #00796e;
+  border-color: #00796e;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding: 21px;
+  overflow: auto;
+}
+.fila .solo,
+.subtitulo span {
+  margin-left: auto;
+}
+.solo {
+  padding: 6px;
+  border: 0;
+  color: #607487;
+  background: transparent;
+}
+.subtitulo {
+  margin: 22px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.subtitulo span {
+  background: #edf2f6;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #405972;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  color: #18344c;
+  font-weight: 400;
+  font-size: 14px;
+}
+fieldset {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 11px 14px 14px;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  border-radius: 11px;
+}
+fieldset label {
+  margin-top: 7px;
+}
+.limite input {
+  width: 68px;
+  margin: 0 0 0 auto;
+}
+.limite {
+  margin-top: 12px;
+}
+.anadir {
+  width: 100%;
+  border-style: dashed;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+dialog {
+  width: min(540px, 94vw);
+  border: none;
+  border-radius: 14px;
+  color: inherit;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #10294277;
+}
+pre {
+  max-height: 60vh;
+  overflow: auto;
+  color: #b9efe8;
+  background: #102942;
+  padding: 18px;
+  border-radius: 9px;
+}
+@media (max-width: 800px) {
+  main {
+    display: block;
+    height: auto;
+  }
+  section {
+    height: 51vh;
+    min-height: 340px;
+  }
+  aside {
+    border-top: 1px solid var(--line);
+  }
+  header span {
+    display: none;
+  }
+  .barra {
+    height: auto;
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+  .barra > div {
+    width: 100%;
+  }
+  .leyenda {
+    top: 8px;
+    left: 8px;
+    gap: 8px;
+  }
+  header {
+    padding: 0 14px;
+  }
+}
+aside output:not(:empty) {
+  display: block;
+  margin-top: 12px;
+  padding: 12px;
+  line-height: 1.5;
+  background: #eff4fa;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+button.primario:disabled {
+  background: #e5eaf0;
+  color: #52667a;
+  border-color: #d4dde6;
+  cursor: not-allowed;
+}
+#estado-flujo {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  line-height: 1.45;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.listo {
+  background: #def6ee;
+  color: #005d50;
+}
+.bloqueado {
+  background: #fff1de;
+  color: #873b0b;
+}
+.bloqueado strong {
+  display: block;
+  margin-bottom: 4px;
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  .barra {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .barra button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}
+dialog.simulacion {
+  width: min(720px, 95vw);
+  max-height: 92dvh;
+  padding: 24px;
+}
+.simulacion p {
+  line-height: 1.5;
+  color: #465d70;
+}
+.simulacion fieldset {
+  margin: 16px 0;
+  padding: 16px;
+}
+.simulacion .corte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.corte input {
+  width: 95px;
+  margin: 0;
+}
+.simulacion .sello {
+  border-radius: 14px;
+  background: #dcf6ee;
+  color: #04685b;
+  padding: 4px 12px;
+}
+.parametros {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+.parametros strong,
+.simulacion h3 {
+  overflow-wrap: anywhere;
+}
+.parametros input {
+  margin: 0;
+}
+.simulacion fieldset p,
+.titulos {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.titulos {
+  color: #415972;
+  font-weight: 600;
+}
+.simulacion .acciones {
+  justify-content: space-between;
+}
+.simulacion article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.simulacion article span {
+  margin-left: auto;
+  color: #465d70;
+}
+.simulacion dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.simulacion dl div {
+  padding: 12px;
+  background: #edf3f9;
+  border-radius: 10px;
+}
+.simulacion dl div:nth-child(2) {
+  color: #006355;
+  background: #def6ee;
+}
+.simulacion dl div:last-child {
+  background: #fff3e3;
+  color: #87400b;
+}
+.simulacion dd {
+  font-weight: bold;
+  font-size: 25px;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.simulacion summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+}
+.simulacion .bloqueado {
+  padding: 10px;
+  color: #873b0b;
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  dialog.simulacion {
+    padding: 12px;
+  }
+  .simulacion fieldset {
+    padding: 8px;
+  }
+  .parametros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    font-size: 12px;
+  }
+  .parametros strong {
+    grid-column: 1/-1;
+  }
+  .titulos span:first-child {
+    display: none;
+  }
+  .simulacion dl div {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .simulacion button {
+    padding: 9px;
+  }
+}

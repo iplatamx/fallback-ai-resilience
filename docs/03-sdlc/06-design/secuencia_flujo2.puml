@@ -1,0 +1,68 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam titleFontColor #17365D
+skinparam titleFontSize 21
+skinparam sequence {
+ ParticipantBackgroundColor #17365D
+ ParticipantBorderColor #17365D
+ ParticipantFontColor white
+ LifeLineBorderColor #8195A9
+ ArrowColor #126B67
+ ArrowFontColor #17365D
+ GroupBackgroundColor #E7F1F4
+ GroupHeaderFontColor #17365D
+ GroupFontColor #17365D
+}
+skinparam maxMessageSize 290
+participant "Analista · navegador" as U
+participant "Interfaz web" as F
+participant "API local · TypeScript" as A #086961
+participant "IndexedDB" as D
+autonumber
+title FALLBACK   /   02    Resiliencia del proceso transformado
+== Preparación ==
+U -> F : Elegir el TO-BE y su ejecución normal R2
+F -> A : GET /escenarios/{id} · S2
+A -> D : Leer versión, carga, recursos y semilla
+A --> F : 200 · Escenario S2
+F -> A : GET /procesos/{version} · V2
+A -> D : Recuperar modelo y controles
+A --> F : 200 · Proceso V2
+break La versión no es TO_BE
+ F --> U : Detener y solicitar la versión transformada
+end
+U -> F : Definir el intervalo de caída de IA
+== Mismo incidente, distintas estrategias ==
+loop Una vez por estrategia humana e híbrida
+ F -> A : POST /escenarios · contingencia de S2, ejecucionNormalId R2
+ A -> D : Verificar R2 finalizada, normal y misma versión TO_BE
+ break Referencia ausente o incompatible
+  A --> F : 422 · Referencia inválida
+  F --> U : Corregir referencia antes de simular
+ end
+ A -> D : Guardar eventos y asignaciones sin alterar S2
+ A --> F : 201 · Escenario de contingencia
+ F -> A : POST /ejecuciones · Escenario, inicio continuo
+ A -> A : Sincronizar colas y capacidades por turno
+ alt Hay una ruta autorizada y capacidad
+  A -> A : Reasignar sin duplicar recursos
+ else No hay ruta viable
+  A -> A : Suspender tareas afectadas y registrar motivo
+ end
+ A -> A : Separar restauración de IA y fin del atraso
+ A -> D : Guardar saldos, hitos y avisos
+ A --> F : 201 · Ejecucion con identificador
+end
+== Evaluación ==
+F -> A : POST /comparaciones · R2 y ambas corridas finalizadas
+A -> D : Leer resultados, costos y supuestos
+A --> F : 201 · Comparacion con indicadores y faltantes
+alt Evidencia insuficiente o carga incompatible
+ F --> U : Indicar límites y omitir recomendación
+else Evidencia comparable
+ F --> U : Comparar costos, pendientes y recuperación
+end
+@enduml

@@ -1,6 +1,6 @@
 # M3-A · Product Backlog de FALLBACK
 
-Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. La recuperación se ensaya sobre el TO-BE. E5 se aplica durante todo el ciclo y E6 reúne la evaluación final. Las prioridades individuales y la [secuencia técnica](priorizacion_comparada.md) son propuestas para revisión.
+Aprobado por el Product Owner · 31 de diciembre de 2026. La numeración agrupa las historias por épica y no indica orden de entrega. Los puntos expresan esfuerzo relativo, no horas ni capacidad comprometida. Las dependencias técnicas son propuestas. La recuperación se ensaya sobre el TO-BE. E5 se aplica durante todo el ciclo y E6 reúne la evaluación final. Las prioridades individuales y la [secuencia técnica](priorizacion_comparada.md) guían la preparación del tablero.
 
 [SRS de planificación](SRS_equipo.md) · [Decisiones de desglose](ajustes_backlog.md)
 
@@ -18,7 +18,7 @@ Borrador para revisión del Product Owner · 31 de diciembre de 2026. La numerac
 
 ### HU-01 · Validar el flujo
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como analista de procesos, quiero dibujar las rutas y sus excepciones para detectar caminos sin salida antes de ejecutar.
 
@@ -29,7 +29,7 @@ Como analista de procesos, quiero dibujar las rutas y sus excepciones para detec
 
 ### HU-02 · Supervisar decisiones
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como analista de procesos, quiero configurar roles incompatibles y revisiones humanas para evitar que una propuesta avance sin autorización.
 
@@ -40,7 +40,7 @@ Como analista de procesos, quiero configurar roles incompatibles y revisiones hu
 
 ### HU-03 · Conservar modelos
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como analista de procesos, quiero guardar modelos locales e intercambiarlos en JSON para recuperar un escenario sin perder su configuración.
 
@@ -54,7 +54,7 @@ Como analista de procesos, quiero guardar modelos locales e intercambiarlos en J
 
 ### HU-04 · Medir capacidad
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como analista de procesos, quiero ejecutar el lote de referencia por etapas para localizar los pendientes y los datos faltantes.
 
@@ -65,7 +65,7 @@ Como analista de procesos, quiero ejecutar el lote de referencia por etapas para
 
 ### HU-05 · Evaluar el corte
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como analista de procesos, quiero seleccionar el hito de cumplimiento para distinguir un envío puntual de una confirmación bancaria.
 
@@ -76,7 +76,7 @@ Como analista de procesos, quiero seleccionar el hito de cumplimiento para disti
 
 ### HU-06 · Controlar el tiempo
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como analista de procesos, quiero pausar, avanzar por evento, acelerar y reiniciar para reproducir una corrida con las mismas decisiones.
 
@@ -87,7 +87,7 @@ Como analista de procesos, quiero pausar, avanzar por evento, acelerar y reinici
 
 ### HU-19 · Fijar la línea base
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como analista de procesos, quiero conservar el resultado AS-IS para comparar mejoras con una referencia estable.
 
@@ -100,7 +100,7 @@ Como analista de procesos, quiero conservar el resultado AS-IS para comparar mej
 
 ### HU-07 · Evaluar mejoras
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero comparar reglas, captura digital, IA y agentes con el método actual para elegir una intervención explicable y autorizada.
 
@@ -111,7 +111,7 @@ Como responsable de transformación, quiero comparar reglas, captura digital, IA
 
 ### HU-20 · Generar el modelo TO-BE
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero aplicar una mejora a una copia del proceso para probarla sin alterar el original.
 
@@ -122,7 +122,7 @@ Como responsable de transformación, quiero aplicar una mejora a una copia del p
 
 ### HU-21 · Redistribuir el trabajo
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero asignar tareas a personas, sistemas o agentes para definir la capacidad y supervisión del TO-BE.
 
@@ -133,7 +133,7 @@ Como responsable de transformación, quiero asignar tareas a personas, sistemas 
 
 ### HU-22 · Simular el TO-BE sin fallas
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero ejecutar la variante en condiciones normales para aislar el efecto de la transformación.
 
@@ -146,7 +146,7 @@ Como responsable de transformación, quiero ejecutar la variante en condiciones 
 
 ### HU-10 · Simular interrupciones
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como supervisor de continuidad, quiero partir del TO-BE normal e inyectar un pico o una caída de IA para identificar dónde se acumula trabajo.
 
@@ -157,7 +157,7 @@ Como supervisor de continuidad, quiero partir del TO-BE normal e inyectar un pic
 
 ### HU-11 · Combinar plantillas
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como supervisor de continuidad, quiero editar y guardar combinaciones de las ocho plantillas para repetir una contingencia sin alterar su referencia.
 
@@ -168,7 +168,7 @@ Como supervisor de continuidad, quiero editar y guardar combinaciones de las och
 
 ### HU-12 · Crear variantes
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como supervisor de continuidad, quiero separar una rama en pausa y cambiar una decisión para ensayar otra respuesta sin alterar la corrida original.
 
@@ -179,7 +179,7 @@ Como supervisor de continuidad, quiero separar una rama en pausa y cambiar una d
 
 ### HU-13 · Reasignar personal
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como supervisor de continuidad, quiero priorizar tareas y trasladar perfiles habilitados entre procesos para evitar que dos colas consuman la misma capacidad.
 
@@ -192,7 +192,7 @@ Como supervisor de continuidad, quiero priorizar tareas y trasladar perfiles hab
 
 ### HU-14 · Suspender envíos
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como supervisor de continuidad, quiero bloquear transmisiones inseguras y reintentos inciertos para evitar duplicados sin detener tareas independientes.
 
@@ -203,7 +203,7 @@ Como supervisor de continuidad, quiero bloquear transmisiones inseguras y reinte
 
 ### HU-15 · Evaluar pérdida de práctica
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como supervisor de continuidad, quiero variar los minutos manuales por caso para estimar el efecto de una menor capacidad de respaldo.
 
@@ -214,7 +214,7 @@ Como supervisor de continuidad, quiero variar los minutos manuales por caso para
 
 ### HU-16 · Medir recuperación
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como supervisor de continuidad, quiero separar la vuelta del servicio de la eliminación del atraso para conocer el tiempo real de recuperación del escenario.
 
@@ -227,7 +227,7 @@ Como supervisor de continuidad, quiero separar la vuelta del servicio de la elim
 
 ### HU-17 · Simular permisos
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como analista de procesos, quiero ensayar acciones por identidad y rol para impedir autoaprobaciones y eliminaciones indebidas.
 
@@ -240,7 +240,7 @@ Como analista de procesos, quiero ensayar acciones por identidad y rol para impe
 
 ### HU-18 · Auditar decisiones
 
-Prioridad propuesta por IA — baja.
+Prioridad de planificación — baja.
 
 Como responsable de transformación, quiero filtrar acciones y rechazos por perfil y versión para reconstruir la decisión para el comité.
 
@@ -253,7 +253,7 @@ Como responsable de transformación, quiero filtrar acciones y rechazos por perf
 
 ### HU-08 · Evaluar costos
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero contrastar el costo por cierre y el beneficio neto para detectar mejoras aparentes cuando baja el volumen.
 
@@ -264,7 +264,7 @@ Como responsable de transformación, quiero contrastar el costo por cierre y el 
 
 ### HU-09 · Comparar estrategias
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero consultar dos variantes en paralelo y explorar sus indicadores para elegir una estrategia con evidencia verificable.
 
@@ -276,7 +276,7 @@ Como responsable de transformación, quiero consultar dos variantes en paralelo 
 
 ### HU-23 · Evaluar la viabilidad integral
 
-Prioridad propuesta por IA — alta.
+Prioridad de planificación — alta.
 
 Como responsable de transformación, quiero contrastar beneficios y riesgos con límites definidos para decidir si conviene transformar.
 
@@ -287,7 +287,7 @@ Como responsable de transformación, quiero contrastar beneficios y riesgos con 
 
 ### HU-24 · Generar el reporte ejecutivo
 
-Prioridad propuesta por IA — media.
+Prioridad de planificación — media.
 
 Como responsable de transformación, quiero resumir resultados y recomendaciones para justificar la decisión humana.
 
