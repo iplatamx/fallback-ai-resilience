@@ -1,6 +1,6 @@
 # M5-L · Persistencia local y reproducción de simulaciones
 
-Propuesta para revisión. Se mantiene la [arquitectura aprobada](../05-architecture/decision_arquitectonica.md) y el [contrato 0.2.0](openapi.yaml). El diseño físico y la implementación quedan pendientes.
+Diseño lógico aprobado el 1 de enero de 2027. Se mantiene la [arquitectura aprobada](../05-architecture/decision_arquitectonica.md) y el [contrato 0.3.0](openapi.yaml). El diseño físico y la implementación quedan pendientes.
 
 ## Qué debe sobrevivir al cierre del navegador
 
@@ -16,7 +16,7 @@ Propuesta para revisión. Se mantiene la [arquitectura aprobada](../05-architect
 
 Los gemelos operacional y humano se reconstruyen para cada ejecución desde los mismos eventos y asignaciones. Al editar una entrada ya utilizada, conservar la anterior y crear otra versión o escenario. El almacenamiento local se limita al perfil y origen. La exportación permite trasladar el caso. El historial sirve para gobierno simulado.
 
-## Reglas de integridad propuestas
+## Reglas de integridad
 
 1. Antes de guardar una transformación de IA, contrastar la propuesta exacta y su aprobación autorizada con la versión de origen. Conservar los rechazos como evidencia sin crear una variante.
 2. Antes de simular una contingencia, verificar que la referencia terminó en modo normal sobre las mismas versiones TO_BE. No sustituirla por la corrida AS_IS.
@@ -24,9 +24,14 @@ Los gemelos operacional y humano se reconstruyen para cada ejecución desde los 
 4. Confirmar en una sola transacción de IndexedDB el lote de eventos, los saldos y el último paso. Ante un fallo, abortar y conservar el estado confirmado anterior. Calcular fuera de la transacción y comprobar al guardar que el paso anterior no haya cambiado en otra pestaña.
 5. Exportar un JSON con versión de formato, motor, entradas completas, decisiones ordenadas, referencias transitivas y resultados esperados separados. Validar referencias, compatibilidad y colisiones antes de escribir. Rechazar conflictos sin sobrescribir datos. Para comprobar la reproducción, recalcular desde el inicio sin usar los resultados exportados como entradas.
 
-## Diferencias con el contrato actual
+## Correspondencia con OpenAPI 0.3.0
 
-Asignacion carece de recursoId. Evento y Asignacion solo identifican la tarea por su id, ambiguo si se repite en dos versiones. Se propone calificarla por versión. Registro no exige fecha simulada ni secuencia y Escenario no explicita prioridades. Definir estos datos en el modelo local y revisar su correspondencia con OpenAPI antes de implementar. La clave de comparación y el formato de exportación pueden permanecer locales.
+- Asignacion exige recursoId estable. El perfil identifica capacidades y no sustituye al recurso.
+- Asignacion, Evento, Cola, Alternativa y Prioridad referencian la tarea mediante version y tarea. Las rutas internas pertenecen a su versión.
+- Registro conserva fechaSimulada con zona horaria y secuencia, incluso para rechazos. En el diagrama se muestran como parte de la decisión registrada.
+- Escenario exige prioridades. En RF-05-AC-5, si dos tareas de igual criticidad vencen en los minutos 30 y 15, se atiende primero la segunda. Se adopta mayor valor numérico para mayor criticidad y, en empate completo, el orden de la lista guardada.
+
+Los datos 0.2.0 requieren completar los campos nuevos antes de importar. No inventar identificadores, fechas ni prioridades. La aplicación debe comprobar referencias, unicidad por versión y tarea, y disponibilidad compartida. El esquema por sí solo no garantiza esas reglas.
 
 ## Pruebas previstas con datos sintéticos
 

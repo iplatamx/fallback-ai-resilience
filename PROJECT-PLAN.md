@@ -72,7 +72,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
   - [x] M4-A — [Arquitectura y modelo de dominio aprobados](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
   - [x] M4-B — [Contrato de referencia](docs/03-sdlc/06-design/openapi.yaml), [revisión](docs/03-sdlc/06-design/revision_rest.md) y [trazabilidad](docs/03-sdlc/06-design/decisiones_y_trazabilidad.md). [Transformación](docs/03-sdlc/06-design/imagenes/secuencia_flujo1.png) y [recuperación](docs/03-sdlc/06-design/imagenes/secuencia_flujo2.png). 54 criterios vinculados con 12 operaciones. Contrato validado en Swagger Editor y Swagger Parser. Actividad aprobada el 31 de diciembre de 2026.
-- [ ] 3.8 Diseñar interfaces, datos y diagramas UML. [Propuesta de persistencia local](docs/03-sdlc/06-design/persistencia_local.md) en revisión.
+- [ ] 3.8 Diseñar interfaces, datos y diagramas UML. [Persistencia local](docs/03-sdlc/06-design/persistencia_local.md) aprobada en M5-L. Contrato 0.3.0 validado. Diseño físico pendiente.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.
 - [ ] 3.11 Registrar el uso de Amplify Skill desde la primera construcción según [3.1](docs/03-sdlc/3.1-entorno.md). Implementar [editor visual y recomendaciones automáticas](docs/03-sdlc/procesos.md) sobre los [dos gemelos](docs/03-sdlc/gemelos.md). Probar operación normal, picos, fallas, mejoras y reversión.

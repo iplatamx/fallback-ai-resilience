@@ -44,3 +44,11 @@ Contrato 0.2.0, OpenAPI 3.0.3, 11 rutas y 12 operaciones. SHA-256 del archivo UT
 - Para repetir la prueba, cargar el contrato en una instalación local del editor, retirar info.title en una copia y restaurar el original. Verificar que el error aparece y desaparece.
 
 El resultado cubre la estructura del contrato. La autorización real, la coincidencia de versiones y la persistencia requieren pruebas funcionales.
+
+## Revisión M5-L · 0.3.0 · 1 de enero de 2027
+
+Cambian los campos obligatorios descritos en [persistencia local](persistencia_local.md). Se conservan las 11 rutas y 12 operaciones. La validación 0.2.0 anterior es histórica.
+
+Swagger Parser aceptó 0.3.0. Swagger Editor 4.14.8 local detectó la ausencia deliberada de info.title en una copia y mostró cero errores para el documento original. Hubo dos avisos de carga de red en el entorno aislado.
+
+Ajv draft-04 comprobó cuatro objetos válidos y nueve omisiones individuales de campos obligatorios en Prioridad, Asignacion, Registro y Escenario. No se validaron formatos de fecha en esa prueba. Se verificó por separado el orden esperado de tres tareas con dos niveles de criticidad. Falta probar el motor y el almacenamiento real.

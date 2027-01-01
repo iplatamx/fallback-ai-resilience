@@ -39,6 +39,7 @@ class Ruta {
   maxReintentos
 }
 class Escenario {
+  prioridadesOrdenadas (version, tarea, criticidad, vencimientoMinuto)
   id
   semilla
   estrategia
@@ -51,11 +52,15 @@ class Ejecucion {
   estado
 }
 class Evento {
+  version
+  tarea
   instante
   tipo
   secuencia
 }
 class Cola {
+  version
+  tarea
   saldoInicial
   entradas
   salidas
@@ -67,10 +72,15 @@ class Recurso {
   habilidades
 }
 class Asignacion {
+  recursoId
+  version
+  tarea
   turno
   capacidadReservada
 }
 class Recomendacion #63448B {
+  version
+  tarea
   alternativa
   justificacion
   revisionHumana
@@ -87,6 +97,8 @@ class GemeloHumano #0C7168 {
   nivelDePractica
 }
 class Decision {
+  fechaSimulada
+  secuencia
   idEjecutorSintetico
   idAutorizadorSintetico
   rolEjecutor
