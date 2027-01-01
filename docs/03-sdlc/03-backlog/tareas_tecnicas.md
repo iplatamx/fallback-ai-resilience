@@ -101,3 +101,19 @@ La aceptación cubre el editor y su control previo. El cálculo de saldos sigue 
 - Adaptador local asíncrono en TypeScript, sin reloj real ni servicios externos. Con saldo inicial cero, las validadas más las pendientes deben igualar las entradas. No procesar más facturas de las recibidas.
 - Pruebas a una hora con 100 facturas. A 80 por hora esperar 80 validadas y 20 pendientes. A 120 esperar 100 y 0. Con tasa explícita cero esperar 0 y 100. La tasa ausente se trata en T06.
 - Terminar con compilación, pruebas del adaptador y comparación con los resultados manuales. La conexión al editor corresponde a T07.
+### T05 · Motor local de una etapa, comprobado en la rama de trabajo
+
+[Adaptador](../../../src/simulation/etapa.ts) · [Pruebas](../../../tests/unit/etapa.test.ts) · HU-04 · RF-02-AC-1
+
+El lote llega completo al inicio. Para la tarea manual del flujo validado, las salidas son el mínimo entre el lote y la parte entera de la tasa por hora multiplicada por los minutos y dividida entre 60. Se cuentan solo facturas completas. Saldo inicial cero, sin llegadas posteriores ni bloqueos.
+
+| Facturas | Tasa por hora | Minutos | Salidas y pendientes esperadas | Observadas |
+|---:|---:|---:|---|---|
+| 100 | 80 | 60 | 80 y 20 | 80 y 20 |
+| 100 | 120 | 60 | 100 y 0 | 100 y 0 |
+| 100 | 0 | 60 | 0 y 100 | 0 y 100 |
+| 100 | 81 | 30 | 40 y 60 | 40 y 60 |
+
+npm run build pasó. Con npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasaron 37 pruebas, incluidas 22 de T05. V8 registró 23/23 líneas y 22/22 ramas del adaptador. Comprobación adicional local de 4235 combinaciones con tasas 0, 1, 17, 60, 80, 120 y 500, lotes 0, 1, 40, 100 y 500 y cortes enteros de 0 a 120 minutos. Todas conservaron el saldo y coincidieron con la fórmula.
+
+Sin tasa se devuelve la referencia sin saldo estimado. La duración equivalente se atenderá en T06. La conexión al editor se reserva para T07. Pendientes revisión L2 e integración.
