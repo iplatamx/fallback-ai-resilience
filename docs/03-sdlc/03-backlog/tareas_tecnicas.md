@@ -58,3 +58,18 @@ T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espe
 - La segunda prueba creó una quinta tarea, conectó por arrastre, comprobó el destino en el JSON y verificó ausencia de desbordamiento horizontal a 390 px.
 - Vite 8 sustituyó a Vite 7 porque la preparación de dependencias de desarrollo falló con permisos restringidos. Se conserva TypeScript estricto en el producto. Se omite la comprobación interna de declaraciones de bibliotecas mediante skipLibCheck por incompatibilidades de React Flow con exactOptionalPropertyTypes.
 - No hay integración, despliegue ni aceptación de la historia. Quedan pendientes los controles L2.
+
+### T03 · DoR verificada antes de construir
+
+- T03, HU-01, RF-01-AC-1 y RF-01-AC-2. Evitar simular ramas incompletas o ciclos sin límite. T01 disponible en 9b62d30 y editor de prueba en c53dc83.
+- Entrada Borrador, salida ResultadoValidacion con flujo comprobado o problemas por tarea y ruta. TypeScript local sin dependencias de la interfaz ni llamadas externas.
+- Comprobar identidad, condiciones, destinos existentes y límites enteros no negativos. Aceptar la excepción acotada con salida y rechazar la rama sin destino, un ciclo sin límite y un ciclo sin límite coexistente con uno acotado.
+- Terminar con pruebas unitarias, compilación estricta del producto y diagnóstico visible en Edge. Los controles de ejecución corresponden a T04.
+### T03 · Evidencia local y revisión pendiente
+
+[Validador](../../../src/models/validarFlujo.ts) · [Pruebas unitarias](../../../tests/unit/validarFlujo.test.ts) · [Recorrido del editor](../../../tests/editor.spec.mjs)
+
+- RF-01-AC-1 y RF-01-AC-2. La ruta Corregir con dos reintentos y salida se aceptó. Sin destino se identificó Validar factura, ruta 2. Al reconectar y retirar el límite se detectó el ciclo. Volver a dos reintentos produjo un flujo válido sin recargar.
+- Se consideran finales las tareas sin rutas. Cero desactiva la ruta de reintento. Se exige que cada tarea pueda alcanzar un final. Se analiza el grafo sin arcos limitados para detectar ciclos que eludan los contadores. El motor deberá respetar esos límites por caso sin reiniciarlos en cada visita.
+- npm run test:t03 pasó 14 pruebas, incluida una cadena de 12 000 etapas y un ciclo sin límite junto a otro limitado. Cobertura V8 exclusiva del validador de 54/54 líneas y 41/41 ramas. npm run test:editor pasó tres pruebas en Edge. npm run build completó la comprobación TypeScript y la construcción.
+- La comprobación corresponde a las rutas de un borrador tipado. No valida archivos externos ni certifica la autorización de pagos. T04 debe impedir el inicio de una simulación inválida. Integración y despliegue pendientes de controles L2.

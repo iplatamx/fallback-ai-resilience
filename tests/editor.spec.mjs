@@ -87,3 +87,25 @@ test("T02 · aplicación real, arrastre y vista del modelo", async ({ page }) =>
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
 });
+test("T03 · corregir ruta incompleta y ciclo ilimitado sin recargar", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const validar = page.getByRole("button", { name: "Validar flujo" });
+  const salida = page.locator("output");
+  const ruta = page.locator("fieldset").nth(1);
+  await validar.click();
+  await expect(salida).toHaveText("Flujo válido");
+  await ruta.locator("select").selectOption("");
+  await validar.click();
+  await expect(salida).toContainText(
+    "Validar factura · Ruta 2 · Selecciona un destino",
+  );
+  await ruta.locator("select").selectOption("corregir");
+  await ruta.getByRole("spinbutton").fill("");
+  await validar.click();
+  await expect(salida).toContainText("Ciclo sin límite");
+  await ruta.getByRole("spinbutton").fill("2");
+  await validar.click();
+  await expect(salida).toHaveText("Flujo válido");
+});

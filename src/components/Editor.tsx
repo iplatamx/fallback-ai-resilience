@@ -371,7 +371,16 @@ export function Editor({ validar }: { validar?: ValidarFlujo }) {
                   resultado.valido
                     ? "Flujo válido"
                     : resultado.problemas
-                        .map((p) => p.tarea + " · " + p.motivo)
+                        .map((p) => {
+                          const nombre =
+                            nodos.find((n) => n.id === p.tarea)?.data.nombre ||
+                            p.tarea;
+                          const ruta =
+                            p.indiceRuta === undefined
+                              ? ""
+                              : " · Ruta " + (p.indiceRuta + 1);
+                          return nombre + ruta + " · " + p.motivo;
+                        })
                         .join(" / "),
                 );
               }}

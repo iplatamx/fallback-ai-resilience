@@ -320,3 +320,12 @@ pre {
     padding: 0 14px;
   }
 }
+aside output:not(:empty) {
+  display: block;
+  margin-top: 12px;
+  padding: 12px;
+  line-height: 1.5;
+  background: #eff4fa;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
