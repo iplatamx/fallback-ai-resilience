@@ -70,6 +70,8 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
   - [x] [Matriz inicial](docs/03-sdlc/04-traceability/matriz.md) de requisitos, historias y pruebas previstas. Código y ejecución pendientes.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
+  - [x] M4-A — [Arquitectura y modelo de dominio aprobados](docs/03-sdlc/05-architecture/decision_arquitectonica.md).
+  - [ ] M4-B — [Contrato de referencia](docs/03-sdlc/06-design/openapi.yaml), [revisión](docs/03-sdlc/06-design/revision_rest.md) y [trazabilidad](docs/03-sdlc/06-design/decisiones_y_trazabilidad.md). Pendientes validación formal y secuencias.
 - [ ] 3.8 Diseñar interfaces, datos y diagramas UML.
 - [ ] 3.9 Validar navegación, wireframes y diseño visual.
 - [ ] 3.10 Especificar colas, capacidades, dependencias, tiempos y optimización. Separar restauración del proveedor y eliminación del atraso.

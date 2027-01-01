@@ -43,7 +43,7 @@ Las dos primeras vistas usan bloques y flechas de interacción. La tercera usa U
 
 ## Revisión del modelo de dominio
 
-Las decisiones siguientes provienen de cambios de requisitos aprobados antes de la revisión de las clases. Su representación UML queda pendiente de validación.
+Las decisiones siguientes provienen de cambios de requisitos aprobados antes de la revisión de las clases. El Product Owner aprobó su representación UML y el modelo de 15 clases el 31 de diciembre de 2026.
 
 | Propuesta inicial | Cambio aplicado | Motivo |
 |---|---|---|
@@ -82,7 +82,7 @@ El Product Owner aprobó Amplify Hosting, cálculo en navegador e IndexedDB para
 
 Verificación prevista para RF-01-AC-5: guardar un proceso y una variante, cerrar y reabrir el sitio en el mismo perfil y comprobar sus identificadores, el origen de la variante y los cambios. Repetir la comprobación tras exportar e importar en un perfil de prueba.
 
-## Propuesta de clases para revisión
+## Modelo de clases aprobado
 
 - Cada ejecución posee un gemelo operacional y uno de capacidades humanas. Ambos son vistas del estado de la misma ejecución. Comparten reloj y eventos. El primero agrupa las colas y el segundo calcula capacidad a partir de asignaciones, turnos y habilidades. No se duplican los recursos al participar en varios procesos.
 - Cada tarea admite cero o más recomendaciones. Registrar la justificación y el estado de revisión permite descartar una alternativa sin perder la explicación. Aplicar una recomendación aprobada crea una variante con referencia a la versión original. La recomendación por sí sola no autoriza el cambio.
