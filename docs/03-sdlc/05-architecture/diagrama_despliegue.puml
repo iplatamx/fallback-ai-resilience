@@ -22,7 +22,7 @@ hide circle
 title FALLBACK   /   02    Despliegue previsto del MVP
 rectangle "AWS Amplify Hosting\nSitio estático versionado" as Host #0C7168
 rectangle "Equipo del analista · navegador\nAplicación TypeScript compilada a JavaScript" as Web
-rectangle "Hilo principal\nInterfaz, coordinador y motor local" as Main
+rectangle "Hilo principal\nInterfaz, coordinación y simulación\nRecomendaciones y gemelos digitales" as Main
 rectangle "Perfil y origen del sitio\nIndexedDB · almacenamiento propuesto" as DB #0C7168
 rectangle "Archivos locales\nIntercambio manual de modelos" as File #0C7168
 Host --> Web : HTTPS · HTML, CSS y JavaScript

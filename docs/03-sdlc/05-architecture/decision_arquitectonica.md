@@ -56,3 +56,22 @@ Las decisiones siguientes provienen de cambios de requisitos aprobados antes de 
 - RF-02, RF-04 y RF-05. Un escenario reúne una o más versiones, una por proceso participante. Cada ejecución tiene sus propias colas y eventos. Los parámetros de cada corrida se congelan para reproducirla. Una comparación requiere dos o más ejecuciones compatibles (RF-08).
 - RF-06 y RD-04. La asignación pertenece al escenario. El recurso se comparte entre tareas sin duplicar su capacidad por turno. Se propone diferenciar recursos por tipo y habilidades, sin herencia mientras compartan las mismas reglas de asignación.
 - RF-09 y RF-10. Un evento conserva cero o más decisiones. Registrar identidad sintética, rol, instante, resultado y motivo. En pagos, rechazar la autorización del propio ejecutor aunque cambie de rol. Un acuse incierto exige conciliación y autorización antes de reintentar (RD-02).
+
+## Módulos independientes · Revisión del 31 de diciembre de 2026
+
+El Product Owner aprobó separar las recomendaciones y la gestión de gemelos del coordinador. Ambos módulos se ejecutan en el navegador en el MVP. Mantienen contratos propios dentro de la aplicación estática.
+
+### Motor de recomendaciones de IA · RF-03 y RF-09
+
+Recibe las tareas de una versión autorizada, las capacidades disponibles y las restricciones de gobierno. Devuelve por tarea alternativas justificadas, supuestos, excepciones y revisión humana necesaria. Distingue mantener el método actual, digitalizar, aplicar una regla determinista y usar IA. Para comparar dos identificadores completos por igualdad propone una regla simple. Si se pide delegar una autorización humana obligatoria, devuelve el motivo del rechazo. La selección del modelo de IA queda abierta.
+
+### Gestor de gemelos digitales · RF-01, RF-02 y RF-04 a RF-10
+
+Construye una instantánea por escenario con las colas y dependencias operativas, los turnos, habilidades y capacidad de los roles sintéticos. Ambos gemelos comparten un reloj y una secuencia de eventos. El coordinador pasa la instantánea al motor mediante el adaptador y devuelve al gestor los eventos confirmados. Solo el motor calcula los saldos. El gestor conserva versiones, asignaciones e historial en el repositorio local. Si dos procesos comparten un perfil, la suma de sus reservas no puede exceder su capacidad disponible.
+
+### Recorrido de verificación propuesto
+
+1. Conservar el AS-IS y presentar alternativas al analista. La recomendación por sí sola no modifica el proceso.
+2. Tras la revisión humana, crear una copia TO-BE con origen y cambios identificables. Validar las rutas y los permisos antes de simular.
+3. Para 100 facturas y una hora sin otros límites, comprobar 80 validadas en AS-IS a 80/h y 100 en TO-BE a 120/h. Si varía la carga, advertir que los resultados no son directamente atribuibles al cambio.
+4. Ensayar la caída de IA y la recuperación sobre la versión TO-BE con los recursos que conserva. Comparar con su corrida normal y registrar la decisión humana.

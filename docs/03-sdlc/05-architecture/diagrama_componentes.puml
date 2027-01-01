@@ -28,12 +28,16 @@ rectangle "Repositorio local\nModelos, variantes e historial" as Data
 rectangle "Motor determinista\nEventos, colas y capacidad" as Engine #0C7168
 rectangle "Gobierno simulado\nPermisos y separación de funciones" as Policy
 rectangle "Evaluación\nCostos, viabilidad y reporte" as Report
-User --> UI : configura el flujo
-UI <--> App : comandos y resultados
-App <--> Data : leer y guardar
+rectangle "Motor de recomendaciones de IA\nAlternativas y justificación por tarea" as Advice #63448B
+rectangle "Gestor de gemelos digitales\nOperación y capacidades humanas" as Twins #63448B
+User <--> UI : revisa las propuestas
+UI <--> App : decisiones y resultados
+App <--> Advice : tareas y alternativas
+App <--> Twins : versiones y recursos
 App <--> Adapter : escenario y resultados
 App <--> Report : corridas e informe
+Twins <--> Data : modelos e historial
 Adapter <--> Engine : entradas y saldos
-Engine <--> Policy : solicitud y dictamen
-
+Engine <--> Policy : permisos
+Advice <--> Policy : límites de IA
 @enduml
