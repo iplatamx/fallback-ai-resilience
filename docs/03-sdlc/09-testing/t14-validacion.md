@@ -1,0 +1,28 @@
+# T14 · Validación integral del Sprint 2
+
+Revisión de producto `2376a8850c1fd1af8255288c564077bbb1667545`, exportada mediante git archive el 1 de enero de 2027. Estado abierto. [Plan](../03-backlog/sprint2_planning.md) · [Controles L2](controles_l2.md) · [Casos de navegador](../../../tests/editor.spec.mjs).
+
+| Criterio | Tareas | Comprobación manual y resultado esperado | Prueba |
+|---|---|---|---|
+| HU-05 · RF-02-AC-3 | T09 y T10 | Corte 15:00. Envío 14:55 y confirmación 15:00 cumplen por comparación inclusiva. Conciliación 15:10 incumple. Sin selección se usa confirmación. | [Corte](../../../tests/unit/corte.test.ts) |
+| HU-05 · RF-02-AC-4 | T09 y T10 | Solo envío 14:55. Cumple por envío, incumple por confirmación. La restauración del canal no autoriza el reenvío. El motor devuelve falso para reenvío automático. | [Editor](../../../tests/unit/editor.test.jsx) |
+| HU-06 · RF-02-AC-5 | T11 y T13 | Envío y confirmación a las 15:00. Un paso añade únicamente el envío y conserva la pausa. Después de la confirmación queda el evento de corte para emitir dictamen. | [Reloj](../../../tests/unit/reloj.test.ts) y [controles](../../../src/components/Reproduccion.tsx) |
+| HU-06 · RF-02-AC-6 | T12 y T13 | Semilla 42, proceso Pagos, caso P1, intento 1, decisión autorizar. El reinicio vacía el historial y restaura saldo cero. | [Corrida](../../../tests/unit/corrida.test.ts) |
+
+## Comparación de referencia de AC-6
+
+Los valores se derivan del caso unitario de T12. Son las expectativas para repetir en T14.
+
+| Evento | Minuto | Movimiento | Saldo 1x | Saldo 4x | Espera 1x / 4x en segundos |
+|---|---:|---:|---:|---:|---:|
+| C | 55 | +100 | 100 | 100 | 55 / 13.75 |
+| A | 60 | −60 | 40 | 40 | 5 / 1.25 |
+| B | 60 | −20 | 20 | 20 | 0 / 0 |
+
+## Evidencia y pendientes
+
+- Exportación limpia con manifiesto package-lock.json idéntico byte a byte al original. ESLint de seguridad sin errores y 13 advertencias previas. Secretlint sin coincidencias en código, pruebas, scripts, documentación de texto y configuración analizada.
+- Evidencia anterior de T13 con 98 pruebas Vitest y [10 pruebas en Edge](t13-edge.md). La ejecución limpia de T14 sigue pendiente.
+- La revisión automática detuvo la preparación inicial y después la instalación sin conexión por tráfico HTTPS de origen sin atribuir. No se autorizó el destino. La sesión del agente tampoco tiene permiso para consultar Docker.
+- Pendientes instalación, compilación, cobertura, auditoría de dependencias, Vitest y Edge aislado sobre la exportación. Sin defectos funcionales nuevos confirmados. Tiempo de esfuerzo y tokens sin medición consolidada.
+- Falta revisión humana del cambio. Sin integración, despliegue ni aceptación de historias.
