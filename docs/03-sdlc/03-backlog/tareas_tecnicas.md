@@ -263,3 +263,7 @@ La [evidencia de Edge](../09-testing/t13-edge.md) resuelve el pendiente de const
 ### T14 — DoR verificada el 1 de enero de 2027
 
 HU-05 y HU-06, RF-02-AC-3 a AC-6. T13 con evidencia en 2376a88. Validar que el resultado es reproducible sin estado previo y entregar evidencia para revisión humana. Entrada de revisión limpia, manifiestos y escenarios sintéticos del [plan](sprint2_planning.md). Esperar igualdad inclusiva a las 15:00, bloqueo sin confirmación, pausa tras un evento y repetición idéntica a 1x y 4x. Verificar compilación, Vitest, Edge aislado, cobertura, análisis de seguridad y trazabilidad según L2. El acceso del agente al motor Docker está restringido. La ejecución de navegador se verifica con evidencia del operador en la copia limpia. Cualquier control ausente deja T14 abierta. Sin integración ni despliegue.
+
+#### T14 — Ejecutor integral
+
+Se conserva la DoR anterior. Usar la imagen local preparada con T13 y una exportación nueva del código versionado. Sin instalación en el host. Verificar solo bucle local y lock idéntico antes de ejecutar compilación, cobertura y navegador. Detener al primer error, incluido un proceso sin estado de salida. Ensayar secuencia y fallos mediante dobles. La consulta de vulnerabilidades queda fuera del contenedor sin red.

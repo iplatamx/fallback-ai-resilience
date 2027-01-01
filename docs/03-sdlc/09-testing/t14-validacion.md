@@ -26,3 +26,9 @@ Los valores se derivan del caso unitario de T12. Son las expectativas para repet
 - La revisión automática detuvo la preparación inicial y después la instalación sin conexión por tráfico HTTPS de origen sin atribuir. No se autorizó el destino. La sesión del agente tampoco tiene permiso para consultar Docker.
 - Pendientes instalación, compilación, cobertura, auditoría de dependencias, Vitest y Edge aislado sobre la exportación. Sin defectos funcionales nuevos confirmados. Tiempo de esfuerzo y tokens sin medición consolidada.
 - Falta revisión humana del cambio. Sin integración, despliegue ni aceptación de historias.
+
+## Repetición integral aislada
+
+Desde una exportación limpia de la revisión que incluye este cambio, ejecutar `node scripts/editor-aislado.mjs --integral`. La imagen local de T13 aporta las dependencias. Se exige coincidencia del lock, solo bucle local y ejecución de npm sin red. El [ejecutor](../../../scripts/editor-aislado.mjs) detiene la secuencia al fallar compilación, Vitest con cobertura o Playwright. Conservar la salida de consola antes de cerrar la terminal. No incluye auditoría en línea.
+
+Las [10 pruebas del ejecutor](../../../tests/unit/aislamiento.test.jsx) pasaron en el host. ESLint y Secretlint no reportaron hallazgos en los dos archivos de JavaScript modificados. Esta evidencia parcial no acredita la ejecución completa del contenedor. El producto y el lock se mantienen respecto de 2376a88.

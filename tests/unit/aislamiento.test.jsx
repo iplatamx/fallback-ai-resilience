@@ -1,5 +1,9 @@
 import { expect, test, vi } from "vitest";
-import { ejecutarLocal, verificarRed } from "../../scripts/editor-aislado.mjs";
+import {
+  ejecutarLocal,
+  verificarRed,
+  ejecutarEtapas,
+} from "../../scripts/editor-aislado.mjs";
 const lo = [{ address: "127.0.0.1", internal: true }];
 test("solo acepta la interfaz local", () => {
   expect(() => verificarRed({ lo })).not.toThrow();
@@ -57,5 +61,43 @@ test.each([2, 3])(
     const run = vi.fn(() => ({ status: ++i === n ? 9 : 0 }));
     expect(ejecutarLocal(run, true)).toBe(9);
     expect(run).toHaveBeenCalledTimes(n);
+  },
+);
+
+test("T14 usa la imagen existente y conserva la red aislada", () => {
+  const run = vi.fn(() => ({ status: 0 }));
+  expect(ejecutarLocal(run, false, true)).toBe(0);
+  expect(run).toHaveBeenCalledTimes(2);
+  expect(run.mock.calls[1][1]).toEqual(
+    expect.arrayContaining([
+      "run",
+      "--network=none",
+      "--pull=never",
+      "--interno",
+      "--integral",
+    ]),
+  );
+});
+test("T14 ejecuta los controles en orden y mantiene el modo de T13", () => {
+  const run = vi.fn(() => ({ status: 0 }));
+  expect(ejecutarEtapas(run, true)).toBe(0);
+  expect(ejecutarEtapas(run, false)).toBe(0);
+  expect(run.mock.calls.map((c) => c[1].at(-1))).toEqual([
+    "build",
+    "test:l2",
+    "test:editor",
+    "test:editor",
+  ]);
+  expect(run.mock.calls.every((c) => c[1].includes("--offline"))).toBe(true);
+});
+test.each([2, null])(
+  "T14 se detiene al fallar Vitest con estado %s",
+  (status) => {
+    const run = vi
+      .fn()
+      .mockReturnValueOnce({ status: 0 })
+      .mockReturnValue({ status });
+    expect(ejecutarEtapas(run, true)).toBe(status ?? 1);
+    expect(run).toHaveBeenCalledTimes(2);
   },
 );

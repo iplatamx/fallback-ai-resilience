@@ -20,7 +20,11 @@ export function verificarRed(red) {
 
 const ruta = fileURLToPath(import.meta.url);
 const raiz = fileURLToPath(new URL("../", import.meta.url));
-export function ejecutarLocal(run = spawnSync, preparar = false) {
+export function ejecutarLocal(
+  run = spawnSync,
+  preparar = false,
+  integral = false,
+) {
   const host =
     process.platform === "win32"
       ? "npipe:////./pipe/docker_engine"
@@ -89,7 +93,24 @@ export function ejecutarLocal(run = spawnSync, preparar = false) {
     "fallback-editor:local",
     "scripts/editor-aislado.mjs",
     "--interno",
+    ...(integral ? ["--integral"] : []),
   ]);
+}
+
+export function ejecutarEtapas(run, integral) {
+  const etapas = integral
+    ? ["build", "test:l2", "test:editor"]
+    : ["test:editor"];
+  for (const etapa of etapas) {
+    const { status, error } = run(
+      "npm",
+      ["--offline", "--no-update-notifier", "run", etapa],
+      { stdio: "inherit" },
+    );
+    if (error) throw error;
+    if (status !== 0) return status ?? 1;
+  }
+  return 0;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === ruta) {
@@ -101,18 +122,19 @@ if (process.argv[1] && resolve(process.argv[1]) === ruta) {
       )
     )
       throw new Error("Dependencias incompatibles.");
-    process.exitCode =
-      spawnSync(
-        process.execPath,
-        [
-          "node_modules/@playwright/test/cli.js",
-          "test",
-          "tests/editor.spec.mjs",
-        ],
-        { stdio: "inherit" },
-      ).status ?? 1;
+    process.exitCode = ejecutarEtapas(
+      spawnSync,
+      process.argv[3] === "--integral",
+    );
   } else {
+    const modo = process.argv[2];
+    if (
+      process.argv.length > 3 ||
+      ![undefined, "--integral", "--preparar"].includes(modo)
+    )
+      throw new Error("Elige --preparar o --integral.");
     process.exitCode =
-      ejecutarLocal(spawnSync, process.argv[2] === "--preparar") ?? 1;
+      ejecutarLocal(spawnSync, modo === "--preparar", modo === "--integral") ??
+      1;
   }
 }
