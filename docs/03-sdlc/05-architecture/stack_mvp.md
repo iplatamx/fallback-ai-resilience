@@ -1,6 +1,6 @@
 # FALLBACK · Revisión tecnológica del MVP
 
-1 de enero de 2027 · Propuesta para revisión del Product Owner. Sin instalaciones, implementación ni despliegue.
+1 de enero de 2027 · Selección tecnológica y adaptación M5-I aprobadas por el Product Owner. La aprobación no acredita instalación, implementación ni despliegue.
 
 ## Criterios de decisión
 
@@ -18,7 +18,7 @@ La [alternativa D](../S01_A2/stack_decision.md) fija React, TypeScript y motor s
 | Persistencia, RF-01 | IndexedDB por origen y perfil, exportación JSON | Una base central exigiría justificar colaboración, acceso y operación remota. Sin copia exportada, limpiar el sitio puede perder datos |
 | Distribución | AWS Amplify Hosting | La publicación requiere autorización L2 y evidencia del uso de Agent Toolkit desde la primera construcción |
 
-## Herramientas propuestas y costes de adopción
+## Herramientas seleccionadas y costes de adopción
 
 | Área | Recomendación | Alternativa evaluada y motivo |
 |---|---|---|
@@ -34,13 +34,13 @@ La [alternativa D](../S01_A2/stack_decision.md) fija React, TypeScript y motor s
 
 La automatización de pruebas y publicación son decisiones separadas. Aplicar [controles L2](../09-testing/controles_l2.md) y [definición de terminado](../03-backlog/definition_of_done.md). La verificación humana de negocio se mantiene. Ningún cambio de herramienta modifica los umbrales.
 
-## M5-I adaptado · propuesta de secuencia
+## M5-I adaptado · secuencia aprobada
 
 1. HU-01. Dibujar una ruta con excepción y reintentos limitados. Verificar que se admite y que una rama sin destino impide ejecutar. Probar que corregirla desbloquea la simulación.
 2. HU-04. En una hora con 100 facturas y capacidad 80, obtener 80 validadas y 20 pendientes. Sin tasa ni duración, identificar la tarea y omitir la estimación. No convertir el dato ausente en capacidad cero.
 3. Para la siguiente prueba de persistencia, guardar original y variante, reabrir el perfil y reproducir una exportación en un perfil vacío. Conservar versiones, recursos y prioridades según el [diseño local](../06-design/persistencia_local.md). Este paso queda fuera de los cuatro criterios del sprint inicial.
 
-Registrar resultados esperados y observados por separado. Esta propuesta no declara las historias terminadas, ni cambia el alcance del sprint. Queda pendiente aprobar la adaptación del ejercicio y las herramientas complementarias.
+Registrar resultados esperados y observados por separado. La selección del modelo de IA queda abierta. La ejecución y la aceptación funcional se registran por separado en el [plan técnico](../03-backlog/tareas_tecnicas.md).
 
 ## Referencias técnicas
 
