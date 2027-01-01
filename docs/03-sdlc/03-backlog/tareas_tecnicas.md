@@ -188,3 +188,13 @@ HU-05, RF-02-AC-3, CU-02. HU-04 integrada en 5b9f478. Distinguir cumplimiento po
 El [motor](../../../src/simulation/corte.ts) y sus [12 pruebas](../../../tests/unit/corte.test.ts) usan minutos desde un origen común. Desde las 14:00, envío 55 ≤ 60, confirmación 60 ≤ 60 y conciliación 70 > 60. El criterio predeterminado cumple por confirmación. Con solo envío el dictamen inicial cambia a incumplimiento y la confirmación queda pendiente.
 
 Pasaron compilación, 74 pruebas Vitest y 6 regresiones de Edge del editor anterior. Cobertura global de 92.68 % de líneas y 86.66 % de ramas. Auditoría sin vulnerabilidades y Secretlint sin coincidencias en el alcance de T08. ESLint sin errores, tres advertencias previas y tres nuevas revisadas. Las claves de consulta de tiempos y pruebas proceden de constantes y el hito seleccionado se valida contra la lista cerrada antes de consultar el resultado. Pendientes interfaz, prueba de RD-02 y revisión humana de integración.
+
+### T10 · DoR verificada el 1 de enero de 2027
+
+HU-05, RF-02-AC-3 y AC-4, RD-02. T09 disponible en a7ffc98. El analista debe distinguir el envío oportuno de la confirmación pendiente y evitar duplicidades. En el diálogo del proceso, seleccionar hito y capturar horas del mismo día local para una operación sintética. Mostrar los tres tiempos, el criterio y el cumplimiento al corte. Usar 14:55, 15:00 y 15:10 frente a 15:00. Esperar cumplimiento por envío y confirmación e incumplimiento por conciliación. Con solo envío, verificar ambos criterios y conservar el bloqueo de reenvío aunque vuelva el canal. Sin red, reloj real ni reintentos ejecutables. Terminar con regresión de capacidad, pruebas de dominio y navegador y controles L2.
+
+### T10 — Verificación local del 1 de enero de 2027
+
+El [informe](../../../src/components/CorteBancario.tsx) permite seleccionar envío, confirmación positiva o conciliación. Con corte a las 15:00, los dos primeros hitos del ejemplo cumplen y la conciliación de las 15:10 queda fuera de plazo. «Solo envío» conserva la hora capturada. Si falta confirmación al corte, el [simulador](../07-ux-ui/corte-t10.png) mantiene bloqueado el reenvío automático incluso al restablecer el canal. Solo se evalúan horas locales del mismo día, sin transmisiones reales.
+
+Compilación correcta, 78 pruebas Vitest y 7 de Edge aprobadas. Cobertura global de 93.43 % de líneas y 86.53 % de ramas. Auditoría npm sin vulnerabilidades y Secretlint sin coincidencias en el alcance de T08. ESLint registró cero errores y diez advertencias. Las cuatro nuevas corresponden a consultas por claves de la lista fija de hitos. Pendiente revisión humana de integración.

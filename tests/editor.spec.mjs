@@ -222,3 +222,33 @@ test("CR-01 y CR-02 · conectar la tarea aislada y distinguir saldos", async ({
     page.locator("article").filter({ hasText: "Validar factura [tarea-1]" }),
   ).toContainText("Sin estimación");
 });
+
+test("T10 · RF-02-AC-3 y AC-4 con restablecimiento de canal", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.getByRole("button", { name: "Preparar simulación" }).click();
+  await page.getByRole("button", { name: "Corte bancario" }).click();
+  const criterio = page.getByLabel("Hito de cumplimiento");
+  const informe = page.getByRole("region", { name: "Evaluación bancaria" });
+  await expect(criterio).toHaveValue("confirmacion");
+  await expect(informe).toContainText("Cumple al corte de las 15:00");
+  await criterio.selectOption("conciliacion");
+  await expect(informe).toContainText("No cumple al corte");
+  await page.getByText("Solo envío").click();
+  await criterio.selectOption("confirmacion");
+  await expect(informe).toContainText("No cumple al corte");
+  await criterio.selectOption("envio");
+  await expect(informe).toContainText("Cumple al corte");
+  await page.getByRole("checkbox", { name: /restablecimiento/ }).check();
+  await expect(informe).toContainText("Reenvío automático bloqueado");
+  await expect(informe).toContainText("El bloqueo continúa");
+  if (process.env.T10_CAPTURE)
+    await page.screenshot({ path: process.env.T10_CAPTURE });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page
+      .locator("dialog[open]")
+      .evaluate((d) => d.scrollWidth <= d.clientWidth),
+  ).toBe(true);
+});

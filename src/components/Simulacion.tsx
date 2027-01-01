@@ -1,3 +1,4 @@
+import { CorteBancario } from "./CorteBancario";
 import { useState, type FormEvent } from "react";
 import { Play } from "lucide-react";
 import type { FlujoEjecutable, ValidarFlujo } from "../models/flujo";
@@ -21,6 +22,7 @@ export function Simulacion({
   guardar: (flujo: FlujoEjecutable, datos: Parametros) => void;
   cerrar: () => void;
 }) {
+  const [banco, seleccionar] = useState(false);
   const [resultados, mostrar] = useState<ResultadoEtapa[]>([]);
   const [error, avisar] = useState("");
   const [ocupado, esperar] = useState(false);
@@ -63,129 +65,150 @@ export function Simulacion({
     }
   }
   return (
-    <form onSubmit={ejecutar} onInput={limpiar}>
+    <>
       <div className="fila">
         <h2 id="titulo-previo">Flujo preparado</h2>
         <span className="sello">{flujo.tareas.length} tareas</span>
       </div>
-      <p>
-        Capacidad por etapa · Cada lote entra al inicio y se calcula por
-        separado. Deja vacío el lote para omitir una tarea.
-      </p>
-      <fieldset disabled={ocupado}>
-        <label className="corte">
-          Corte en minutos
-          <input
-            type="number"
-            name="corte"
-            min="0"
-            required
-            defaultValue={inicial.corte}
-          />
-        </label>
-        <div className="parametros titulos">
-          <span>Tarea</span>
-          <span>Facturas</span>
-          <span>Facturas/hora</span>
-          <span>Min/factura</span>
-        </div>
-        {flujo.tareas.map((t, i) => (
-          <div className="parametros" key={t.id}>
-            <strong>{nombre(t.id)}</strong>
-            <input
-              aria-label={"Facturas de " + nombre(t.id)}
-              name={"lote" + i}
-              type="number"
-              min="0"
-              placeholder="Omitir"
-              defaultValue={inicial.lotes[t.id] ?? ""}
-            />
-            <input
-              aria-label={"Tasa de " + nombre(t.id)}
-              name={"tasa" + i}
-              type="number"
-              min="0"
-              step="any"
-              placeholder="—"
-              defaultValue={t.tasaHora}
-            />
-            <input
-              aria-label={"Duración de " + nombre(t.id)}
-              name={"min" + i}
-              type="number"
-              min="0"
-              step="any"
-              placeholder="—"
-              defaultValue={t.minutos}
-            />
-          </div>
-        ))}
+      <div className="modos">
+        <button
+          type="button"
+          aria-pressed={!banco}
+          onClick={() => seleccionar(false)}
+        >
+          Capacidad
+        </button>
+        <button
+          type="button"
+          aria-pressed={banco}
+          onClick={() => seleccionar(true)}
+        >
+          Corte bancario
+        </button>
+      </div>
+      <div hidden={!banco}>
+        <CorteBancario cerrar={cerrar} />
+      </div>
+      <form hidden={banco} onSubmit={ejecutar} onInput={limpiar}>
         <p>
-          La tasa tiene prioridad, incluso si es cero. Para usar la duración,
-          borra la tasa.
+          Capacidad por etapa · Cada lote entra al inicio y se calcula por
+          separado. Deja vacío el lote para omitir una tarea.
         </p>
-      </fieldset>
-      <div className="fila acciones">
-        <button type="button" onClick={cerrar}>
-          Volver al editor
-        </button>
-        <button type="submit" className="primario" disabled={ocupado}>
-          <Play />
-          Simular
-        </button>
-      </div>
-      {error && (
-        <p role="alert" className="bloqueado">
-          {error}
-        </p>
-      )}
-      <div aria-live="polite">
-        {resultados.map((r) => (
-          <article key={r.tarea}>
-            <div className="fila">
-              <h3>{nombre(r.tarea)}</h3>
-              <span>{r.corteMinuto} min</span>
+        <fieldset disabled={ocupado}>
+          <label className="corte">
+            Corte en minutos
+            <input
+              type="number"
+              name="corte"
+              min="0"
+              required
+              defaultValue={inicial.corte}
+            />
+          </label>
+          <div className="parametros titulos">
+            <span>Tarea</span>
+            <span>Facturas</span>
+            <span>Facturas/hora</span>
+            <span>Min/factura</span>
+          </div>
+          {flujo.tareas.map((t, i) => (
+            <div className="parametros" key={t.id}>
+              <strong>{nombre(t.id)}</strong>
+              <input
+                aria-label={"Facturas de " + nombre(t.id)}
+                name={"lote" + i}
+                type="number"
+                min="0"
+                placeholder="Omitir"
+                defaultValue={inicial.lotes[t.id] ?? ""}
+              />
+              <input
+                aria-label={"Tasa de " + nombre(t.id)}
+                name={"tasa" + i}
+                type="number"
+                min="0"
+                step="any"
+                placeholder="—"
+                defaultValue={t.tasaHora}
+              />
+              <input
+                aria-label={"Duración de " + nombre(t.id)}
+                name={"min" + i}
+                type="number"
+                min="0"
+                step="any"
+                placeholder="—"
+                defaultValue={t.minutos}
+              />
             </div>
-            {r.estado === "sinEstimacion" ? (
-              <p className="bloqueado">
-                Sin estimación.{" "}
-                {r.motivo === "duracionCero"
-                  ? "La duración debe ser mayor que cero."
-                  : "Indica la tasa o los minutos por factura."}
-              </p>
-            ) : (
-              <>
-                <dl>
-                  {[
-                    ["Entradas", r.entradas],
-                    ["Procesadas", r.salidas],
-                    ["Pendientes", r.pendientes],
-                  ].map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <details>
-                  <summary>Ver cálculo y balance</summary>
-                  <p>
-                    Capacidad en facturas completas ={" "}
-                    {r.minutosPorFactura !== undefined
-                      ? `⌊${r.corteMinuto} ÷ ${r.minutosPorFactura}⌋`
-                      : `⌊${r.tasaHora} × ${r.corteMinuto} ÷ 60⌋`}
-                    . Se procesa como máximo el lote recibido.
-                  </p>
-                  <p>
-                    Inicial + entradas = procesadas + pendientes · {r.inicial} +{" "}
-                    {r.entradas} = {r.salidas} + {r.pendientes}
-                  </p>
-                </details>
-              </>
-            )}
-          </article>
-        ))}
-      </div>
-    </form>
+          ))}
+          <p>
+            La tasa tiene prioridad, incluso si es cero. Para usar la duración,
+            borra la tasa.
+          </p>
+        </fieldset>
+        <div className="fila acciones">
+          <button type="button" onClick={cerrar}>
+            Volver al editor
+          </button>
+          <button type="submit" className="primario" disabled={ocupado}>
+            <Play />
+            Simular
+          </button>
+        </div>
+        {error && (
+          <p role="alert" className="bloqueado">
+            {error}
+          </p>
+        )}
+        <div aria-live="polite">
+          {resultados.map((r) => (
+            <article key={r.tarea}>
+              <div className="fila">
+                <h3>{nombre(r.tarea)}</h3>
+                <span>{r.corteMinuto} min</span>
+              </div>
+              {r.estado === "sinEstimacion" ? (
+                <p className="bloqueado">
+                  Sin estimación.{" "}
+                  {r.motivo === "duracionCero"
+                    ? "La duración debe ser mayor que cero."
+                    : "Indica la tasa o los minutos por factura."}
+                </p>
+              ) : (
+                <>
+                  <dl>
+                    {[
+                      ["Entradas", r.entradas],
+                      ["Procesadas", r.salidas],
+                      ["Pendientes", r.pendientes],
+                    ].map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <details>
+                    <summary>Ver cálculo y balance</summary>
+                    <p>
+                      Capacidad en facturas completas ={" "}
+                      {r.minutosPorFactura !== undefined
+                        ? `⌊${r.corteMinuto} ÷ ${r.minutosPorFactura}⌋`
+                        : `⌊${r.tasaHora} × ${r.corteMinuto} ÷ 60⌋`}
+                      . Se procesa como máximo el lote recibido.
+                    </p>
+                    <p>
+                      Inicial + entradas = procesadas + pendientes · {r.inicial}{" "}
+                      + {r.entradas} = {r.salidas} + {r.pendientes}
+                    </p>
+                  </details>
+                </>
+              )}
+            </article>
+          ))}
+        </div>
+      </form>
+    </>
   );
 }

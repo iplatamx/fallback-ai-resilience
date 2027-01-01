@@ -492,3 +492,90 @@ dialog.simulacion {
     padding: 9px;
   }
 }
+.modos {
+  display: flex;
+  gap: 4px;
+  background: #eef3f7;
+  padding: 4px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.modos button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  justify-content: center;
+}
+.modos button[aria-pressed="true"] {
+  color: white;
+  background: #006c64;
+}
+.banco,
+.hito-banco,
+.hito-banco label {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 2fr 1fr;
+}
+.banco label,
+.hito-banco label {
+  margin: 0;
+  min-width: 0;
+}
+.hito-banco {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.hito-banco label {
+  grid-template-columns: 1fr minmax(120px, 1fr);
+}
+.hito-banco input {
+  margin: 0;
+  min-width: 0;
+}
+.hito-banco span {
+  text-align: right;
+}
+.hito-banco[data-activo="true"] {
+  background: #edf7f6;
+  border-left: 3px solid #00786e;
+}
+.simulacion .listo {
+  padding: 12px;
+  color: #005c53;
+  border-radius: 8px;
+}
+.alerta-banco {
+  font-size: 14px;
+  border-left: 3px solid #ad5309;
+  padding: 10px 14px;
+  background: #fff6e9;
+}
+.alerta-banco p {
+  margin: 5px 0;
+}
+.alerta-banco input {
+  display: inline;
+  width: auto;
+  vertical-align: middle;
+  margin: 0 5px 0 0;
+}
+@media (max-width: 600px) {
+  .banco,
+  .hito-banco label {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .hito-banco {
+    grid-template-columns: minmax(0, 1.4fr) 1fr;
+  }
+  .banco input,
+  .banco select {
+    min-width: 0;
+  }
+  .modos button {
+    font-size: 13px;
+  }
+}

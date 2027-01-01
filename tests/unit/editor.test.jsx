@@ -69,3 +69,29 @@ test("RF-02 · conservar balance y omitir la estimación sin datos", async () =>
   expect(saldos()).toEqual(["100", "80", "20"]);
   click("Volver al editor");
 });
+
+test("T10 · informe al corte sin perder la simulación de capacidad", async () => {
+  click(preparar);
+  click("Corte bancario");
+  const criterio = screen.getByLabelText(/Hito de cumplimiento/);
+  expect(criterio.value).toBe("confirmacion");
+  expect(screen.getByText(/Cumple al corte/)).toBeTruthy();
+  cambiar(criterio, "conciliacion");
+  expect(screen.getByText(/No cumple al corte/)).toBeTruthy();
+  cambiar(screen.getByLabelText("Hora de Envío"), "14:42");
+  click("Solo envío");
+  expect(screen.getByLabelText("Hora de Envío").value).toBe("14:42");
+  cambiar(criterio, "envio");
+  expect(screen.getByText(/Cumple al corte/)).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("checkbox", { name: /Simular restablecimiento/ }),
+  );
+  expect(screen.getByText(/El bloqueo continúa/)).toBeTruthy();
+  cambiar(screen.getByLabelText("Hora de Confirmación positiva"), "14:40");
+  expect(screen.getByRole("alert").textContent).toMatch(/preceder/);
+  cambiar(screen.getByLabelText("Hora de corte"), "");
+  expect(screen.getByRole("alert").textContent).toMatch(/Indica/);
+  click("Capacidad");
+  click("Simular");
+  await screen.findByText("80");
+});

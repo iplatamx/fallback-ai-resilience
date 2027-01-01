@@ -1,5 +1,9 @@
 import { expect, it } from "vitest";
-import { evaluarCorte, type Hito } from "../../src/simulation/corte";
+import {
+  informarCorte,
+  evaluarCorte,
+  type Hito,
+} from "../../src/simulation/corte";
 
 // 14:00 como origen del reloj simulado.
 const piloto = {
@@ -71,3 +75,15 @@ it("rechaza un hito ajeno al contrato", () => {
     /Hito/,
   );
 });
+
+it.each(["envio", "confirmacion", "conciliacion"] as const)(
+  "RD-02 · no reenviar por %s",
+  (hito) => {
+    for (const tiempos of [{ envio: 55 }, { envio: 55, confirmacion: 61 }])
+      expect(informarCorte({ tiempos, corteMinuto: 60, hito })).toMatchObject({
+        inciertoAlCorte: true,
+        reenvioAutomatico: false,
+      });
+    expect(informarCorte({ ...piloto, hito }).inciertoAlCorte).toBe(false);
+  },
+);

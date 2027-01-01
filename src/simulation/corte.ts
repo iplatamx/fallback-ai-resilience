@@ -43,3 +43,12 @@ export function evaluarCorte({
     detalle,
   } as const;
 }
+
+// RD-02. El estado del canal no constituye una autorización de reintento.
+export function informarCorte(solicitud: SolicitudCorte) {
+  const resultado = evaluarCorte(solicitud);
+  const { envio, confirmacion } = resultado.detalle;
+  const inciertoAlCorte =
+    envio.estado === "puntual" && confirmacion.estado !== "puntual";
+  return { ...resultado, inciertoAlCorte, reenvioAutomatico: false } as const;
+}
