@@ -255,3 +255,7 @@ HU-06, RF-02-AC-5 y AC-6. El usuario autorizó las descargas iniciales. La base 
 Desde la raíz, ejecutar una vez `node scripts/editor-aislado.mjs --preparar` para construir la [base](../../../scripts/base.Dockerfile) con acceso a los repositorios de Node, Debian, Microsoft y npm. El [filtro](../../../scripts/base.Dockerfile.dockerignore) limita los archivos del proyecto a los manifiestos. Esta secuencia sustituye el paso manual de construcción anterior. La segunda imagen usa la caché de Linux sin red y después se ejecutan las pruebas con red aislada. Para repeticiones usar `node scripts/editor-aislado.mjs`. Se requiere Docker Desktop local en modo Linux con soporte para Dockerfile y BuildKit.
 
 Vitest pasó 98 de 98 con tres comprobaciones nuevas mediante dobles. Secretlint sin hallazgos y ESLint sin mensajes en los dos archivos JS modificados. La consulta inicial de la API de Docker fue denegada en la sesión del agente. Pendientes ambas construcciones y las pruebas reales de Edge.
+
+#### T13 — Validación de navegador completada el 1 de enero de 2027
+
+La [evidencia de Edge](../09-testing/t13-edge.md) resuelve el pendiente de construcción y ejecución anterior. Pasaron las 10 pruebas en 20.6 s, incluidas las tres de T13. El resultado complementa las 98 pruebas de Vitest. Sigue T14, verificación integral sobre copia limpia. La revisión humana de integración sigue pendiente.
