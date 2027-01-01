@@ -164,3 +164,17 @@ DoR revisada para T08-L2. RF-01 y RF-02, cuatro criterios y entradas de la demos
 ### T08-L2 · DoR de CR-01 y CR-02
 
 RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disponible. Evitar validar fragmentos aislados y atribuir saldos a otra tarea. Con datos sintéticos, bloquear componentes separados, permitir una tarea única y reactivar al conectar. Sin inicio explícito, comprobar conectividad sin dirección entre rutas habilitadas y conservar la validación de salida dirigida. Usar el componente mayor como referencia del diagnóstico. Conservar nombres repetidos y distinguirlos con el ID estable en editor, diagnóstico, parámetros y resultados. Esperar 80/20 para validar y sin estimación para su homónima. Terminar con regresiones, compilación, controles L2 y evidencia en la rama del PR 25. Sin integración ni despliegue.
+
+## Sprint 2
+
+[Propuesta M3-B](sprint2_planning.md). Responsable propuesto para T09–T14, Iván como desarrollador con apoyo de IA. T15 corresponde a Iván como Product Owner. Las horas incluyen pruebas. La selección y publicación en el tablero esperan aprobación.
+
+| Tarea | Historia | Horas | Depende de | Resultado verificable |
+|---|---|---:|---|---|
+| T09 | HU-05 | 2 | HU-04 | Comparador inclusivo de tres hitos con confirmación positiva predeterminada. AC-3 pasa antes, al instante y después del corte. |
+| T10 | HU-05 | 2 | T09 | Selector e informe separan cumplimiento y confirmación pendiente. AC-4 y RD-02 impiden reenvío automático. |
+| T11 | HU-06 | 3 | HU-04 | Reloj y cola con secuencia estable. AC-5 consume un evento simultáneo y conserva la pausa. |
+| T12 | HU-06 | 2 | T11 | Reinicio restaura estado y semilla. AC-6 reproduce tiempos y saldos a dos velocidades. |
+| T13 | HU-06 | 2 | T10, T12 | Controles de pausa, paso, aceleración y reinicio conectados al informe. Una confirmación al corte se contabiliza antes del dictamen. |
+| T14 | Ambas | 2 | T13 | Ejecutar controles L2 y pruebas de regresión. Adjuntar evidencia de AC-3 a AC-6 con revisión del cambio. |
+| T15 | Ambas | 1 | T14 | Demostrar ambos escenarios y registrar aceptación o ajustes por historia. |
