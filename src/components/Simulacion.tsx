@@ -87,7 +87,7 @@ export function Simulacion({
         </button>
       </div>
       <div hidden={!banco}>
-        <CorteBancario cerrar={cerrar} />
+        <CorteBancario visible={banco} cerrar={cerrar} />
       </div>
       <form hidden={banco} onSubmit={ejecutar} onInput={limpiar}>
         <p>

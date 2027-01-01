@@ -579,3 +579,37 @@ dialog.simulacion {
     font-size: 13px;
   }
 }
+.mandos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.mandos select,
+.mandos input {
+  width: auto;
+  max-width: 128px;
+  margin: 0;
+}
+.mandos label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+.reloj {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f5faf9;
+  font-variant-numeric: tabular-nums;
+}
+.reloj ol {
+  padding-left: 24px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.reloj .fila {
+  flex-wrap: wrap;
+}
