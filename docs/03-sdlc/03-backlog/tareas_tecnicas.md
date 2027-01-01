@@ -150,3 +150,7 @@ npm test -- --coverage --coverage.include=src/simulation/etapa.ts pasó 50 prueb
 [Simulación en Edge](../07-ux-ui/simulacion-t07.png). A 60 minutos, Validar factura procesó 80 de 100 y dejó 20 pendientes. La tasa cero prevalece sobre la duración. Sin tasa ni duración válida se identifica la etapa sin inventar saldos. El motor rechaza balances inconsistentes.
 
 Pasaron 59 pruebas unitarias y 5 en Edge. Cobertura V8 de etapa.ts y lotes.ts de 43/43 líneas y 48/48 ramas. Compilación correcta. Los lotes son independientes y los parámetros se conservan en memoria durante la sesión del editor. Quedan T08, demostración desde inicio limpio y control L2.
+
+### T08 · [Demostración desde copia limpia](../09-testing/t08-demostracion.md)
+
+Cuatro criterios comprobados. Pendientes la revisión del Product Owner y los controles L2. Sin cambios de código.
