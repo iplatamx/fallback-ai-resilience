@@ -41,3 +41,20 @@ T02 y T03 ya disponen del contrato de T01 para revisar su preparación. T04 espe
 - Node 24.22.1 y TypeScript 5.9.3. Desde la raíz reproducir con `npm ci --ignore-scripts` y `npm run typecheck`. Instalación limpia desde caché y compilación estricta completadas sin errores. npm avisó de una opción de entorno http-proxy desconocida.
 - RF-01-AC-1 y RF-01-AC-2. Se esperaba y se observó que ambos borradores son representables y solo el primero satisface la forma completa. Al desactivar en memoria las cuatro directivas de error esperado, se observaron cuatro diagnósticos TS2322. Se rechazaron la forma incompleta, su envío al motor, el flujo completo sin validar y un límite textual.
 - Pendientes para T03 y T04 las pruebas funcionales de destinos existentes, límites enteros no negativos, ciclos y bloqueo del botón. Las comprobaciones de tipos no acreditan cobertura funcional ni autorización para integrar.
+
+### T02 · DoR verificada antes de construir
+
+- T02, HU-01, RF-01-AC-1 y RF-01-AC-2. Permitir al analista corregir el recorrido de las facturas antes de simular. Contrato T01 disponible en 9b62d30.
+- Entrada de nodos, posiciones, condiciones, destinos y límites. Salida Borrador sin coordenadas ni referencias de React Flow, entregado mediante ValidarFlujo. Conservar las conexiones incompletas al retirar su destino.
+- React y TypeScript en el navegador, datos sintéticos en memoria. No simular aprobación. El validador de negocio corresponde a T03 y el bloqueo a T04.
+- Aceptar una salida y una excepción con dos reintentos, editar el límite, desconectar y reconectar el destino sin recarga. Terminar al comprobar edición en navegador, entrega a una función de prueba y compilación estricta.
+
+### T02 · Evidencia local y revisión pendiente
+
+[Editor](../../../src/components/Editor.tsx) · [Conversión](../../../src/components/grafo.ts) · [Pruebas](../../../tests/editor.spec.mjs) · [Captura en Edge](../07-ux-ui/editor-t02.png)
+
+- Desde la raíz, usar npm ci, npm run build y npm run test:editor con Microsoft Edge instalado. Para editar, npm run dev. Los cambios del borrador se pierden al recargar.
+- Compilación correcta y dos pruebas de navegador aprobadas. RF-01-AC-1 y RF-01-AC-2 quedan parcialmente cubiertos. Se observaron dos reintentos, cambio a tres, destino ausente y reconexión. Al eliminar la tarea, se conservaron las ramas entrantes sin destino. El doble de ValidarFlujo recibió el borrador sin posiciones. La aplicación normal espera el validador de T03.
+- La segunda prueba creó una quinta tarea, conectó por arrastre, comprobó el destino en el JSON y verificó ausencia de desbordamiento horizontal a 390 px.
+- Vite 8 sustituyó a Vite 7 porque la preparación de dependencias de desarrollo falló con permisos restringidos. Se conserva TypeScript estricto en el producto. Se omite la comprobación interna de declaraciones de bibliotecas mediante skipLibCheck por incompatibilidades de React Flow con exactOptionalPropertyTypes.
+- No hay integración, despliegue ni aceptación de la historia. Quedan pendientes los controles L2.
