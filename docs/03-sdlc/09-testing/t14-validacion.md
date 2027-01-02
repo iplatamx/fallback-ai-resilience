@@ -48,4 +48,4 @@ Revisión probada `3d82f87`. El operador ejecutó el modo integral sobre la expo
 
 Las pruebas 7 a 10 verificaron los criterios AC-3 y AC-4 con restablecimiento del canal, AC-5 con eventos simultáneos, AC-6 a dos velocidades y el caso de solo envío con pausa y reanudación. Las 112 pruebas incluyen las del ejecutor. No se suman las pruebas previas de T13. Sin fallos funcionales observados en esta corrida.
 
-Pendientes revisión humana de la revisión probada y demostración T15. La aprobación para integrar y la autorización de despliegue son independientes. La ejecución aislada no identifica el origen del tráfico observado antes.
+[T15 completada y ambas historias aceptadas](../03-backlog/sprint2_cierre.md). Pendiente la revisión técnica para integrar. La aprobación para integrar y la autorización de despliegue son independientes. La ejecución aislada no identifica el origen del tráfico observado antes.

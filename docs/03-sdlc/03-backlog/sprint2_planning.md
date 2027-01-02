@@ -2,6 +2,8 @@
 
 **Plan aprobado por el Product Owner · 1 de enero de 2027.** El analista podrá demostrar qué hito se cumplió al corte y repetir la corrida sin que la velocidad cambie el resultado. Se usarán datos sintéticos y un reloj local simulado, sin conexión bancaria.
 
+[Cierre funcional del 2 de enero de 2027](sprint2_cierre.md) · 11 de 11 puntos aceptados.
+
 ## Selección y capacidad
 
 El [Sprint 1](https://github.com/iplatamx/fallback-ai-resilience/pull/25) terminó con 16 puntos y dos defectos corregidos. No se midieron las horas reales. Se mantiene como hipótesis la disponibilidad flexible de un responsable individual, con una ventana estimada de 16 horas. Se estiman 14 horas de tareas y dos de contingencia. La referencia de un sprint es provisional.

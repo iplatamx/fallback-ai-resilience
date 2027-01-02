@@ -67,6 +67,7 @@ La secuencia definitiva se toma del repositorio de la metodología. Las siguient
   - [x] M3-A.3 — Confirmar la [secuencia comparada](docs/03-sdlc/03-backlog/priorizacion_comparada.md).
   - [x] M3-A.4 — Registrar la [reflexión del Product Owner](docs/03-sdlc/03-backlog/reflexion.md) sobre IA y calidad del SRS.
 - [x] M3-B — Aprobados el [Sprint 1](docs/03-sdlc/03-backlog/sprint1_planning.md), las [ocho tareas](docs/03-sdlc/03-backlog/tareas_tecnicas.md) registradas en el README del [tablero](https://github.com/users/iplatamx/projects/4) y la [definición de terminado](docs/03-sdlc/03-backlog/definition_of_done.md).
+- [x] M3-B · [Cierre funcional del Sprint 2](docs/03-sdlc/03-backlog/sprint2_cierre.md). HU-05 y HU-06 aceptadas. Integración pendiente.
 - [ ] 3.6 Trazar requisitos, historias, criterios, código y pruebas.
   - [x] [Matriz inicial](docs/03-sdlc/04-traceability/matriz.md) de requisitos, historias y pruebas previstas. Código y ejecución pendientes.
 - [ ] 3.7 Documentar arquitectura, diagramas y decisiones (SAD y ADR). Arquitectura local aprobada en [ADR-001](docs/03-sdlc/05-architecture/decision_arquitectonica.md). [Revisión tecnológica del MVP](docs/03-sdlc/05-architecture/stack_mvp.md) y adaptación M5-I aprobadas el 1 de enero de 2027.
