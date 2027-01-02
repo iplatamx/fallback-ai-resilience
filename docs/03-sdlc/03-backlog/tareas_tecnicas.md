@@ -267,3 +267,7 @@ HU-05 y HU-06, RF-02-AC-3 a AC-6. T13 con evidencia en 2376a88. Validar que el r
 #### T14 — Ejecutor integral
 
 Se conserva la DoR anterior. Usar la imagen local preparada con T13 y una exportación nueva del código versionado. Sin instalación en el host. Verificar solo bucle local y lock idéntico antes de ejecutar compilación, cobertura y navegador. Detener al primer error, incluido un proceso sin estado de salida. Ensayar secuencia y fallos mediante dobles. La consulta de vulnerabilidades queda fuera del contenedor sin red.
+
+### T14 — Verificación técnica integral de 3d82f87
+
+[Resultados](../09-testing/t14-validacion.md) y [trazabilidad](../04-traceability/matriz.md) actualizados. Pasaron 102 pruebas Vitest y 10 de Edge. Auditoría sin vulnerabilidades notificadas. Pendientes revisión humana y aceptación por historia en T15.

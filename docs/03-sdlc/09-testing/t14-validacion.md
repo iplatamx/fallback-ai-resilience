@@ -19,7 +19,7 @@ Los valores se derivan del caso unitario de T12. Son las expectativas para repet
 | A | 60 | −60 | 40 | 40 | 5 / 1.25 |
 | B | 60 | −20 | 20 | 20 | 0 / 0 |
 
-## Evidencia y pendientes
+## Antecedentes de la primera ejecución
 
 - Exportación limpia con manifiesto package-lock.json idéntico byte a byte al original. ESLint de seguridad sin errores y 13 advertencias previas. Secretlint sin coincidencias en código, pruebas, scripts, documentación de texto y configuración analizada.
 - Evidencia anterior de T13 con 98 pruebas Vitest y [10 pruebas en Edge](t13-edge.md). La ejecución limpia de T14 sigue pendiente.
@@ -27,8 +27,25 @@ Los valores se derivan del caso unitario de T12. Son las expectativas para repet
 - Pendientes instalación, compilación, cobertura, auditoría de dependencias, Vitest y Edge aislado sobre la exportación. Sin defectos funcionales nuevos confirmados. Tiempo de esfuerzo y tokens sin medición consolidada.
 - Falta revisión humana del cambio. Sin integración, despliegue ni aceptación de historias.
 
-## Repetición integral aislada
+## Preparación de la repetición integral
 
 Desde una exportación limpia de la revisión que incluye este cambio, ejecutar `node scripts/editor-aislado.mjs --integral`. La imagen local de T13 aporta las dependencias. Se exige coincidencia del lock, solo bucle local y ejecución de npm sin red. El [ejecutor](../../../scripts/editor-aislado.mjs) detiene la secuencia al fallar compilación, Vitest con cobertura o Playwright. Conservar la salida de consola antes de cerrar la terminal. No incluye auditoría en línea.
 
 Las [10 pruebas del ejecutor](../../../tests/unit/aislamiento.test.jsx) pasaron en el host. ESLint y Secretlint no reportaron hallazgos en los dos archivos de JavaScript modificados. Esta evidencia parcial no acredita la ejecución completa del contenedor. El producto y el lock se mantienen respecto de 2376a88.
+
+## Resultado consolidado del 1 de enero de 2027
+
+Revisión probada `3d82f87`. El operador ejecutó el modo integral sobre la exportación limpia con la imagen local de T13. Se toma únicamente el bloque posterior a `--integral` del registro compartido. Se superan los pendientes de compilación, cobertura, pruebas y auditoría. No se repitió la instalación en el host.
+
+| Control | Evidencia | Resultado |
+|---|---|---|
+| TypeScript y Vite | tsc --noEmit y compilación de producción en 8.16 s | Correcto |
+| Vitest | 9 archivos, 102 de 102 en 10.17 s | Correcto |
+| Cobertura de producto | 95.21 % de líneas y 89.91 % de ramas frente a mínimos de 80 % y 75 % | Correcto |
+| Motor src/simulation | 100 % de líneas, ramas, funciones e instrucciones medidas | Correcto |
+| Playwright en Edge | 6 regresiones y 4 pruebas del sprint, 10 de 10 en 1.3 min | Correcto |
+| Dependencias | npm audit --audit-level=high en la exportación, fuera del contenedor | 0 vulnerabilidades notificadas |
+
+Las pruebas 7 a 10 verificaron los criterios AC-3 y AC-4 con restablecimiento del canal, AC-5 con eventos simultáneos, AC-6 a dos velocidades y el caso de solo envío con pausa y reanudación. Las 112 pruebas incluyen las del ejecutor. No se suman las pruebas previas de T13. Sin fallos funcionales observados en esta corrida.
+
+Pendientes revisión humana de la revisión probada y demostración T15. La aprobación para integrar y la autorización de despliegue son independientes. La ejecución aislada no identifica el origen del tráfico observado antes.
