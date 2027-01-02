@@ -178,3 +178,65 @@ test("T13 · reiniciar también limpia la restauración del canal", () => {
     click("Reiniciar");
   }
 });
+
+test.each([true, false])(
+  "HU-06 conserva el avance parcial al acelerar, pausa=%s",
+  (pausa) => {
+    vi.useFakeTimers();
+    try {
+      click(preparar);
+      click("Corte bancario");
+      click("Preparar reproducción");
+      click("Iniciar");
+      const avanzar = (ms) =>
+        act(() => {
+          vi.advanceTimersByTime(ms);
+        });
+      const total = () =>
+        screen.getByLabelText("Historial de eventos").children.length;
+      avanzar(1000);
+      avanzar(2000);
+      if (pausa) {
+        click("Pausar");
+        avanzar(9000);
+      }
+      cambiar(screen.getByLabelText("Velocidad"), "4");
+      if (pausa) click("Reanudar");
+      avanzar(749);
+      expect(total()).toBe(1);
+      avanzar(1);
+      expect(total()).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  },
+);
+test("HU-06 reiniciar y avanzar manualmente descartan esperas parciales", () => {
+  vi.useFakeTimers();
+  try {
+    click(preparar);
+    click("Corte bancario");
+    click("Preparar reproducción");
+    const avanzar = (ms) =>
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+    const total = () =>
+      screen.getByLabelText("Historial de eventos").children.length;
+    click("Iniciar");
+    avanzar(800);
+    click("Reiniciar");
+    click("Iniciar");
+    avanzar(999);
+    expect(total()).toBe(0);
+    click("Pausar");
+    click("Avanzar un evento");
+    click("Reanudar");
+    avanzar(4999);
+    expect(total()).toBe(1);
+    avanzar(1);
+    expect(total()).toBe(2);
+  } finally {
+    vi.useRealTimers();
+  }
+});

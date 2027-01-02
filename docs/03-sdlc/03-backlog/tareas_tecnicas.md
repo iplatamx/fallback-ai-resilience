@@ -287,3 +287,9 @@ Prueba puntual de componentes con Vitest, jsdom y temporizadores simulados sobre
 #### T15 — Seguimiento de HU-06
 
 Se registraron [cinco mejoras para futuras iteraciones](backlog_completo.md#mejoras-posteriores-a-hu-06). Las variantes y la comparación se vinculan a HU-12 y HU-09. El 2 de enero de 2027 el Product Owner aceptó HU-06 con su alcance actual. T15 completada. Ver [cierre funcional del Sprint 2](sprint2_cierre.md).
+
+### T15 — Revisión previa a integración, corrección del intervalo de HU-06
+
+RF-02-AC-5 y AC-6. El analista debe poder pausar o cambiar velocidad sin repetir tiempo de presentación ya transcurrido. T13 disponible. Caso sintético con envío a las 14:55 y confirmación a las 15:00. Tras dos segundos a 1x, pausar y reanudar a 4x debe consumir solo los tres segundos restantes a velocidad normal, equivalentes a 750 ms. Un reinicio descarta el avance parcial. El paso manual descarta el resto del evento consumido. Validar con temporizadores simulados, sin cambiar el orden, los saldos ni los tiempos de negocio. Repetir controles antes de integrar.
+
+**Resultado del 2 de enero de 2027.** Dos pruebas reprodujeron la espera excesiva al acelerar con y sin pausa. Con la corrección se conserva el tiempo de presentación consumido en unidades de 1x. Otra prueba valida el descarte al reiniciar y avanzar manualmente. Pasaron las 105 pruebas de Vitest, TypeScript y Vite. El producto difiere de la evidencia anterior de Edge. Repetir la validación aislada antes de integrar.

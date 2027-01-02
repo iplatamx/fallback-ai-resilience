@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { iniciarCorrida } from "../simulation/corrida";
 import type { Hito } from "../simulation/corte";
 
@@ -54,6 +54,7 @@ export function Reproduccion({
 }) {
   const { motor, origen } = sesion;
   const [velocidad, acelerar] = useState(1);
+  const avance = useRef({ indice: -1, msBase: 0 });
   const espera = motor.esperaMs(velocidad);
   const cantidad = motor.historial.length;
   const fin = !motor.pendientes.length;
@@ -64,11 +65,21 @@ export function Reproduccion({
       return;
     }
     if (espera === undefined) return;
+    // Guardar la espera consumida en milisegundos a 1x, sin alterar el reloj de eventos.
+    if (avance.current.indice !== cantidad) {
+      avance.current = { indice: cantidad, msBase: 0 };
+    }
+    const tramo = avance.current;
+    const inicio = performance.now();
+    const restante = Math.max(0, espera - tramo.msBase / velocidad);
     const timer = setTimeout(() => {
       motor.avanzar();
       actualizar();
-    }, espera);
-    return () => clearTimeout(timer);
+    }, restante);
+    return () => {
+      clearTimeout(timer);
+      tramo.msBase += (performance.now() - inicio) * velocidad;
+    };
   }, [visible, motor, espera, cantidad, actualizar, velocidad]);
   return (
     <section className="reloj" aria-label="Reproducción">
@@ -114,6 +125,7 @@ export function Reproduccion({
         <button
           type="button"
           onClick={() => {
+            avance.current = { indice: -1, msBase: 0 };
             motor.reiniciar();
             limpiarCanal();
             motor.pausar();
