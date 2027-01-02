@@ -312,3 +312,13 @@ Responsable propuesto para T16–T20, desarrollador individual con asistencia de
 ### T16 · Revisión DoR
 
 Identificación, origen, dependencias y salida en la tabla. La rama integrada aporta lockfile y scripts. Evitar retrabajo detectando errores antes de integrar. Entrada por PR a main, Node 24 y permisos de lectura, sin credenciales persistentes ni despliegue. Una compilación fallida, una prueba fallida, menos de 80 % de líneas o 75 % de ramas o una vulnerabilidad alta o crítica deben fallar el control. Una revisión limpia debe pasar. DoR verificada para preparar el flujo. Comprobar la ejecución remota antes de cerrar T16. Edge aislado, análisis estático, secretos y aprobación humana siguen como controles separados.
+
+### T16 · Resultado
+
+Ejecución verificada en [Actions](https://github.com/iplatamx/fallback-ai-resilience/actions/runs/53262133440/job/164943347564) sobre 9e5514e. El responsable del proyecto aprobó el [PR #27](https://github.com/iplatamx/fallback-ai-resilience/pull/27) el 2 de enero de 2027. Integrado en 63cd161.
+
+### T17 · Revisión DoR
+
+Preparada para evaluación en memoria. HU-01 integrada. Aplicar [RF-09 y §4.1](../01-requirements/SRS_final.md) a identidad y rol sintéticos, ámbito, proceso, versión, acción, autoría y autorización específica de Dirección. Devolver permiso y motivo sin cambiar el modelo para prevenir cambios indebidos. Probar las 35 combinaciones, denegar por defecto y fuera de ámbito, bloquear al autor incluso con otro rol y rechazar una delegación para otro recurso o administrador. Termina al verificar estos resultados en Vitest y compilar. T18 aplicará la decisión y registrará los intentos. Sin credenciales reales.
+
+**Evidencia local T17.** El 2 de enero de 2027 pasaron la compilación y 143 pruebas unitarias, incluidas 38 de [permisos](../../../tests/unit/permisos.test.ts) para el [evaluador](../../../src/models/permisos.ts). Cobertura global de líneas 95.47 % y ramas 90.81 %. La integración en el escenario y la aceptación funcional quedan pendientes.
