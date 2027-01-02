@@ -164,3 +164,132 @@ DoR revisada para T08-L2. RF-01 y RF-02, cuatro criterios y entradas de la demos
 ### T08-L2 · DoR de CR-01 y CR-02
 
 RF-01 y RF-02, HU-01 y HU-04. Revisión de 8a7a9dc reproducida en Edge. T08 disponible. Evitar validar fragmentos aislados y atribuir saldos a otra tarea. Con datos sintéticos, bloquear componentes separados, permitir una tarea única y reactivar al conectar. Sin inicio explícito, comprobar conectividad sin dirección entre rutas habilitadas y conservar la validación de salida dirigida. Usar el componente mayor como referencia del diagnóstico. Conservar nombres repetidos y distinguirlos con el ID estable en editor, diagnóstico, parámetros y resultados. Esperar 80/20 para validar y sin estimación para su homónima. Terminar con regresiones, compilación, controles L2 y evidencia en la rama del PR 25. Sin integración ni despliegue.
+
+## Sprint 2
+
+[Plan aprobado M3-B](sprint2_planning.md). Responsable propuesto para T09–T14, Iván como desarrollador con apoyo de IA. T15 corresponde a Iván como Product Owner. Las horas incluyen pruebas. Selección aprobada el 1 de enero de 2027. Publicación en el tablero pendiente.
+
+| Tarea | Historia | Horas | Depende de | Resultado verificable |
+|---|---|---:|---|---|
+| T09 | HU-05 | 2 | HU-04 | Comparador inclusivo de tres hitos con confirmación positiva predeterminada. AC-3 pasa antes, al instante y después del corte. |
+| T10 | HU-05 | 2 | T09 | Selector e informe separan cumplimiento y confirmación pendiente. AC-4 y RD-02 impiden reenvío automático. |
+| T11 | HU-06 | 3 | HU-04 | Reloj y cola con secuencia estable. AC-5 consume un evento simultáneo y conserva la pausa. |
+| T12 | HU-06 | 2 | T11 | Reinicio restaura estado y semilla. AC-6 reproduce tiempos y saldos a dos velocidades. |
+| T13 | HU-06 | 2 | T10, T12 | Controles de pausa, paso, aceleración y reinicio conectados al informe. Una confirmación al corte se contabiliza antes del dictamen. |
+| T14 | Ambas | 2 | T13 | Ejecutar controles L2 y pruebas de regresión. Adjuntar evidencia de AC-3 a AC-6 con revisión del cambio. |
+| T15 | Ambas | 1 | T14 | Demostrar ambos escenarios y registrar aceptación o ajustes por historia. |
+
+### T09 · DoR verificada el 1 de enero de 2027
+
+HU-05, RF-02-AC-3, CU-02. HU-04 integrada en 5b9f478. Distinguir cumplimiento por envío, confirmación positiva o conciliación sin confundir un envío con un pago confirmado. Motor local determinista en TypeScript, sin reloj externo, operaciones bancarias ni interfaz. Entrada de una operación sintética con minutos enteros no negativos desde un origen común, corte inclusivo e hito opcional. Devolver hito aplicado, corte, cumplimiento y estado de los tres tiempos. Conservar el dato posterior distinguiéndolo de un registro ausente. Sin selección aplicar confirmación positiva. Las entradas inválidas se rechazan. Verificar el caso del plan 14:55, 15:00 y 15:10 con corte 15:00, igualdad, ausencia y minuto cero. Terminar con compilación, pruebas y cobertura L2. T10 presentará el dictamen y verificará RD-02.
+
+### T09 · Verificación local
+
+El [motor](../../../src/simulation/corte.ts) y sus [12 pruebas](../../../tests/unit/corte.test.ts) usan minutos desde un origen común. Desde las 14:00, envío 55 ≤ 60, confirmación 60 ≤ 60 y conciliación 70 > 60. El criterio predeterminado cumple por confirmación. Con solo envío el dictamen inicial cambia a incumplimiento y la confirmación queda pendiente.
+
+Pasaron compilación, 74 pruebas Vitest y 6 regresiones de Edge del editor anterior. Cobertura global de 92.68 % de líneas y 86.66 % de ramas. Auditoría sin vulnerabilidades y Secretlint sin coincidencias en el alcance de T08. ESLint sin errores, tres advertencias previas y tres nuevas revisadas. Las claves de consulta de tiempos y pruebas proceden de constantes y el hito seleccionado se valida contra la lista cerrada antes de consultar el resultado. Pendientes interfaz, prueba de RD-02 y revisión humana de integración.
+
+### T10 · DoR verificada el 1 de enero de 2027
+
+HU-05, RF-02-AC-3 y AC-4, RD-02. T09 disponible en a7ffc98. El analista debe distinguir el envío oportuno de la confirmación pendiente y evitar duplicidades. En el diálogo del proceso, seleccionar hito y capturar horas del mismo día local para una operación sintética. Mostrar los tres tiempos, el criterio y el cumplimiento al corte. Usar 14:55, 15:00 y 15:10 frente a 15:00. Esperar cumplimiento por envío y confirmación e incumplimiento por conciliación. Con solo envío, verificar ambos criterios y conservar el bloqueo de reenvío aunque vuelva el canal. Sin red, reloj real ni reintentos ejecutables. Terminar con regresión de capacidad, pruebas de dominio y navegador y controles L2.
+
+### T10 — Verificación local del 1 de enero de 2027
+
+El [informe](../../../src/components/CorteBancario.tsx) permite seleccionar envío, confirmación positiva o conciliación. Con corte a las 15:00, los dos primeros hitos del ejemplo cumplen y la conciliación de las 15:10 queda fuera de plazo. «Solo envío» conserva la hora capturada. Si falta confirmación al corte, el [simulador](../07-ux-ui/corte-t10.png) mantiene bloqueado el reenvío automático incluso al restablecer el canal. Solo se evalúan horas locales del mismo día, sin transmisiones reales.
+
+Compilación correcta, 78 pruebas Vitest y 7 de Edge aprobadas. Cobertura global de 93.43 % de líneas y 86.53 % de ramas. Auditoría npm sin vulnerabilidades y Secretlint sin coincidencias en el alcance de T08. ESLint registró cero errores y diez advertencias. Las cuatro nuevas corresponden a consultas por claves de la lista fija de hitos. Pendiente revisión humana de integración.
+
+### T11 — DoR verificada el 1 de enero de 2027
+
+HU-06, RF-02-AC-5. HU-04 completada según el [plan de Sprint 2](sprint2_planning.md). El analista debe poder aislar una decisión y examinar los demás eventos pendientes. Motor local en TypeScript con minutos simulados desde cero, sin temporizadores. Entrada de eventos identificados con instante finito no negativo. Salida de reloj, estado, historial y cola. Orden por instante y después por secuencia de creación. El dictamen espera a que se agoten los eventos del instante de corte. Con A y B a 60 y C a 55, consumir C, pausar y dar un paso debe dejar C y A en historial, B pendiente y el reloj pausado en 60. Verificar cola vacía, estados inválidos y aislamiento entre corridas. Termina con pruebas del motor y regresiones L2. Reinicio y presentación quedan en T12 y T13.
+
+### T11 — Verificación local del 1 de enero de 2027
+
+[Motor](../../../src/simulation/reloj.ts) y [pruebas de RF-02-AC-5](../../../tests/unit/reloj.test.ts). Comprobación manual por secuencia de creación 0, 1, 2 y 3 con minutos 60, 60, 55 y 70. El orden esperado es 2, 0, 1, 3. Tras consumir 2, pausar y avanzar una vez, la prueba confirmó historial 2, 0 y pendientes 1, 3 con pausa en 60. Queda un evento hasta el corte inclusivo. Tras otro paso, solo queda el de 70 y se puede evaluar el corte de 60. T13 conectará esta condición al informe.
+
+Primera ejecución local satisfactoria. Compilación, 84 pruebas Vitest (6 nuevas), 7 regresiones Edge. Cobertura global de líneas 93.93 % y ramas 87.50 %. Auditoría npm sin vulnerabilidades, Secretlint sin coincidencias en el alcance T08. ESLint sin errores, 13 advertencias. Las tres nuevas corresponden a accesos a la cola con cursor entero privado que solo avanza al consumir un evento. Pendientes revisión humana e integración. Sin medición de tokens.
+
+### T12 — DoR verificada el 1 de enero de 2027
+
+HU-06, RF-02-AC-6 y RNF-01. T11 disponible en d8c75e8. El analista necesita repetir una corrida para auditar sus decisiones. Según el [plan](sprint2_planning.md), conservar una instantánea local de eventos, decisiones, saldo inicial y semilla. Reiniciar restaura reloj, cola, saldo y secuencia aleatoria, limpia el historial y permite reproducir a otra velocidad. Los tiempos fijos no reciben variación. Para pruebas sintéticas se admite demora aleatoria explícita en minutos enteros. La velocidad solo modifica la espera de presentación. Con saldo inicial 0, entrada de 100 y salidas de 60 y 20 a los minutos 55, 60 y 60, esperar saldos 100, 40 y 20 a 1x y 4x. Comprobar también reinicio parcial, empates, aislamiento, semilla y entradas inválidas. Termina al verificar igualdad completa y controles L2. Sin interfaz, persistencia ni servicios externos.
+
+### T12 — Verificación local del 1 de enero de 2027
+
+[Motor de reproducción](../../../src/simulation/corrida.ts) y [pruebas de RF-02-AC-6](../../../tests/unit/corrida.test.ts). Semilla 42, decisión autorizar, orden C, A, B. Cálculo manual 0 + 100 = 100, 100 − 60 = 40, 40 − 20 = 20. En ambas ejecuciones coinciden los tres registros completos en minutos 55, 60 y 60. A 1x se adopta un segundo por minuto simulado. Las esperas calculadas fueron 55, 5 y 0 segundos frente a 13.75, 1.25 y 0 a 4x. El reinicio parcial recuperó el saldo de 5 del segundo caso. En otro caso con demora sintética de 0 a 99 minutos, se reprodujeron los minutos 8, 25 y 57.
+
+Primera ejecución satisfactoria. Compilación, 88 pruebas Vitest (4 nuevas), 7 regresiones Edge. Cobertura global de líneas 94.61 % y ramas 88.74 %. Auditoría npm sin vulnerabilidades, Secretlint sin coincidencias en el alcance T08 y ESLint con 13 advertencias previas y cero errores. Sin medición de tokens. La comprobación de velocidad se hizo en el motor. Pendientes controles visuales T13, validación integral T14 y revisión humana.
+
+### T13 — DoR verificada el 1 de enero de 2027
+
+HU-06 y HU-05, RF-02-AC-3 a AC-6, RD-02. T10 y T12 disponibles en 09db57e y 9f37051. El analista necesita inspeccionar el instante de corte sin anticipar resultados y repetir decisiones. Usar las horas locales, criterio y semilla de una operación sintética. Mostrar reloj, pendientes, historial, saldo de operaciones sin confirmación y dictamen. Insertar el corte tras los hitos simultáneos. Pausar, avanzar un evento, reanudar, acelerar y reiniciar sin acumular datos. Envío y confirmación a las 15:00 deben producir dos pasos separados antes del dictamen favorable. Sin confirmación, bloquear reenvío. Repetir a 1x y 4x con igual historial. Termina con pruebas de interfaz, regresiones y controles L2. Sin red bancaria ni persistencia.
+
+### T13 — Implementación local con validación de navegador pendiente
+
+[Controles](../../../src/components/Reproduccion.tsx), [informe](../../../src/components/CorteBancario.tsx) y [pruebas de interfaz](../../../tests/unit/editor.test.jsx). El reloj empieza un minuto antes del primer evento, como mínimo a medianoche. La semilla se conserva y los hitos bancarios fijos no tienen demora aleatoria. Con envío y confirmación a las 15:00 el saldo pendiente pasa de 1 a 0 y el tercer paso emite el dictamen favorable. El historial coincide a 1x y 4x con temporizadores simulados. El reinicio limpia también el estado del canal.
+
+Compilación correcta, 92 pruebas Vitest aprobadas, cobertura global 95.21 % de líneas y 89.91 % de ramas. ESLint sin errores y 13 advertencias previas. Secretlint sin coincidencias y npm audit sin vulnerabilidades. La revisión automática interrumpió las [pruebas de Edge](../../../tests/editor.spec.mjs) tras detectar telemetría externa. Solo se registraron cuatro regresiones previas en esa ejecución. Pendiente verificar la revisión final en navegador, incluida la vista móvil. L2 abierto. Sin integración ni despliegue.
+
+#### T13 — Preparación de la verificación aislada
+
+HU-06, RF-02-AC-5 y AC-6. El bloqueo de telemetría exige separar el navegador de la red externa. Entrada de código y pruebas de T13, motor Docker local e imagen Linux local preparada con Edge, Node y dependencias del lock. Verificar los requisitos al ejecutar. Solo se permite la interfaz de bucle local dentro del contenedor. Sin motor, imagen, coincidencia de dependencias o aislamiento, detener antes de abrir el navegador. Comprobar las ramas de rechazo y conservar T13 abierta hasta ejecutar en navegador.
+
+#### T13 — Resultado parcial de aislamiento, 1 de enero de 2027
+
+El [ejecutor](../../../scripts/editor-aislado.mjs) usa el motor Docker local, una imagen preinstalada sin descarga, montajes de solo lectura y red desactivada. Antes de Playwright comprueba que solo exista el bucle local y que coincida el archivo de dependencias. Es una ruta adicional. El comando habitual de Edge no aplica estos controles.
+
+Con el motor local disponible y una imagen de confianza fallback-edge-base:local con Node 24, Edge estable Linux y caché de npm para Linux en /opt/npm-cache, preparar desde la raíz con el [Dockerfile](../../../scripts/editor.Dockerfile) y su [filtro de contexto](../../../scripts/editor.Dockerfile.dockerignore). Usar solo una base local verificada. No ejecutar el build si falta la base.
+
+~~~powershell
+docker build --network=none --pull=false -f scripts/editor.Dockerfile -t fallback-editor:local .
+node scripts/editor-aislado.mjs
+~~~
+
+El motor local no respondió. La ejecución real se detuvo antes de abrir Edge. La disponibilidad de la imagen, el build y las diez pruebas de navegador quedan sin verificar. Las [pruebas del control](../../../tests/unit/aislamiento.test.jsx) cubren interfaces no admitidas, motor ausente y argumentos del contenedor mediante dobles. Vitest con bloqueo temporal de interfaces de red de Node pasó 95 de 95, con 95.21 % de líneas y 89.91 % de ramas de producto. ESLint sin errores y con 13 advertencias anteriores. Secretlint sin hallazgos en scripts y prueba nueva. L2 sigue abierto.
+
+#### T13 — Preparación de imágenes autorizada
+
+HU-06, RF-02-AC-5 y AC-6. El usuario autorizó las descargas iniciales. La base local ausente impide ejecutar las pruebas aisladas. Preparar Node 24, Edge estable y caché Linux desde el lock. Limitar el contexto a los manifiestos. Permitir red durante el aprovisionamiento de la base, bloquearla en la segunda construcción y en las pruebas. Ante fallo detener la secuencia sin abrir Edge en el host. Verificar órdenes y fallos con dobles y registrar por separado la construcción y prueba reales.
+
+#### T13 — Instalación inicial y verificación
+
+Desde la raíz, ejecutar una vez `node scripts/editor-aislado.mjs --preparar` para construir la [base](../../../scripts/base.Dockerfile) con acceso a los repositorios de Node, Debian, Microsoft y npm. El [filtro](../../../scripts/base.Dockerfile.dockerignore) limita los archivos del proyecto a los manifiestos. Esta secuencia sustituye el paso manual de construcción anterior. La segunda imagen usa la caché de Linux sin red y después se ejecutan las pruebas con red aislada. Para repeticiones usar `node scripts/editor-aislado.mjs`. Se requiere Docker Desktop local en modo Linux con soporte para Dockerfile y BuildKit.
+
+Vitest pasó 98 de 98 con tres comprobaciones nuevas mediante dobles. Secretlint sin hallazgos y ESLint sin mensajes en los dos archivos JS modificados. La consulta inicial de la API de Docker fue denegada en la sesión del agente. Pendientes ambas construcciones y las pruebas reales de Edge.
+
+#### T13 — Validación de navegador completada el 1 de enero de 2027
+
+La [evidencia de Edge](../09-testing/t13-edge.md) resuelve el pendiente de construcción y ejecución anterior. Pasaron las 10 pruebas en 20.6 s, incluidas las tres de T13. El resultado complementa las 98 pruebas de Vitest. Sigue T14, verificación integral sobre copia limpia. La revisión humana de integración sigue pendiente.
+
+### T14 — DoR verificada el 1 de enero de 2027
+
+HU-05 y HU-06, RF-02-AC-3 a AC-6. T13 con evidencia en 2376a88. Validar que el resultado es reproducible sin estado previo y entregar evidencia para revisión humana. Entrada de revisión limpia, manifiestos y escenarios sintéticos del [plan](sprint2_planning.md). Esperar igualdad inclusiva a las 15:00, bloqueo sin confirmación, pausa tras un evento y repetición idéntica a 1x y 4x. Verificar compilación, Vitest, Edge aislado, cobertura, análisis de seguridad y trazabilidad según L2. El acceso del agente al motor Docker está restringido. La ejecución de navegador se verifica con evidencia del operador en la copia limpia. Cualquier control ausente deja T14 abierta. Sin integración ni despliegue.
+
+#### T14 — Ejecutor integral
+
+Se conserva la DoR anterior. Usar la imagen local preparada con T13 y una exportación nueva del código versionado. Sin instalación en el host. Verificar solo bucle local y lock idéntico antes de ejecutar compilación, cobertura y navegador. Detener al primer error, incluido un proceso sin estado de salida. Ensayar secuencia y fallos mediante dobles. La consulta de vulnerabilidades queda fuera del contenedor sin red.
+
+### T14 — Verificación técnica integral de 3d82f87
+
+[Resultados](../09-testing/t14-validacion.md) y [trazabilidad](../04-traceability/matriz.md) actualizados. Pasaron 102 pruebas Vitest y 10 de Edge. Auditoría sin vulnerabilidades notificadas. Pendientes revisión humana y aceptación por historia en T15.
+
+### T15 — Aceptación por historia del Sprint 2
+
+El 1 de enero de 2027, tras la [validación integral de 3d82f87](../09-testing/t14-validacion.md), el Product Owner aceptó HU-05 en su alcance actual. El objetivo es distinguir el cumplimiento bancario del cierre operativo e inspeccionar el historial sin afectar pagos reales. Se usan únicamente datos sintéticos locales.
+
+**HU-05 · Aceptada.** Envío 14:55, confirmación positiva 15:00 y conciliación 15:10. El corte de las 15:00 incluye ese instante. Con el criterio predeterminado la operación cumple, aunque no tiene margen. La conciliación posterior no demuestra por sí sola un incumplimiento de su propio SLA. Se mantienen los tres criterios configurables y el bloqueo de reenvío ante incertidumbre. La prueba de solo envío figura en T14. Las [mejoras](backlog_completo.md#mejoras-posteriores-a-hu-05) se mantienen fuera del sprint.
+
+**HU-06 · Aceptada el 2 de enero de 2027.** Preparar envío y confirmación a las 15:00 con semilla 42. Avanzar una vez y verificar que el envío queda registrado en pausa, con la confirmación y el corte pendientes. Comparar después el historial a 1x y 4x tras reiniciar. Terminar al registrar aceptación o ajustes del Product Owner. Sin autorización de integración ni despliegue.
+
+#### T15 — Demostración técnica HU-06
+
+Prueba puntual de componentes con Vitest, jsdom y temporizadores simulados sobre el producto de 3d82f87. Con semilla 42 y criterio de confirmación positiva se avanzó un evento por paso. A las 15:00 se procesaron sucesivamente envío, confirmación y corte. Tras los dos primeros pasos el dictamen permaneció pendiente. El tercero informó cumplimiento. El cuarto procesó la conciliación de las 15:10. Se verificó la pausa entre pasos, el historial vacío al reiniciar y la igualdad de los cuatro registros al reproducir a 1x y 4x. Una prueba temporal aprobada, separada de las 112 de T14. La decisión se registra al cierre de T15.
+
+#### T15 — Seguimiento de HU-06
+
+Se registraron [cinco mejoras para futuras iteraciones](backlog_completo.md#mejoras-posteriores-a-hu-06). Las variantes y la comparación se vinculan a HU-12 y HU-09. El 2 de enero de 2027 el Product Owner aceptó HU-06 con su alcance actual. T15 completada. Ver [cierre funcional del Sprint 2](sprint2_cierre.md).
+
+### T15 — Revisión previa a integración, corrección del intervalo de HU-06
+
+RF-02-AC-5 y AC-6. El analista debe poder pausar o cambiar velocidad sin repetir tiempo de presentación ya transcurrido. T13 disponible. Caso sintético con envío a las 14:55 y confirmación a las 15:00. Tras dos segundos a 1x, pausar y reanudar a 4x debe consumir solo los tres segundos restantes a velocidad normal, equivalentes a 750 ms. Un reinicio descarta el avance parcial. El paso manual descarta el resto del evento consumido. Validar con temporizadores simulados, sin cambiar el orden, los saldos ni los tiempos de negocio. Repetir controles antes de integrar.
+
+**Resultado del 2 de enero de 2027.** Dos pruebas reprodujeron la espera excesiva al acelerar con y sin pausa. Con la corrección se conserva el tiempo de presentación consumido en unidades de 1x. Otra prueba valida el descarte al reiniciar y avanzar manualmente. Pasaron las 105 pruebas de Vitest, TypeScript y Vite. El producto difiere de la evidencia anterior de Edge. Repetir la validación aislada antes de integrar.

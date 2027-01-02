@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createElement } from "react";
+import { act, createElement } from "react";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { Editor } from "../../src/components/Editor";
 import { validarFlujo } from "../../src/models/validarFlujo";
@@ -68,4 +68,175 @@ test("RF-02 · conservar balance y omitir la estimación sin datos", async () =>
   await screen.findByText("80");
   expect(saldos()).toEqual(["100", "80", "20"]);
   click("Volver al editor");
+});
+
+test("T10 · informe al corte sin perder la simulación de capacidad", async () => {
+  click(preparar);
+  click("Corte bancario");
+  const criterio = screen.getByLabelText(/Hito de cumplimiento/);
+  expect(criterio.value).toBe("confirmacion");
+  expect(screen.getByText(/Cumple al corte/)).toBeTruthy();
+  cambiar(criterio, "conciliacion");
+  expect(screen.getByText(/No cumple al corte/)).toBeTruthy();
+  cambiar(screen.getByLabelText("Hora de Envío"), "14:42");
+  click("Solo envío");
+  expect(screen.getByLabelText("Hora de Envío").value).toBe("14:42");
+  cambiar(criterio, "envio");
+  expect(screen.getByText(/Cumple al corte/)).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("checkbox", { name: /Simular restablecimiento/ }),
+  );
+  expect(screen.getByText(/El bloqueo continúa/)).toBeTruthy();
+  cambiar(screen.getByLabelText("Hora de Confirmación positiva"), "14:40");
+  expect(screen.getByRole("alert").textContent).toMatch(/preceder/);
+  cambiar(screen.getByLabelText("Hora de corte"), "");
+  expect(screen.getByRole("alert").textContent).toMatch(/Indica/);
+  click("Capacidad");
+  click("Simular");
+  await screen.findByText("80");
+});
+
+test("T13 · valida semilla y restaura parámetros y pausa", () => {
+  click(preparar);
+  click("Corte bancario");
+  cambiar(screen.getByLabelText("Semilla"), "-1");
+  expect(screen.getByRole("alert").textContent).toMatch(/entero/);
+  cambiar(screen.getByLabelText("Semilla"), "7");
+  click("Preparar reproducción");
+  click("Avanzar un evento");
+  expect(screen.getByText(/Saldo 1/)).toBeTruthy();
+  click("Reanudar");
+  click("Capacidad");
+  click("Corte bancario");
+  expect(screen.getByText(/En pausa/)).toBeTruthy();
+  click("Reiniciar");
+  expect(screen.getByText(/Historial · 0/)).toBeTruthy();
+  click("Volver a parámetros");
+  expect(screen.getByLabelText("Semilla").value).toBe("7");
+});
+
+test("T13 · al corte se procesan ambos hitos antes del dictamen", () => {
+  click(preparar);
+  click("Corte bancario");
+  cambiar(screen.getByLabelText("Hora de Envío"), "15:00");
+  click("Preparar reproducción");
+  for (const n of [1, 2]) {
+    click("Avanzar un evento");
+    expect(screen.getByLabelText("Historial de eventos").children).toHaveLength(
+      n,
+    );
+    expect(screen.getByText(/15:00 · En pausa/)).toBeTruthy();
+    expect(screen.getByText(/Dictamen pendiente/)).toBeTruthy();
+  }
+  click("Avanzar un evento");
+  expect(screen.getByText(/Cumple al corte/)).toBeTruthy();
+});
+test("T13 · reproducción automática y reinicio a 4x", () => {
+  vi.useFakeTimers();
+  try {
+    click(preparar);
+    click("Corte bancario");
+    click("Preparar reproducción");
+    const historial = () =>
+      screen.getByLabelText("Historial de eventos").textContent;
+    const avanzar = (ms) =>
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+    click("Iniciar");
+    click("Pausar");
+    avanzar(20000);
+    expect(historial()).toBe("");
+    click("Iniciar");
+    for (const ms of [1000, 5000, 0, 10000]) avanzar(ms);
+    const original = historial();
+    expect(original).toMatch(/Conciliación/);
+    click("Reiniciar");
+    expect(historial()).toBe("");
+    cambiar(screen.getByLabelText("Velocidad"), "4");
+    click("Iniciar");
+    for (const ms of [250, 1250, 0, 2500]) avanzar(ms);
+    expect(historial()).toBe(original);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+test("T13 · reiniciar también limpia la restauración del canal", () => {
+  click(preparar);
+  click("Corte bancario");
+  click("Solo envío");
+  click("Preparar reproducción");
+  for (const vuelta of [1, 2]) {
+    click("Avanzar un evento");
+    click("Avanzar un evento");
+    expect(screen.getByText(/Reenvío automático bloqueado/)).toBeTruthy();
+    const canal = screen.getByRole("checkbox", {
+      name: /Simular restablecimiento/,
+    });
+    expect(canal.checked).toBe(false);
+    fireEvent.click(canal);
+    click("Reiniciar");
+  }
+});
+
+test.each([true, false])(
+  "HU-06 conserva el avance parcial al acelerar, pausa=%s",
+  (pausa) => {
+    vi.useFakeTimers();
+    try {
+      click(preparar);
+      click("Corte bancario");
+      click("Preparar reproducción");
+      click("Iniciar");
+      const avanzar = (ms) =>
+        act(() => {
+          vi.advanceTimersByTime(ms);
+        });
+      const total = () =>
+        screen.getByLabelText("Historial de eventos").children.length;
+      avanzar(1000);
+      avanzar(2000);
+      if (pausa) {
+        click("Pausar");
+        avanzar(9000);
+      }
+      cambiar(screen.getByLabelText("Velocidad"), "4");
+      if (pausa) click("Reanudar");
+      avanzar(749);
+      expect(total()).toBe(1);
+      avanzar(1);
+      expect(total()).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  },
+);
+test("HU-06 reiniciar y avanzar manualmente descartan esperas parciales", () => {
+  vi.useFakeTimers();
+  try {
+    click(preparar);
+    click("Corte bancario");
+    click("Preparar reproducción");
+    const avanzar = (ms) =>
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+    const total = () =>
+      screen.getByLabelText("Historial de eventos").children.length;
+    click("Iniciar");
+    avanzar(800);
+    click("Reiniciar");
+    click("Iniciar");
+    avanzar(999);
+    expect(total()).toBe(0);
+    click("Pausar");
+    click("Avanzar un evento");
+    click("Reanudar");
+    avanzar(4999);
+    expect(total()).toBe(1);
+    avanzar(1);
+    expect(total()).toBe(2);
+  } finally {
+    vi.useRealTimers();
+  }
 });

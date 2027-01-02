@@ -222,3 +222,97 @@ test("CR-01 y CR-02 · conectar la tarea aislada y distinguir saldos", async ({
     page.locator("article").filter({ hasText: "Validar factura [tarea-1]" }),
   ).toContainText("Sin estimación");
 });
+
+test("T10 · RF-02-AC-3 y AC-4 con restablecimiento de canal", async ({
+  page,
+}) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.getByRole("button", { name: "Preparar simulación" }).click();
+  await page.getByRole("button", { name: "Corte bancario" }).click();
+  const criterio = page.getByLabel("Hito de cumplimiento");
+  const informe = page.getByRole("region", { name: "Evaluación bancaria" });
+  await expect(criterio).toHaveValue("confirmacion");
+  await expect(informe).toContainText("Cumple al corte de las 15:00");
+  await criterio.selectOption("conciliacion");
+  await expect(informe).toContainText("No cumple al corte");
+  await page.getByText("Solo envío").click();
+  await criterio.selectOption("confirmacion");
+  await expect(informe).toContainText("No cumple al corte");
+  await criterio.selectOption("envio");
+  await expect(informe).toContainText("Cumple al corte");
+  await page.getByRole("checkbox", { name: /restablecimiento/ }).check();
+  await expect(informe).toContainText("Reenvío automático bloqueado");
+  await expect(informe).toContainText("El bloqueo continúa");
+  if (process.env.T10_CAPTURE)
+    await page.screenshot({ path: process.env.T10_CAPTURE });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page
+      .locator("dialog[open]")
+      .evaluate((d) => d.scrollWidth <= d.clientWidth),
+  ).toBe(true);
+});
+
+async function abrirReloj(page) {
+  await page.goto(server.resolvedUrls.local[0]);
+  const boton = (name) => page.getByRole("button", { name, exact: true });
+  await boton("Preparar simulación").click();
+  await boton("Corte bancario").click();
+  return boton;
+}
+test("T13 · AC-5 separa los hitos simultáneos y evalúa después", async ({
+  page,
+}) => {
+  const boton = await abrirReloj(page);
+  await page.getByLabel("Hora de Envío").fill("15:00");
+  await boton("Preparar reproducción").click();
+  const lista = page
+    .getByRole("list", { name: "Historial de eventos" })
+    .locator("li");
+  await boton("Avanzar un evento").click();
+  await expect(lista).toHaveCount(1);
+  await expect(page.getByText("15:00 · En pausa")).toBeVisible();
+  await expect(page.getByText(/Dictamen pendiente/)).toBeVisible();
+  await boton("Avanzar un evento").click();
+  await expect(lista).toHaveCount(2);
+  await expect(page.getByText(/Dictamen pendiente/)).toBeVisible();
+  await boton("Avanzar un evento").click();
+  await expect(page.getByText(/Cumple al corte/)).toBeVisible();
+  await expect(lista).toHaveCount(3);
+  if (process.env.T13_CAPTURE)
+    await page.screenshot({ path: process.env.T13_CAPTURE });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page
+      .locator("dialog[open]")
+      .evaluate((d) => d.scrollWidth <= d.clientWidth),
+  ).toBe(true);
+});
+test("T13 · AC-6 reproduce el historial a 1x y 4x", async ({ page }) => {
+  const boton = await abrirReloj(page);
+  await page.getByLabel("Hora de Conciliación").fill("");
+  await page.getByLabel("Hora de Envío").fill("14:59");
+  await boton("Preparar reproducción").click();
+  const lista = page
+    .getByRole("list", { name: "Historial de eventos" })
+    .locator("li");
+  await boton("Iniciar").click();
+  await expect(lista).toHaveCount(3);
+  const normal = await lista.allTextContents();
+  await boton("Reiniciar").click();
+  await expect(lista).toHaveCount(0);
+  await page.getByLabel("Velocidad").selectOption("4");
+  await boton("Iniciar").click();
+  await expect(lista).toHaveText(normal);
+});
+test("T13 · solo envío, pausa y reanudación", async ({ page }) => {
+  const boton = await abrirReloj(page);
+  await boton("Solo envío").click();
+  await boton("Preparar reproducción").click();
+  await boton("Iniciar").click();
+  await expect(page.getByText(/14:55 · En curso/)).toBeVisible();
+  await boton("Pausar").click();
+  await page.getByLabel("Velocidad").selectOption("8");
+  await boton("Reanudar").click();
+  await expect(page.getByText(/Reenvío automático bloqueado/)).toBeVisible();
+});

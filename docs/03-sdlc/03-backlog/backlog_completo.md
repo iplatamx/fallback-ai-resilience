@@ -295,3 +295,27 @@ Como responsable de transformación, quiero resumir resultados y recomendaciones
 
 - **RF-08-AC-8** Dado que existen ejecuciones comparables, cuando se genera el reporte, entonces se identifican las versiones AS-IS y TO-BE, falla, respaldo, resultados, supuestos y motivos de la recomendación.
 - **RF-08-AC-9** Dado que la evaluación está incompleta, cuando se genera el reporte, entonces se muestran los límites de evidencia y se omite la recomendación de implementar.
+
+## Mejoras posteriores a HU-05
+
+Propuestas registradas por acuerdo del 1 de enero de 2027. Fuera del Sprint 2, sin puntos ni fecha asignados. Refinar antes de incorporarlas al SRS.
+
+| Mejora | Resultado esperado | Decisión pendiente |
+|---|---|---|
+| Margen operativo | Calcular corte menos hora del hito elegido. Mostrar +5 min para 14:55, 0 para 15:00 y −10 para 15:10. Si falta el hito, mostrar pendiente. Advertir cuando se cumpla sin margen. | Acordar los umbrales de alerta anticipada. |
+| Conciliación independiente | Separar el dictamen bancario del cierre operativo. Mostrar la hora de conciliación y el tiempo desde el corte. Sin SLA configurado, indicar «Por definir». | Establecer inicio, plazo y calendario del SLA por proceso. |
+| Recomendaciones preventivas de IA | Ante margen insuficiente, proponer escenarios de retraso y recuperación, explicar los supuestos y dejar la decisión a una persona. Sin acciones automáticas. | Acordar criterios de supervisión y validar la calidad de las recomendaciones. |
+
+## Mejoras posteriores a HU-06
+
+Propuestas registradas durante T15 para futuras iteraciones. Orden sugerido por dependencia técnica, sin cambiar la prioridad de las historias aprobadas ni ampliar el Sprint 2. Los criterios siguientes quedan sujetos a refinamiento.
+
+| Orden | Funcionalidad | Historia relacionada | Cómo comprobarla |
+|---|---|---|---|
+| 1 | Línea de tiempo gráfica | HU-06 | Mostrar envío, confirmación y corte como tres eventos distintos a las 15:00. Resaltar el evento actual y diferenciar los ya procesados de los pendientes. |
+| 2 | Puntos de recuperación de la simulación | HU-06 y HU-12 | Guardar el estado justo después del envío. Al restaurarlo, recuperar el reloj, la secuencia, la cola, los saldos, los recursos, las decisiones y el estado del generador aleatorio. Repetir la corrida debe producir el mismo historial. |
+| 3 | Retroceso al evento anterior | HU-06 y HU-18 | Desde el dictamen de las 15:00, retroceder hasta la confirmación del mismo minuto. El dictamen vuelve a estar pendiente y la simulación permanece en pausa. Conservar la traza original para auditoría. |
+| 4 | Escenarios alternativos desde una pausa | HU-12, RF-04-AC-5 y AC-6 | Desde una falla del proceso digitalizado, crear dos variantes con el mismo estado de partida. Registrar su origen y comprobar que la reasignación de personal en una variante deja intactas la otra y la corrida original. |
+| 5 | Comparación simultánea de escenarios | HU-09, RF-08-AC-3 y AC-4 | Mostrar en paralelo dos estrategias ante la misma caída de IA con igual carga, turnos, horizonte y corte. Comparar cierres, pendientes, costos y capacidad de reversión. Señalar datos ausentes y diferencias en los supuestos. |
+
+Los puntos de recuperación permiten volver a un estado del simulador. La recuperación operativa se evalúa sobre el proceso digitalizado. HU-12 y HU-09 ya contemplan las dos últimas capacidades, por lo que se reutilizan esas historias.
