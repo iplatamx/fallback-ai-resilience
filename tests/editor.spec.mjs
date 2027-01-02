@@ -12,6 +12,22 @@ test.afterAll(async () => {
 });
 
 test.use({ channel: "msedge", viewport: { width: 1320, height: 820 } });
+test("T19 · separar ejecución y autorización del pago", async ({ page }) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const tarea = page.getByLabel("Tarea seleccionada");
+  const preparar = page.getByRole("button", { name: "Preparar simulación" });
+  await tarea.selectOption("autorizar");
+  await page.getByLabel("Autoriza el pago").selectOption({ label: "Persona A" });
+  await expect(preparar).toBeDisabled();
+  await tarea.selectOption("validar");
+  await expect(page.locator("#estado-flujo")).toContainText("Autorizar pago · Quien ejecuta no puede autorizar");
+  await expect(preparar).toBeDisabled();
+  await tarea.selectOption("autorizar");
+  await page.getByLabel("Ejecuta el pago").selectOption({ label: "Persona C" });
+  await preparar.click();
+  await expect(page.getByRole("dialog", { name: "Flujo preparado" })).toBeVisible();
+});
+
 test("T02 · editar excepción y entregar borrador sin estado visual", async ({
   page,
 }) => {

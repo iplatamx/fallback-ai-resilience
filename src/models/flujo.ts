@@ -8,10 +8,15 @@ export type Ruta = {
 
 export type RutaEditable = Omit<Ruta, "destino"> & { readonly destino?: string };
 
+// RD-03 · Identidades humanas del piloto, independientes de los roles del modelo.
+export const personasPiloto = ["Persona A", "Persona B", "Persona C"] as const;
+export type Funciones = { readonly ejecuta: string; readonly autoriza: string };
+
 export type Tarea<R extends RutaEditable = Ruta> = {
   readonly id: string;
   readonly metodo: "manual" | "regla" | "ia" | "agente";
   readonly revisionHumana: boolean;
+  readonly funciones?: Funciones;
   readonly rutas: readonly R[];
   readonly tasaHora?: number;
   readonly minutos?: number;

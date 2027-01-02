@@ -1,6 +1,6 @@
 import type { Node, Edge } from "@xyflow/react";
 import { MarkerType } from "@xyflow/react";
-import type { Borrador, RutaEditable, Tarea } from "../models/flujo";
+import { personasPiloto, type Borrador, type RutaEditable, type Tarea } from "../models/flujo";
 
 export type Nodo = Node<
   {
@@ -29,6 +29,9 @@ export function nodo(
         id,
         metodo: "manual",
         revisionHumana: true,
+        ...(id === "autorizar" ? {
+          funciones: { ejecuta: personasPiloto[0], autoriza: personasPiloto[1] },
+        } : {}),
         rutas,
         ...(tasaHora === undefined ? {} : { tasaHora }),
       },

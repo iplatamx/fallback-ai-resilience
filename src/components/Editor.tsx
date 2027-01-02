@@ -31,6 +31,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { prepararSimulacion } from "../models/prepararSimulacion";
+import { personasPiloto } from "../models/flujo";
 import type {
   FlujoEjecutable,
   RutaEditable,
@@ -165,6 +166,14 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
   const ref = useRef<ReactFlowInstance<Nodo, Edge> | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const actual = nodos.find((n) => n.id === id);
+  const funciones = actual?.data.tarea.funciones;
+  function asignar(funcion: "ejecuta" | "autoriza", persona: string) {
+    if (!funciones) return;
+    const asignacion = { ...funciones, [funcion]: persona };
+    cambiar(nodos.map(n => n.id !== id ? n : {
+      ...n, data: { ...n.data, tarea: { ...n.data.tarea, funciones: asignacion } },
+    }));
+  }
   const rutas = actual?.data.tarea.rutas ?? [];
   const edges = aristas(nodos);
   function cambiar(ns: Nodo[]) {
@@ -358,6 +367,29 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
                   }
                 />
               </label>
+              {funciones && (
+                <div role="group" aria-label="Separación de funciones">
+                  <div className="fila subtitulo">
+                    <ShieldCheck />
+                    <h3>Separación de funciones</h3>
+                  </div>
+                  <small>Elige dos personas distintas para el pago simulado.</small>
+                  {(["ejecuta", "autoriza"] as const).map(funcion => (
+                    <label key={funcion}>
+                      {funcion === "ejecuta" ? "Ejecuta el pago" : "Autoriza el pago"}
+                      <select
+                        value={funciones[funcion]}
+                        aria-invalid={!funciones[funcion] || funciones.ejecuta === funciones.autoriza}
+                        aria-describedby="estado-flujo"
+                        onChange={e => asignar(funcion, e.target.value)}
+                      >
+                        <option value="">Seleccionar persona</option>
+                        {personasPiloto.map(p => <option key={p}>{p}</option>)}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+              )}
               <div className="fila subtitulo">
                 <GitBranch />
                 <h3>Rutas de salida</h3>

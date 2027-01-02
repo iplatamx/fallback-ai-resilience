@@ -32,6 +32,25 @@ const cambiar = (element, value) =>
   fireEvent.change(element, { target: { value } });
 const preparar = "Preparar simulación";
 
+test("RF-01-AC-3 · el conflicto persiste al cambiar de tarea y se puede corregir", () => {
+  const tarea = screen.getByLabelText(/^Tarea seleccionada/);
+  const inicio = screen.getByRole("button", { name: preparar });
+  cambiar(tarea, "autorizar");
+  cambiar(screen.getByLabelText(/^Autoriza el pago/), "Persona A");
+  expect(inicio.disabled).toBe(true);
+  cambiar(tarea, "validar");
+  expect(screen.getByText(/Autorizar pago · Quien ejecuta/)).toBeTruthy();
+  expect(inicio.disabled).toBe(true);
+  cambiar(tarea, "autorizar");
+  const ejecuta = screen.getByLabelText(/^Ejecuta el pago/);
+  cambiar(ejecuta, "");
+  expect(inicio.disabled).toBe(true);
+  cambiar(ejecuta, "Persona C");
+  expect(inicio.disabled).toBe(false);
+  click(preparar);
+  expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
 test("RF-01 · bloquear excepción incompleta y recuperar", () => {
   const destino = screen.getAllByLabelText(/^Destino/)[1];
   cambiar(destino, "");
