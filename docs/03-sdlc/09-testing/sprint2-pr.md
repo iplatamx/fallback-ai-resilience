@@ -18,7 +18,7 @@ TypeScript y Vite correctos. Vitest pasó 105 de 105, con 95.31 % de líneas y 8
 
 - [x] Aceptación funcional de las dos historias en T15. Véase docs/03-sdlc/03-backlog/sprint2_cierre.md.
 - [x] Trazabilidad RF-02-AC-3 a AC-6 en docs/03-sdlc/04-traceability/matriz.md.
-- [ ] Repetir en copia limpia de `e4f19ee` con `node scripts/editor-aislado.mjs --integral`. Los diez casos de Edge documentados en T14 corresponden a `3d82f87`.
+- [x] Validación aislada de `e4f19ee` en copia limpia. Pasaron 105 pruebas de Vitest y 10 de Edge. Evidencia en docs/03-sdlc/09-testing/t14-validacion.md.
 - [ ] Registrar la decisión humana de integración sobre la revisión final.
 
 Sin despliegue ni cambios de infraestructura AWS. Si se requiere revertir tras integrar, revertir el cambio de integración y verificar las regresiones del Sprint 1.

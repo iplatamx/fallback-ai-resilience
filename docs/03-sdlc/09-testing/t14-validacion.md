@@ -49,3 +49,17 @@ Revisión probada `3d82f87`. El operador ejecutó el modo integral sobre la expo
 Las pruebas 7 a 10 verificaron los criterios AC-3 y AC-4 con restablecimiento del canal, AC-5 con eventos simultáneos, AC-6 a dos velocidades y el caso de solo envío con pausa y reanudación. Las 112 pruebas incluyen las del ejecutor. No se suman las pruebas previas de T13. Sin fallos funcionales observados en esta corrida.
 
 [T15 completada y ambas historias aceptadas](../03-backlog/sprint2_cierre.md). Pendiente la revisión técnica para integrar. La aprobación para integrar y la autorización de despliegue son independientes. La ejecución aislada no identifica el origen del tráfico observado antes.
+
+## Regresión final de HU-06 · 2 de enero de 2027
+
+El registro del operador confirma que la ejecución integral sobre la copia limpia de `e4f19ee` terminó correctamente. Se tomó la última ejecución del registro, posterior al error de entrada en PowerShell. Esta evidencia sustituye el conteo anterior para la revisión de integración.
+
+| Comprobación | Resultado |
+|---|---|
+| TypeScript y Vite | Compilación correcta, Vite en 3.79 s |
+| Vitest | 105 de 105 en 9 archivos, 9.42 s |
+| Cobertura | 95.31 % de líneas y 89.97 % de ramas |
+| Playwright en Edge | 10 de 10 en 1.1 min |
+| Total | 115 de 115 |
+
+Las tres pruebas adicionales de componentes cubren la aceleración con y sin pausa y el descarte de espera parcial al reiniciar o avanzar manualmente. Edge repitió las diez regresiones existentes, incluida la reproducción a dos velocidades. Pendiente de decisión humana para integrar.
