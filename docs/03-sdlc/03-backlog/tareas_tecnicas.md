@@ -293,3 +293,22 @@ Se registraron [cinco mejoras para futuras iteraciones](backlog_completo.md#mejo
 RF-02-AC-5 y AC-6. El analista debe poder pausar o cambiar velocidad sin repetir tiempo de presentación ya transcurrido. T13 disponible. Caso sintético con envío a las 14:55 y confirmación a las 15:00. Tras dos segundos a 1x, pausar y reanudar a 4x debe consumir solo los tres segundos restantes a velocidad normal, equivalentes a 750 ms. Un reinicio descarta el avance parcial. El paso manual descarta el resto del evento consumido. Validar con temporizadores simulados, sin cambiar el orden, los saldos ni los tiempos de negocio. Repetir controles antes de integrar.
 
 **Resultado del 2 de enero de 2027.** Dos pruebas reprodujeron la espera excesiva al acelerar con y sin pausa. Con la corrección se conserva el tiempo de presentación consumido en unidades de 1x. Otra prueba valida el descarte al reiniciar y avanzar manualmente. Pasaron las 105 pruebas de Vitest, TypeScript y Vite. El producto difiere de la evidencia anterior de Edge. Repetir la validación aislada antes de integrar.
+
+La [validación final](../09-testing/t14-validacion.md) incluyó 10 pruebas de Edge. Se integró en el [PR #26](https://github.com/iplatamx/fallback-ai-resilience/pull/26).
+
+## Sprint 3
+
+Responsable propuesto para T16–T20, desarrollador individual con asistencia de IA. El Product Owner realiza T21. Cada caso corresponde a la [demostración](sprint3_planning.md#demostración).
+
+| Tarea | Origen | Depende de | Horas | Evidencia de término |
+|---|---|---|---:|---|
+| T16 Automatizar controles de PR | M5-L | PR #26 | 2 | Resultado en GitHub Actions para compilación, pruebas, cobertura y auditoría |
+| T17 Evaluar permisos por identidad | HU-17 | HU-01 | 3 | Pruebas RF-09-AC-1, 2 y 4 y rechazo fuera de ámbito |
+| T18 Activar versión autorizada | HU-17 | T17 | 2 | RF-09-AC-3 con vínculo anterior y registro de decisión |
+| T19 Validar separación de funciones | HU-02 | T17 | 2 | RF-01-AC-3 bloquea el inicio en el editor |
+| T20 Detener y reanudar la tarea | HU-02 | T18 y T19 | 3 | RF-01-AC-4 en ejecución y prueba de regresión en pausa |
+| T21 Revisar y aceptar | Ambas | T16 a T20 | 2 | Seis resultados, evidencia L2 y decisión humana por historia |
+
+### T16 · Revisión DoR
+
+Identificación, origen, dependencias y salida en la tabla. La rama integrada aporta lockfile y scripts. Evitar retrabajo detectando errores antes de integrar. Entrada por PR a main, Node 24 y permisos de lectura, sin credenciales persistentes ni despliegue. Una compilación fallida, una prueba fallida, menos de 80 % de líneas o 75 % de ramas o una vulnerabilidad alta o crítica deben fallar el control. Una revisión limpia debe pasar. DoR verificada para preparar el flujo. Comprobar la ejecución remota antes de cerrar T16. Edge aislado, análisis estático, secretos y aprobación humana siguen como controles separados.
