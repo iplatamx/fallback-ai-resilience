@@ -1,6 +1,6 @@
 # Sprint 2 · Cierre funcional
 
-El 2 de enero de 2027 el Product Owner confirmó la aceptación de HU-06 y el cierre funcional del sprint. Se aceptaron las dos historias del [plan](sprint2_planning.md), 11 de 11 puntos. La revisión técnica para integrar en main sigue pendiente.
+El 2 de enero de 2027 el Product Owner confirmó la aceptación de HU-06 y el cierre funcional del sprint. Se aceptaron las dos historias del [plan](sprint2_planning.md), 11 de 11 puntos. El [PR #26](https://github.com/iplatamx/fallback-ai-resilience/pull/26) integró 7946642 en main mediante 45cbdb6 tras la autorización del responsable del proyecto. La revisión final de e4f19ee registró 105 pruebas Vitest y 10 de Edge aprobadas localmente. GitHub mostró cero controles automáticos. Las dos historias quedaron cerradas en el tablero.
 
 | Historia | Puntos | Decisión y evidencia |
 |---|---:|---|
