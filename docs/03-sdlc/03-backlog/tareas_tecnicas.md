@@ -346,3 +346,7 @@ Preparada sobre T18 y T19. HU-02, RF-01-AC-4 y RD-03. Evitar que el agente activ
 ### T21 · Primera ejecución integral
 
 El registro aportado para T19 y T20 muestra una compilación correcta, 157 pruebas Vitest aprobadas y 10 de 12 casos de Edge aprobados, incluidos T19 y T20. Los dos casos T13 de reproducción a 4× y pausa a 8× se detuvieron al seleccionar la velocidad. Playwright encontró dos etiquetas por coincidencia parcial. Se exige coincidencia exacta en ambas pruebas y se usa act de Testing Library para los temporizadores. Sin cambios en el producto. La repetición local de Vitest pasó las 157 pruebas sin los avisos de act. Pendientes la repetición aislada de Edge y la aceptación humana.
+
+### T21 · Segunda ejecución integral
+
+El 2 de enero de 2027 el responsable compartió el resultado del contenedor tras el ajuste de 1d5f8b8. Compilación correcta. Vitest completó 157 de 157 pruebas en 13 archivos (6.69 s). Cobertura global de líneas 96.33 % y ramas 91.78 %. Edge completó 12 de 12 casos en 32.6 s. Pasaron T19, T20 y las dos regresiones T13 de velocidad y pausa. Total de 169 pruebas aprobadas. La consola no imprime el hash de la revisión. La aceptación humana de HU-17 y HU-02 sigue pendiente.
