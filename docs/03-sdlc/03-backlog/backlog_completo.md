@@ -295,3 +295,13 @@ Como responsable de transformación, quiero resumir resultados y recomendaciones
 
 - **RF-08-AC-8** Dado que existen ejecuciones comparables, cuando se genera el reporte, entonces se identifican las versiones AS-IS y TO-BE, falla, respaldo, resultados, supuestos y motivos de la recomendación.
 - **RF-08-AC-9** Dado que la evaluación está incompleta, cuando se genera el reporte, entonces se muestran los límites de evidencia y se omite la recomendación de implementar.
+
+## Mejoras posteriores a HU-05
+
+Propuestas registradas por acuerdo del 1 de enero de 2027. Fuera del Sprint 2, sin puntos ni fecha asignados. Refinar antes de incorporarlas al SRS.
+
+| Mejora | Resultado esperado | Decisión pendiente |
+|---|---|---|
+| Margen operativo | Calcular corte menos hora del hito elegido. Mostrar +5 min para 14:55, 0 para 15:00 y −10 para 15:10. Si falta el hito, mostrar pendiente. Advertir cuando se cumpla sin margen. | Acordar los umbrales de alerta anticipada. |
+| Conciliación independiente | Separar el dictamen bancario del cierre operativo. Mostrar la hora de conciliación y el tiempo desde el corte. Sin SLA configurado, indicar «Por definir». | Establecer inicio, plazo y calendario del SLA por proceso. |
+| Recomendaciones preventivas de IA | Ante margen insuficiente, proponer escenarios de retraso y recuperación, explicar los supuestos y dejar la decisión a una persona. Sin acciones automáticas. | Acordar criterios de supervisión y validar la calidad de las recomendaciones. |

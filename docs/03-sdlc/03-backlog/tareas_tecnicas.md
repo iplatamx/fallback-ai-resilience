@@ -271,3 +271,11 @@ Se conserva la DoR anterior. Usar la imagen local preparada con T13 y una export
 ### T14 — Verificación técnica integral de 3d82f87
 
 [Resultados](../09-testing/t14-validacion.md) y [trazabilidad](../04-traceability/matriz.md) actualizados. Pasaron 102 pruebas Vitest y 10 de Edge. Auditoría sin vulnerabilidades notificadas. Pendientes revisión humana y aceptación por historia en T15.
+
+### T15 — Aceptación por historia del Sprint 2
+
+El 1 de enero de 2027, tras la [validación integral de 3d82f87](../09-testing/t14-validacion.md), el Product Owner aceptó HU-05 en su alcance actual. El objetivo es distinguir el cumplimiento bancario del cierre operativo e inspeccionar el historial sin afectar pagos reales. Se usan únicamente datos sintéticos locales.
+
+**HU-05 · Aceptada.** Envío 14:55, confirmación positiva 15:00 y conciliación 15:10. El corte de las 15:00 incluye ese instante. Con el criterio predeterminado la operación cumple, aunque no tiene margen. La conciliación posterior no demuestra por sí sola un incumplimiento de su propio SLA. Se mantienen los tres criterios configurables y el bloqueo de reenvío ante incertidumbre. La prueba de solo envío figura en T14. Las [mejoras](backlog_completo.md#mejoras-posteriores-a-hu-05) se mantienen fuera del sprint.
+
+**HU-06 · Pendiente de aceptación.** Preparar envío y confirmación a las 15:00 con semilla 42. Avanzar una vez y verificar que el envío queda registrado en pausa, con la confirmación y el corte pendientes. Comparar después el historial a 1x y 4x tras reiniciar. Terminar al registrar aceptación o ajustes del Product Owner. Sin autorización de integración ni despliegue.
