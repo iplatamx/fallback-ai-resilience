@@ -1,5 +1,5 @@
 // RF-09, §4.1. El escenario proporciona los perfiles y las autorizaciones.
-export type Accion = 'consultar' | 'modelar' | 'simular' | 'aprobar' | 'eliminar'
+export type Accion = 'consultar' | 'modelar' | 'simular' | 'aprobar' | 'eliminar' | 'proponer'
 const matriz = {
   direccion: ['consultar', 'simular', 'aprobar', 'eliminar'],
   administrador: ['consultar', 'modelar', 'simular'],
@@ -51,6 +51,8 @@ export function evaluarPermiso({ perfil, proceso, version, accion, autor, delega
   if (accion === 'modelar' && perfil.rol === 'agente')
     return denegar('El agente solo puede proponer cambios')
   const permisos: readonly Accion[] = matriz[perfil.rol]
+  if (accion === 'proponer' && (perfil.rol === 'agente' || permisos.includes('modelar')))
+    return { permitido: true, motivo: 'Propuesta sujeta a revisión humana' }
   return permisos.includes(accion)
     ? { permitido: true, motivo: 'Acción permitida por rol y ámbito' }
     : denegar('El rol no permite esta acción')
