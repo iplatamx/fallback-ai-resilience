@@ -333,7 +333,7 @@ test("T13 · AC-6 reproduce el historial a 1x y 4x", async ({ page }) => {
   const normal = await lista.allTextContents();
   await boton("Reiniciar").click();
   await expect(lista).toHaveCount(0);
-  await page.getByLabel("Velocidad").selectOption("4");
+  await page.getByLabel("Velocidad", { exact: true }).selectOption("4");
   await boton("Iniciar").click();
   await expect(lista).toHaveText(normal);
 });
@@ -344,7 +344,7 @@ test("T13 · solo envío, pausa y reanudación", async ({ page }) => {
   await boton("Iniciar").click();
   await expect(page.getByText(/14:55 · En curso/)).toBeVisible();
   await boton("Pausar").click();
-  await page.getByLabel("Velocidad").selectOption("8");
+  await page.getByLabel("Velocidad", { exact: true }).selectOption("8");
   await boton("Reanudar").click();
   await expect(page.getByText(/Reenvío automático bloqueado/)).toBeVisible();
 });

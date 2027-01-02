@@ -342,3 +342,7 @@ Preparada sobre T18 y T19. HU-02, RF-01-AC-4 y RD-03. Evitar que el agente activ
 **Resultado local T20.** TypeScript y Vite correctos. Pasaron 157 pruebas Vitest, con 96.33 % de líneas y 91.78 % de ramas globales. A 4× el bloqueo se conserva al avanzar el tiempo. Tras 400 ms a 1×, pausar y pasar a 4× quedan 150 ms. Playwright detectó 12 pruebas, aún sin ejecutar en Edge por falta de acceso a Docker.
 
 **Ensayo T21.** En Preparar simulación, abrir Supervisión y avanzar la tarea Validar factura. Intentar aprobar como Agente y como Persona D. Debe conservarse v1 en el minuto 1. Aprobar como Persona B y reanudar hasta el minuto 2 con v2. Reiniciar y rechazar como Persona C para comprobar que v1 sigue vigente. Revisar los intentos antes de reiniciar o cerrar porque el historial es local a la corrida.
+
+### T21 · Primera ejecución integral
+
+El registro aportado para T19 y T20 muestra una compilación correcta, 157 pruebas Vitest aprobadas y 10 de 12 casos de Edge aprobados, incluidos T19 y T20. Los dos casos T13 de reproducción a 4× y pausa a 8× se detuvieron al seleccionar la velocidad. Playwright encontró dos etiquetas por coincidencia parcial. Se exige coincidencia exacta en ambas pruebas y se usa act de Testing Library para los temporizadores. Sin cambios en el producto. La repetición local de Vitest pasó las 157 pruebas sin los avisos de act. Pendientes la repetición aislada de Edge y la aceptación humana.

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { act, createElement } from "react";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { createElement } from "react";
+import { act, render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { Editor } from "../../src/components/Editor";
 import { validarFlujo } from "../../src/models/validarFlujo";
 
