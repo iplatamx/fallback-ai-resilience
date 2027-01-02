@@ -1,4 +1,4 @@
-import { personasPiloto } from "./flujo";
+import { errorFunciones } from "./flujo";
 import type {
   Borrador,
   FlujoEjecutable,
@@ -80,12 +80,8 @@ export const validarFlujo: ValidarFlujo = (borrador: Borrador) => {
     problemas.push({ tarea: "Flujo", motivo: "Añade una tarea." });
   for (const { id, rutas, funciones } of borrador.tareas) {
     if (funciones || id === "autorizar") {
-      if (!funciones || !personasPiloto.some(p => p === funciones.ejecuta) ||
-          !personasPiloto.some(p => p === funciones.autoriza)) {
-        problemas.push({ tarea: id, motivo: "Selecciona quién ejecuta y quién autoriza." });
-      } else if (funciones.ejecuta === funciones.autoriza) {
-        problemas.push({ tarea: id, motivo: "Quien ejecuta no puede autorizar. Elige personas distintas." });
-      }
+      const motivo = errorFunciones(funciones);
+      if (motivo) problemas.push({ tarea: id, motivo });
     }
     if (!id.trim() || sinLimite.has(id)) {
       problemas.push({

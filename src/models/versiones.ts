@@ -1,5 +1,5 @@
 import type { FlujoEjecutable } from "./flujo";
-import { evaluarPermiso, type Perfil } from "./permisos";
+import { evaluarPermiso, type Perfil, type Solicitud } from "./permisos";
 
 type Version = { id: string; flujo: FlujoEjecutable; anterior?: string };
 type Propuesta = Version & { autor: string; anterior: string };
@@ -8,7 +8,7 @@ type Evento = {
   fechaSimulada: string;
   responsable: string;
   rol: Perfil["rol"];
-  accion: "proponer" | "aprobar" | "rechazar";
+  accion: "proponer" | "aprobar" | "rechazar" | "solicitar eliminación";
   version: string;
   vigenteAntes: string;
   vigenteDespues: string;
@@ -68,6 +68,13 @@ export function crearHistorial(proceso: string, inicial: string, flujo: FlujoEje
 
   return {
     proponer,
+    // Solo evalúa y registra la solicitud sobre la versión vigente.
+    solicitarEliminacion(perfil: Perfil, fecha: string, delegacion?: Solicitud["delegacion"]) {
+      const permiso = evaluarPermiso({
+        perfil, proceso, version: vigente, accion: "eliminar", ...(delegacion && { delegacion }),
+      });
+      return registrar(perfil, fecha, "solicitar eliminación", vigente, vigente, permiso.permitido, permiso.motivo);
+    },
     aprobar: (perfil: Perfil, id: string, fecha: string) => decidir(perfil, id, fecha, "aprobar"),
     rechazar: (perfil: Perfil, id: string, fecha: string) => decidir(perfil, id, fecha, "rechazar"),
     evaluarAprobacion(perfil: Perfil, id: string) {

@@ -97,6 +97,7 @@ test("RF-01-AC-3 · el conflicto persiste al cambiar de tarea y se puede corregi
   const inicio = screen.getByRole("button", { name: preparar });
   cambiar(tarea, "autorizar");
   cambiar(screen.getByLabelText(/^Autoriza el pago/), "Persona A");
+  expect(document.getElementById("aviso-pago")?.textContent).toContain("Elige personas distintas");
   expect(inicio.disabled).toBe(true);
   cambiar(tarea, "validar");
   expect(screen.getByText(/Autorizar pago · Quien ejecuta/)).toBeTruthy();
@@ -106,6 +107,7 @@ test("RF-01-AC-3 · el conflicto persiste al cambiar de tarea y se puede corregi
   cambiar(ejecuta, "");
   expect(inicio.disabled).toBe(true);
   cambiar(ejecuta, "Persona C");
+  expect(document.getElementById("aviso-pago")).toBeNull();
   expect(inicio.disabled).toBe(false);
   click(preparar);
   expect(screen.getByRole("dialog")).toBeTruthy();

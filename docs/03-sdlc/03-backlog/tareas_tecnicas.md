@@ -350,3 +350,29 @@ El registro aportado para T19 y T20 muestra una compilación correcta, 157 prueb
 ### T21 · Segunda ejecución integral
 
 El 2 de enero de 2027 el responsable compartió el resultado del contenedor tras el ajuste de 1d5f8b8. Compilación correcta. Vitest completó 157 de 157 pruebas en 13 archivos (6.69 s). Cobertura global de líneas 96.33 % y ramas 91.78 %. Edge completó 12 de 12 casos en 32.6 s. Pasaron T19, T20 y las dos regresiones T13 de velocidad y pausa. Total de 169 pruebas aprobadas. La consola no imprime el hash de la revisión. La aceptación humana de HU-17 y HU-02 sigue pendiente.
+
+### T21 · Revisión visual de RF-01-AC-3
+
+El 2 de enero de 2027 Iván confirmó la revisión visual del caso de separación de funciones de HU-02. Con Persona A en ambos campos, el aviso aparece debajo de «Autoriza el pago» y «Preparar simulación» queda deshabilitado. Al elegir Persona B para autorizar, desaparece el aviso y se habilita la preparación. Se reprodujo el bloqueo al volver a Persona A.
+
+Tras añadir el aviso pasaron la comprobación de TypeScript y las 157 pruebas unitarias. Las 12 pruebas de Edge registradas arriba corresponden a la versión anterior al aviso. Esta revisión se limita a RF-01-AC-3. Queda pendiente la decisión por historia.
+
+### T21 · Aprobación de RF-01-AC-4
+
+El 2 de enero de 2027 Iván aprobó este criterio de HU-02. En el ensayo de Validar factura, el agente propuso v2. El simulador rechazó la autoaprobación y mantuvo v1 en el minuto 1 incluso a 4×, con el avance manual bloqueado. Al aprobar con el perfil simulado Persona B, dueño del proceso, entró en vigor v2. Tras reanudar, el ensayo finalizó en el minuto 2. La bitácora mostró la propuesta y ambas decisiones. La aprobación se limita al criterio.
+
+### T21 · Aprobación de RF-09-AC-1
+
+El 2 de enero de 2027 Iván aprobó RF-09-AC-1 de HU-17. El agente no pudo aprobar su propuesta. La bitácora registró el rechazo, v1 permaneció vigente y v2 quedó pendiente.
+
+### T21 · Aprobación de RF-09-AC-2
+
+El 2 de enero de 2027 Iván aprobó RF-09-AC-2 de HU-17. Persona A propuso v2 como analista. Al intentar aprobarla como dueño del proceso, conservó su identidad de autor y el simulador rechazó la autoaprobación.
+
+### T21 · Aprobación de RF-09-AC-3
+
+El 2 de enero de 2027 Iván aprobó RF-09-AC-3 de HU-17. El simulador rechazó el primer intento de Persona B fuera de su ámbito. Dentro del ámbito autorizado, B activó v2 con vínculo a v1. La bitácora conservó ambos intentos.
+
+### T21 · Aprobación de RF-09-AC-4
+
+El 2 de enero de 2027 el Product Owner aprobó RF-09-AC-4 de HU-17. La solicitud del administrador sin autorización específica de Dirección quedó rechazada y registrada. La versión vigente y las propuestas pendientes se conservaron en memoria. El ensayo solo evalúa solicitudes. Véase la [revisión de cierre](sprint3_cierre.md).

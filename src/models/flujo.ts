@@ -11,6 +11,13 @@ export type RutaEditable = Omit<Ruta, "destino"> & { readonly destino?: string }
 // RD-03 · Identidades humanas del piloto, independientes de los roles del modelo.
 export const personasPiloto = ["Persona A", "Persona B", "Persona C"] as const;
 export type Funciones = { readonly ejecuta: string; readonly autoriza: string };
+export function errorFunciones(funciones?: Funciones) {
+  if (!funciones || !personasPiloto.some(p => p === funciones.ejecuta) ||
+      !personasPiloto.some(p => p === funciones.autoriza))
+    return "Selecciona quién ejecuta y quién autoriza.";
+  if (funciones.ejecuta === funciones.autoriza)
+    return "Quien ejecuta no puede autorizar. Elige personas distintas.";
+}
 
 export type Tarea<R extends RutaEditable = Ruta> = {
   readonly id: string;

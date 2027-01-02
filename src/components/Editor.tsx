@@ -31,7 +31,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { prepararSimulacion } from "../models/prepararSimulacion";
-import { personasPiloto } from "../models/flujo";
+import { errorFunciones, personasPiloto } from "../models/flujo";
 import type {
   FlujoEjecutable,
   RutaEditable,
@@ -167,6 +167,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
   const modal = useRef<HTMLDialogElement>(null);
   const actual = nodos.find((n) => n.id === id);
   const funciones = actual?.data.tarea.funciones;
+  const avisoPago = funciones && errorFunciones(funciones);
   function asignar(funcion: "ejecuta" | "autoriza", persona: string) {
     if (!funciones) return;
     const asignacion = { ...funciones, [funcion]: persona };
@@ -380,7 +381,7 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
                       <select
                         value={funciones[funcion]}
                         aria-invalid={!funciones[funcion] || funciones.ejecuta === funciones.autoriza}
-                        aria-describedby="estado-flujo"
+                        aria-describedby={avisoPago ? "aviso-pago" : "estado-flujo"}
                         onChange={e => asignar(funcion, e.target.value)}
                       >
                         <option value="">Seleccionar persona</option>
@@ -388,6 +389,11 @@ export function Editor({ validar }: { validar: ValidarFlujo }) {
                       </select>
                     </label>
                   ))}
+                  {avisoPago && (
+                    <p id="aviso-pago" className="bloqueado" role="alert">
+                      {avisoPago}
+                    </p>
+                  )}
                 </div>
               )}
               <div className="fila subtitulo">

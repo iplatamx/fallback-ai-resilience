@@ -347,6 +347,11 @@ button.primario:disabled {
   background: #def6ee;
   color: #005d50;
 }
+#aviso-pago {
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 6px 0;
+}
 .bloqueado {
   background: #fff1de;
   color: #873b0b;

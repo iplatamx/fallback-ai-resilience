@@ -36,8 +36,18 @@ it("AC-1 · el agente no activa su propia propuesta", () => {
   expect(() => crearHistorial(" ", "v1", flujo("original"))).toThrow();
   const h = escenario();
   h.proponer(agente, "v2", flujo("nueva"), "10:00");
-  expect(h.aprobar(agente, "v2", "10:01").permitido).toBe(false);
-  expect(h.consultar()).toMatchObject({ vigente: "v1", pendientes: [{ id: "v2" }] });
+  const antes = h.consultar();
+  expect(h.aprobar(agente, "v2", "10:01")).toMatchObject({
+    permitido: false, motivo: "Autoaprobación prohibida",
+  });
+  const despues = h.consultar();
+  expect(despues.vigente).toBe("v1");
+  expect(despues.aprobadas).toEqual(antes.aprobadas);
+  expect(despues.pendientes).toEqual([{ ...antes.pendientes[0], id: "v2" }]);
+  expect(despues.eventos.at(-1)).toMatchObject({
+    responsable: "IA", version: "v2", permitido: false,
+    vigenteAntes: "v1", vigenteDespues: "v1",
+  });
 });
 
 it("AC-2 y AC-3 · rechazos conservan el modelo y la propuesta", () => {
@@ -58,6 +68,41 @@ it("AC-2 y AC-3 · rechazos conservan el modelo y la propuesta", () => {
   ]);
   expect(h.consultar()).toMatchObject({ vigente: "v1", pendientes: [{ autor: "A" }] });
   expect(h.aprobar(responsable, "v2", "10:02").permitido).toBe(true);
+});
+
+it("RF-09-AC-3 · B solo activa v2 dentro del ámbito de P y conserva el vínculo con v1", () => {
+  const h = escenario();
+  h.proponer(agente, "v2", flujo("nueva"), "10:00");
+  const antes = h.consultar();
+  expect(h.aprobar({ ...responsable, procesos: ["Q"] }, "v2", "10:01")).toMatchObject({
+    permitido: false, motivo: "Proceso fuera de ámbito",
+  });
+  expect(h.consultar()).toMatchObject({
+    vigente: "v1", aprobadas: antes.aprobadas, pendientes: antes.pendientes,
+  });
+  expect(h.aprobar(responsable, "v2", "10:02").permitido).toBe(true);
+  const final = h.consultar();
+  expect(final).toMatchObject({
+    vigente: "v2", pendientes: [],
+    aprobadas: [{ id: "v1", flujo: flujo("original") }, { id: "v2", anterior: "v1" }],
+  });
+  expect(final.eventos.slice(1)).toMatchObject([
+    { responsable: "B", version: "v2", permitido: false, vigenteAntes: "v1", vigenteDespues: "v1" },
+    { responsable: "B", version: "v2", permitido: true, vigenteAntes: "v1", vigenteDespues: "v2" },
+  ]);
+});
+
+it("RF-09-AC-4 · sin autorización específica se conserva el modelo y se registra el rechazo", () => {
+  const h = escenario();
+  h.proponer(agente, "v2", flujo("nueva"), "10:00");
+  const antes = h.consultar();
+  const admin: Perfil = { id: "C", rol: "administrador", procesos: ["P"] };
+  const intento = h.solicitarEliminacion(admin, "10:01");
+  expect(intento).toMatchObject({
+    responsable: "C", accion: "solicitar eliminación", permitido: false,
+    motivo: "Falta autorización específica de Dirección", vigenteAntes: "v1", vigenteDespues: "v1",
+  });
+  expect(h.consultar()).toEqual({ ...antes, eventos: [...antes.eventos, intento] });
 });
 
 it("revalida la base al confirmar aunque la vista previa permitiera aprobar", () => {

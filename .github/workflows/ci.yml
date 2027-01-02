@@ -11,6 +11,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secretos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Revisar archivos sin exponer los valores detectados
+        run: |
+          docker run --rm --network none -v "$GITHUB_WORKSPACE:/src:ro" \
+            zricethezav/gitleaks:v8.28.0 dir /src --redact=100 --no-banner --exit-code=1
+
+  codigo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar Semgrep en un entorno temporal
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sast"
+          "$RUNNER_TEMP/sast/bin/python" -m pip install --disable-pip-version-check semgrep==1.145.0
+      - name: Revisar código y scripts sin publicar fragmentos
+        run: |
+          "$RUNNER_TEMP/sast/bin/semgrep" scan --metrics=off --disable-version-check \
+            --config p/security-audit --config p/owasp-top-ten --strict --error \
+            --json --output "$RUNNER_TEMP/sast.json" src scripts tests
+      - name: Mostrar solo regla, gravedad y ubicación
+        if: always()
+        run: |
+          jq -r '.results[] | [.check_id,.extra.severity,.path,.start.line] | @tsv' "$RUNNER_TEMP/sast.json"
+          jq -e '(.paths.scanned | length) > 0 and (.errors | length) == 0' "$RUNNER_TEMP/sast.json"
+
   verificar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
