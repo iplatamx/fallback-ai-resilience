@@ -32,6 +32,66 @@ const cambiar = (element, value) =>
   fireEvent.change(element, { target: { value } });
 const preparar = "Preparar simulación";
 
+test("T20 · pausar y acelerar conserva la fracción transcurrida", () => {
+  vi.useFakeTimers();
+  try {
+    click(preparar);
+    click("Supervisión");
+    click("Iniciar ensayo");
+    act(() => vi.advanceTimersByTime(400));
+    click("Pausar ensayo");
+    act(() => vi.advanceTimersByTime(2000));
+    cambiar(screen.getByLabelText("Velocidad del ensayo"), "4");
+    click("Iniciar ensayo");
+    act(() => vi.advanceTimersByTime(149));
+    expect(screen.getByText("Minuto 0 · Vigente v1")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByText("Pendiente de revisión")).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("T20 · la espera humana bloquea el reloj a 4x y el avance manual", () => {
+  vi.useFakeTimers();
+  try {
+    click(preparar);
+    click("Supervisión");
+    cambiar(screen.getByLabelText("Velocidad del ensayo"), "4");
+    click("Iniciar ensayo");
+    act(() => vi.advanceTimersByTime(250));
+    expect(screen.getByText("Pendiente de revisión")).toBeTruthy();
+    click("Aprobar propuesta");
+    expect(screen.getByLabelText("Decisiones del ensayo").textContent).toContain("Autoaprobación prohibida");
+    expect(screen.getByRole("button", { name: "Avanzar tarea" }).disabled).toBe(true);
+    act(() => vi.advanceTimersByTime(60000));
+    expect(screen.getByText("Minuto 1 · Vigente v1")).toBeTruthy();
+    cambiar(screen.getByLabelText(/^Perfil simulado/), "Persona B");
+    click("Aprobar propuesta");
+    expect(screen.getByText("Minuto 1 · Vigente v2")).toBeTruthy();
+    click("Reanudar ensayo");
+    act(() => vi.advanceTimersByTime(250));
+    expect(screen.getByText("Minuto 2 · Vigente v2")).toBeTruthy();
+    click("Reiniciar ensayo");
+    expect(screen.getByText("Minuto 0 · Vigente v1")).toBeTruthy();
+    expect(screen.getByLabelText("Decisiones del ensayo").children).toHaveLength(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("T20 · cambiar de vista mantiene la propuesta y el rechazo conserva v1", () => {
+  click(preparar);
+  click("Supervisión");
+  click("Avanzar tarea");
+  click("Capacidad");
+  click("Supervisión");
+  cambiar(screen.getByLabelText(/^Perfil simulado/), "Persona C");
+  click("Rechazar propuesta");
+  expect(screen.getByText("Rechazada")).toBeTruthy();
+  expect(screen.getByText("Minuto 1 · Vigente v1")).toBeTruthy();
+});
+
 test("RF-01-AC-3 · el conflicto persiste al cambiar de tarea y se puede corregir", () => {
   const tarea = screen.getByLabelText(/^Tarea seleccionada/);
   const inicio = screen.getByRole("button", { name: preparar });

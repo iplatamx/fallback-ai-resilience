@@ -8,7 +8,7 @@ type Evento = {
   fechaSimulada: string;
   responsable: string;
   rol: Perfil["rol"];
-  accion: "proponer" | "aprobar";
+  accion: "proponer" | "aprobar" | "rechazar";
   version: string;
   vigenteAntes: string;
   vigenteDespues: string;
@@ -53,19 +53,23 @@ export function crearHistorial(proceso: string, inicial: string, flujo: FlujoEje
     return { ...permiso, propuesta };
   }
 
-  function aprobar(perfil: Perfil, id: string, fecha: string) {
+  function decidir(perfil: Perfil, id: string, fecha: string, accion: "aprobar" | "rechazar") {
     const antes = vigente;
     const decision = revisar(perfil, id);
     if (decision.permitido && "propuesta" in decision) {
-      vigente = decision.propuesta.id;
-      aprobadas.set(vigente, decision.propuesta);
-      pendientes.delete(vigente);
+      if (accion === "aprobar") {
+        vigente = decision.propuesta.id;
+        aprobadas.set(vigente, decision.propuesta);
+      }
+      pendientes.delete(decision.propuesta.id);
     }
-    return registrar(perfil, fecha, "aprobar", id.trim(), antes, decision.permitido, decision.motivo);
+    return registrar(perfil, fecha, accion, id.trim(), antes, decision.permitido, decision.motivo);
   }
 
   return {
-    proponer, aprobar,
+    proponer,
+    aprobar: (perfil: Perfil, id: string, fecha: string) => decidir(perfil, id, fecha, "aprobar"),
+    rechazar: (perfil: Perfil, id: string, fecha: string) => decidir(perfil, id, fecha, "rechazar"),
     evaluarAprobacion(perfil: Perfil, id: string) {
       const { permitido, motivo } = revisar(perfil, id);
       return { permitido, motivo };

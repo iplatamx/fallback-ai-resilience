@@ -1,4 +1,5 @@
 import { CorteBancario } from "./CorteBancario";
+import { Supervision } from "./Supervision";
 import { useState, type FormEvent } from "react";
 import { Play } from "lucide-react";
 import type { FlujoEjecutable, ValidarFlujo } from "../models/flujo";
@@ -22,7 +23,8 @@ export function Simulacion({
   guardar: (flujo: FlujoEjecutable, datos: Parametros) => void;
   cerrar: () => void;
 }) {
-  const [banco, seleccionar] = useState(false);
+  const [modo, seleccionar] = useState<"capacidad" | "banco" | "revision">("capacidad");
+  const banco = modo === "banco";
   const [resultados, mostrar] = useState<ResultadoEtapa[]>([]);
   const [error, avisar] = useState("");
   const [ocupado, esperar] = useState(false);
@@ -73,23 +75,29 @@ export function Simulacion({
       <div className="modos">
         <button
           type="button"
-          aria-pressed={!banco}
-          onClick={() => seleccionar(false)}
+          aria-pressed={modo === "capacidad"}
+          onClick={() => seleccionar("capacidad")}
         >
           Capacidad
         </button>
         <button
           type="button"
           aria-pressed={banco}
-          onClick={() => seleccionar(true)}
+          onClick={() => seleccionar("banco")}
         >
           Corte bancario
         </button>
+        <button type="button" aria-pressed={modo === "revision"} onClick={() => seleccionar("revision")}>
+          Supervisión
+        </button>
+      </div>
+      <div hidden={modo !== "revision"}>
+        <Supervision flujo={flujo} nombres={nombres} visible={modo === "revision"} cerrar={cerrar} />
       </div>
       <div hidden={!banco}>
         <CorteBancario visible={banco} cerrar={cerrar} />
       </div>
-      <form hidden={banco} onSubmit={ejecutar} onInput={limpiar}>
+      <form hidden={modo !== "capacidad"} onSubmit={ejecutar} onInput={limpiar}>
         <p>
           Capacidad por etapa · Cada lote entra al inicio y se calcula por
           separado. Deja vacío el lote para omitir una tarea.

@@ -12,6 +12,22 @@ test.afterAll(async () => {
 });
 
 test.use({ channel: "msedge", viewport: { width: 1320, height: 820 } });
+test("T20 · el agente espera una decisión humana antes de continuar", async ({ page }) => {
+  await page.goto(server.resolvedUrls.local[0]);
+  const boton = (name) => page.getByRole("button", { name, exact: true });
+  await boton("Preparar simulación").click();
+  await boton("Supervisión").click();
+  await boton("Iniciar ensayo").click();
+  await expect(page.getByText("Pendiente de revisión", { exact: true })).toBeVisible();
+  await boton("Aprobar propuesta").click();
+  await expect(page.getByLabel("Decisiones del ensayo")).toContainText("Autoaprobación prohibida");
+  await expect(boton("Avanzar tarea")).toBeDisabled();
+  await page.getByLabel("Perfil simulado").selectOption("Persona B");
+  await boton("Aprobar propuesta").click();
+  await boton("Reanudar ensayo").click();
+  await expect(page.getByText("Minuto 2 · Vigente v2")).toBeVisible();
+});
+
 test("T19 · separar ejecución y autorización del pago", async ({ page }) => {
   await page.goto(server.resolvedUrls.local[0]);
   const tarea = page.getByLabel("Tarea seleccionada");
