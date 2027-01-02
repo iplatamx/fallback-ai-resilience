@@ -283,3 +283,7 @@ El 1 de enero de 2027, tras la [validación integral de 3d82f87](../09-testing/t
 #### T15 — Demostración técnica HU-06
 
 Prueba puntual de componentes con Vitest, jsdom y temporizadores simulados sobre el producto de 3d82f87. Con semilla 42 y criterio de confirmación positiva se avanzó un evento por paso. A las 15:00 se procesaron sucesivamente envío, confirmación y corte. Tras los dos primeros pasos el dictamen permaneció pendiente. El tercero informó cumplimiento. El cuarto procesó la conciliación de las 15:10. Se verificó la pausa entre pasos, el historial vacío al reiniciar y la igualdad de los cuatro registros al reproducir a 1x y 4x. Una prueba temporal aprobada, separada de las 112 de T14. Pendiente aceptación humana de HU-06.
+
+#### T15 — Seguimiento de HU-06
+
+Se registraron [cinco mejoras para futuras iteraciones](backlog_completo.md#mejoras-posteriores-a-hu-06). Las variantes y la comparación se vinculan a HU-12 y HU-09. La solicitud de registrar mejoras deja pendiente la decisión de aceptación de HU-06.
